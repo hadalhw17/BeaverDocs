@@ -1,0 +1,414 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="namespace_bvr_1_1_multi_edit" kind="namespace" language="C++">
+    <compoundname>Bvr::MultiEdit</compoundname>
+    <innerclass refid="struct_bvr_1_1_multi_edit_1_1_s_transform_parts" prot="public">Bvr::MultiEdit::STransformParts</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a3c5e8b8bab534149b8c7358950e68e85" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::MultiEdit::CopyChanges</definition>
+        <argsstring>(CWorld &amp;world, const Meta::Variant &amp;before, const Meta::Variant &amp;after, Meta::Variant &amp;value)</argsstring>
+        <name>CopyChanges</name>
+        <qualifiedname>Bvr::MultiEdit::CopyChanges</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Meta::Variant</ref> &amp;</type>
+          <declname>before</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Meta::Variant</ref> &amp;</type>
+          <declname>after</declname>
+        </param>
+        <param>
+          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Meta::Variant</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Makes on value the changes that lead from before to after, all of one type: property by property, and for vectors component by component. False when there are none. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="19" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="19" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a1fffa62440a8a193e78106ffb80cbf08" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::MultiEdit::ModifyComponent</definition>
+        <argsstring>(const CEntity &amp;edited, const std::vector&lt; CEntity &gt; &amp;entities, const Meta::Variant &amp;after)</argsstring>
+        <name>ModifyComponent</name>
+        <qualifiedname>Bvr::MultiEdit::ModifyComponent</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>edited</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Meta::Variant</ref> &amp;</type>
+          <declname>after</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gives edited the component after, and what that changes on it to the other entities that have the component. False when after is what edited had, which leaves the others as they are. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="25" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="25" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1ab91e9aa96d68bb675ffc1b945af44b41" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::MultiEdit::Unify</definition>
+        <argsstring>(const CEntity &amp;from, const std::vector&lt; CEntity &gt; &amp;entities, const Meta::Type &amp;component, std::string_view path)</argsstring>
+        <name>Unify</name>
+        <qualifiedname>Bvr::MultiEdit::Unify</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_type" kindref="compound">Meta::Type</ref> &amp;</type>
+          <declname>component</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gives the entities that have the component the value from has at path, or for an empty path its whole component: what makes a mixed property the same on all of them. False when they all had it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="31" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="31" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1ae43363fbcdd18be3e025e4f70a58c385" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::MultiEdit::AddComponent</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities, const Meta::Type &amp;type)</argsstring>
+        <name>AddComponent</name>
+        <qualifiedname>Bvr::MultiEdit::AddComponent</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_type" kindref="compound">Meta::Type</ref> &amp;</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>To the entities without it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="34" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="34" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a0d366ffffb4334378f85ccc1ad6d5f07" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::MultiEdit::RemoveComponent</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities, const Meta::Type &amp;type)</argsstring>
+        <name>RemoveComponent</name>
+        <qualifiedname>Bvr::MultiEdit::RemoveComponent</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_type" kindref="compound">Meta::Type</ref> &amp;</type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="35" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="35" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a386c598fc4adc478b6e60b6cd6d05514" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::MultiEdit::IsMixed</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities, const IComponentBind &amp;bind, std::string_view path)</argsstring>
+        <name>IsMixed</name>
+        <qualifiedname>Bvr::MultiEdit::IsMixed</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_i_component_bind" kindref="compound">IComponentBind</ref> &amp;</type>
+          <declname>bind</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The property at path, or for an empty one the component, isn&apos;t the same on all of the entities that have the component. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="40" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="40" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1afe4a09acf7bf48dae2b5ff176306b797" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::MultiEdit::Delete</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities)</argsstring>
+        <name>Delete</name>
+        <qualifiedname>Bvr::MultiEdit::Delete</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="43" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="43" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1abec72ae0f40584a8a682fec57a8b1cdd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::MultiEdit::SetParent</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities, const CEntity &amp;parent)</argsstring>
+        <name>SetParent</name>
+        <qualifiedname>Bvr::MultiEdit::SetParent</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Leaves out entities that parent is within and those it already holds. False when none is left, which is no step to undo. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="46" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="46" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a714ec3eea5f62ce17e81816c601516b0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref></type>
+        <definition>CEntity Bvr::MultiEdit::DropParent</definition>
+        <argsstring>(const CEntity &amp;target, bool isInto, const CEntity &amp;root)</argsstring>
+        <name>DropParent</name>
+        <qualifiedname>Bvr::MultiEdit::DropParent</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isInto</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>root</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Where what is dropped on the row of target goes: below it, or from an edge of the row next to it. Next to an entity without a parent is below root. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="49" column="9" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="49" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1ac0defbdee0ba9e77d5115a9ed48d269b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_bvr_1_1_multi_edit_1_1_s_transform_parts" kindref="compound">STransformParts</ref></type>
+        <definition>STransformParts Bvr::MultiEdit::ChangedParts</definition>
+        <argsstring>(const TransformComponent &amp;before, const TransformComponent &amp;after)</argsstring>
+        <name>ChangedParts</name>
+        <qualifiedname>Bvr::MultiEdit::ChangedParts</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref> &amp;</type>
+          <declname>before</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref> &amp;</type>
+          <declname>after</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="61" column="17" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="61" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a0760d2586bd6691bf3fc759e58cfe880" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref></type>
+        <definition>TransformComponent Bvr::MultiEdit::ToLocal</definition>
+        <argsstring>(const TransformComponent &amp;local, const mat4 &amp;parent, const TransformComponent &amp;world, const STransformParts &amp;parts)</argsstring>
+        <name>ToLocal</name>
+        <qualifiedname>Bvr::MultiEdit::ToLocal</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref> &amp;</type>
+          <declname>local</declname>
+        </param>
+        <param>
+          <type>const mat4 &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_multi_edit_1_1_s_transform_parts" kindref="compound">STransformParts</ref> &amp;</type>
+          <declname>parts</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The local transform of an entity below parent once those parts of its world transform are as in world. The other parts keep their bits, and nothing is divided by a scale of zero. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="66" column="20" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="66" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1af452beef3d10d2658bbe7efed2aaa8d0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref></type>
+        <definition>TransformComponent Bvr::MultiEdit::WorldTransform</definition>
+        <argsstring>(const CEntity &amp;ent)</argsstring>
+        <name>WorldTransform</name>
+        <qualifiedname>Bvr::MultiEdit::WorldTransform</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ent</declname>
+        </param>
+        <briefdescription>
+<para>As the parent&apos;s world transform of the last update places it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="70" column="20" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="70" declcolumn="20"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a477708b3634b541fef4deccca219bf13" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::MultiEdit::SetWorldTransform</definition>
+        <argsstring>(const CEntity &amp;edited, const std::vector&lt; CEntity &gt; &amp;entities, const TransformComponent &amp;after, bool isUndoable)</argsstring>
+        <name>SetWorldTransform</name>
+        <qualifiedname>Bvr::MultiEdit::SetWorldTransform</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>edited</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref> &amp;</type>
+          <declname>after</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isUndoable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Makes on the world transform of edited the changes that lead to after, and the same ones on the others. An entity below another one of them keeps what wasn&apos;t changed relative to it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="74" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="74" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1a886eefad932be9046838d32807760545" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt;</type>
+        <definition>std::vector&lt; CEntity &gt; Bvr::MultiEdit::Duplicate</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities, const CEntity &amp;root)</argsstring>
+        <name>Duplicate</name>
+        <qualifiedname>Bvr::MultiEdit::Duplicate</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>root</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Copies with their children, next to the originals. root holds the edited level: what is right below it is copied even if it isn&apos;t saved. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="79" column="13" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="79" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1af54fb71b1cd242caa2eba9540f7103ff" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::MultiEdit::Copy</definition>
+        <argsstring>(EditorClipboard &amp;clipboard, const std::vector&lt; CEntity &gt; &amp;entities)</argsstring>
+        <name>Copy</name>
+        <qualifiedname>Bvr::MultiEdit::Copy</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_editor_clipboard" kindref="compound">EditorClipboard</ref> &amp;</type>
+          <declname>clipboard</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="82" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="82" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="namespace_bvr_1_1_multi_edit_1accafabd3dac1c35426ae004ea6a42db7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt;</type>
+        <definition>std::vector&lt; CEntity &gt; Bvr::MultiEdit::Paste</definition>
+        <argsstring>(EditorClipboard &amp;clipboard, const CEntity &amp;parent)</argsstring>
+        <name>Paste</name>
+        <qualifiedname>Bvr::MultiEdit::Paste</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_editor_clipboard" kindref="compound">EditorClipboard</ref> &amp;</type>
+          <declname>clipboard</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="83" column="13" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" declline="83" declcolumn="13"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>What the editor does to several entities at once, each as one step to undo. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/MultiEntityEditing.hpp" line="15" column="1"/>
+  </compounddef>
+</doxygen>

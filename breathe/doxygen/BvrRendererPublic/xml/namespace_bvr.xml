@@ -2,24 +2,34 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
   <compounddef id="namespace_bvr" kind="namespace" language="C++">
     <compoundname>Bvr</compoundname>
-    <innerclass refid="struct_bvr_1_1_basic_stream_slice" prot="public">Bvr::BasicStreamSlice</innerclass>
+    <innerclass refid="struct_bvr_1_1_auto_extract" prot="public">Bvr::AutoExtract</innerclass>
+    <innerclass refid="struct_bvr_1_1_auto_extract_w_res" prot="public">Bvr::AutoExtractWRes</innerclass>
+    <innerclass refid="struct_bvr_1_1_computed_render_matrix" prot="public">Bvr::ComputedRenderMatrix</innerclass>
     <innerclass refid="struct_bvr_1_1_entity_hit_proxy" prot="public">Bvr::EntityHitProxy</innerclass>
+    <innerclass refid="struct_bvr_1_1_extracted" prot="public">Bvr::Extracted</innerclass>
     <innerclass refid="struct_bvr_1_1_handle" prot="public">Bvr::Handle</innerclass>
     <innerclass refid="struct_bvr_1_1_i_bvr_renderer" prot="public">Bvr::IBvrRenderer</innerclass>
     <innerclass refid="struct_bvr_1_1_i_frame_context" prot="public">Bvr::IFrameContext</innerclass>
     <innerclass refid="struct_bvr_1_1_i_g_p_u_buffer" prot="public">Bvr::IGPUBuffer</innerclass>
     <innerclass refid="struct_bvr_1_1_i_hit_proxy" prot="public">Bvr::IHitProxy</innerclass>
+    <innerclass refid="struct_bvr_1_1_main_world" prot="public">Bvr::MainWorld</innerclass>
+    <innerclass refid="struct_bvr_1_1_main_world_commands" prot="public">Bvr::MainWorldCommands</innerclass>
     <innerclass refid="struct_bvr_1_1_mouse_picking_request" prot="public">Bvr::MousePickingRequest</innerclass>
+    <innerclass refid="struct_bvr_1_1_render_world" prot="public">Bvr::RenderWorld</innerclass>
     <innerclass refid="struct_bvr_1_1_shadow_frustum" prot="public">Bvr::ShadowFrustum</innerclass>
     <innerclass refid="struct_bvr_1_1_s_render_info" prot="public">Bvr::SRenderInfo</innerclass>
     <innerclass refid="struct_bvr_1_1_s_shadow_pass_info" prot="public">Bvr::SShadowPassInfo</innerclass>
-    <innerclass refid="struct_bvr_1_1_t_a_a_b_b" prot="public">Bvr::TAABB</innerclass>
-    <innerclass refid="struct_bvr_1_1_t_component_render_system_3_01_handle_3_01_t_mat_01_4_01_4" prot="private">Bvr::TComponentRenderSystem&lt; Handle&lt; TMat &gt; &gt;</innerclass>
     <innerclass refid="struct_bvr_1_1_t_handle" prot="public">Bvr::THandle</innerclass>
+    <innerclass refid="struct_bvr_1_1_t_is_extracted" prot="public">Bvr::TIsExtracted</innerclass>
+    <innerclass refid="struct_bvr_1_1_t_is_extracted_3_01_extracted_3_01_t_01_4_01_4" prot="public">Bvr::TIsExtracted&lt; Extracted&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="struct_bvr_1_1_t_is_extracted_3_01_extracted_3_01_t_01_4_01const_01_4" prot="public">Bvr::TIsExtracted&lt; Extracted&lt; T &gt; const &gt;</innerclass>
+    <innerclass refid="struct_bvr_1_1_t_is_extracted_3_01_extracted_3_01_t_01const_01_4_01_4" prot="public">Bvr::TIsExtracted&lt; Extracted&lt; T const &gt; &gt;</innerclass>
+    <innerclass refid="struct_bvr_1_1_t_is_extracted_3_01_extracted_3_01_t_01const_01_4_01const_01_4" prot="public">Bvr::TIsExtracted&lt; Extracted&lt; T const &gt; const &gt;</innerclass>
+    <innerclass refid="struct_bvr_1_1_view_layout" prot="public">Bvr::ViewLayout</innerclass>
     <innernamespace refid="namespace_bvr_1_1_animation">Bvr::Animation</innernamespace>
-    <innernamespace refid="namespace_bvr_1_1_bvr_im_gui">Bvr::BvrImGui</innernamespace>
-    <innernamespace refid="namespace_bvr_1_1_mem">Bvr::Mem</innernamespace>
+    <innernamespace refid="namespace_bvr_1_1_detail">Bvr::Detail</innernamespace>
     <innernamespace refid="namespace_bvr_1_1_renderer">Bvr::Renderer</innernamespace>
+    <innernamespace refid="namespace_bvr_1_1_shadow_utils">Bvr::ShadowUtils</innernamespace>
     <sectiondef kind="enum">
       <memberdef kind="enum" id="_i_bvr_renderer_8hpp_1acf930d1972f88893e19e8afafa5d5a04" prot="public" static="no" strong="yes">
         <type></type>
@@ -46,13 +56,6 @@
           <detaileddescription>
           </detaileddescription>
         </enumvalue>
-        <enumvalue id="_i_bvr_renderer_8hpp_1acf930d1972f88893e19e8afafa5d5a04a19f7025884bcae0a100d41ff28b70d3d" prot="public">
-          <name>Decal</name>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
         <enumvalue id="_i_bvr_renderer_8hpp_1acf930d1972f88893e19e8afafa5d5a04aa603905470e2a5b8c13e96b579ef0dba" prot="public">
           <name>Debug</name>
           <briefdescription>
@@ -66,7 +69,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="58" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="58" bodyend="64"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="62" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="62" bodyend="67"/>
       </memberdef>
       <memberdef kind="enum" id="_i_bvr_renderer_8hpp_1a2105313cd3bfe3156eeea53d34e1b976" prot="public" static="no" strong="yes">
         <type></type>
@@ -92,26 +95,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="66" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="66" bodyend="69"/>
-      </memberdef>
-      <memberdef kind="enum" id="_i_bvr_renderer_8hpp_1a6fa213d583519498ae3a738b73625d78" prot="public" static="no" strong="yes">
-        <type>uint8</type>
-        <name>EDebugProfilingStats</name>
-        <qualifiedname>Bvr::EDebugProfilingStats</qualifiedname>
-        <enumvalue id="_i_bvr_renderer_8hpp_1a6fa213d583519498ae3a738b73625d78a1a226c2f1347809a185b8567ba1fc5a7" prot="public">
-          <name>Profiling</name>
-          <briefdescription>
-          </briefdescription>
-          <detaileddescription>
-          </detaileddescription>
-        </enumvalue>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="71" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="71" bodyend="73"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="69" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="69" bodyend="72"/>
       </memberdef>
       <memberdef kind="enum" id="_render_info_8hpp_1a9e9d7e63fc276b98ee2029d1c193461c" prot="public" static="no" strong="yes">
         <type></type>
@@ -155,7 +139,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" line="37" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" bodystart="37" bodyend="43"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" line="41" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" bodystart="41" bodyend="47"/>
       </memberdef>
       <memberdef kind="enum" id="_render_info_8hpp_1a37221e6c217f4b294e8f2f06e26f2b0d" prot="public" static="no" strong="yes">
         <type></type>
@@ -211,52 +195,10 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" line="46" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" bodystart="46" bodyend="52"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" line="50" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" bodystart="50" bodyend="56"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="_i_bvr_renderer_8hpp_1a24e6d557d57a660b74dcb7d57110800f" prot="public" static="no">
-        <type>Renderer::EPrimitiveTopology</type>
-        <definition>using Bvr::ETopology = typedef Renderer::EPrimitiveTopology</definition>
-        <argsstring></argsstring>
-        <name>ETopology</name>
-        <qualifiedname>Bvr::ETopology</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="31" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="31" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_i_bvr_renderer_8hpp_1a9a960c5e2f2595fcc5f5b43a35a6b76c" prot="public" static="no">
-        <type>TFlag&lt; EDebugProfilingStats &gt;</type>
-        <definition>using Bvr::TDebugProfilingStats = typedef TFlag&lt;EDebugProfilingStats&gt;</definition>
-        <argsstring></argsstring>
-        <name>TDebugProfilingStats</name>
-        <qualifiedname>Bvr::TDebugProfilingStats</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="74" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="74" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_i_bvr_renderer_8hpp_1a5b428650fb657340418d5edc3d17fb4f" prot="public" static="no">
-        <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">THandle</ref>&lt; <ref refid="struct_bvr_1_1_renderer_1_1_texture" kindref="compound">Renderer::Texture</ref> &gt;</type>
-        <definition>using Bvr::ITexture = typedef THandle&lt;Renderer::Texture&gt;</definition>
-        <argsstring></argsstring>
-        <name>ITexture</name>
-        <qualifiedname>Bvr::ITexture</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="76" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="76" bodyend="-1"/>
-      </memberdef>
       <memberdef kind="typedef" id="_render_output_8hpp_1a9b8e00f7fbd455286ff5ae411884c888" prot="public" static="no">
         <type><ref refid="struct_bvr_1_1_renderer_1_1_s_render_target" kindref="compound">Renderer::SRenderTarget</ref></type>
         <definition>using Bvr::TRenderTarget = typedef Renderer::SRenderTarget</definition>
@@ -270,7 +212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="208" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" bodystart="208" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="231" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" bodystart="231" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_render_output_8hpp_1a1c5a84ba385c7642df93fbee9f8955c6" prot="public" static="no">
         <type><ref refid="struct_bvr_1_1_renderer_1_1_s_viewport" kindref="compound">Renderer::SViewport</ref></type>
@@ -285,7 +227,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="210" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" bodystart="210" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="233" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" bodystart="233" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_render_output_8hpp_1a161a5c1dba3b3ac0514b28fdb44af8c2" prot="public" static="no">
         <type><ref refid="struct_bvr_1_1_renderer_1_1_render_layer" kindref="compound">Renderer::RenderLayer</ref></type>
@@ -300,21 +242,136 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="212" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" bodystart="212" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="235" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" bodystart="235" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="typedef" id="_render_mesh_8hpp_1ae24f1352f49e2c499dfb82b12e1d7644" prot="public" static="no">
-        <type><ref refid="struct_bvr_1_1_basic_stream_slice" kindref="compound">BasicStreamSlice</ref>&lt; false &gt;</type>
-        <definition>using Bvr::SStreamSlice = typedef BasicStreamSlice&lt;false&gt;</definition>
+      <memberdef kind="typedef" id="_mouse_picking_request_8hpp_1ac0d4a6e8cb5c3f13a01f81e5816dfa78" prot="public" static="no">
+        <type>std::vector&lt; std::unique_ptr&lt; <ref refid="struct_bvr_1_1_i_hit_proxy" kindref="compound">IHitProxy</ref> &gt; &gt;</type>
+        <definition>using Bvr::THitProxies = typedef std::vector&lt;std::unique_ptr&lt;IHitProxy&gt; &gt;</definition>
         <argsstring></argsstring>
-        <name>SStreamSlice</name>
-        <qualifiedname>Bvr::SStreamSlice</qualifiedname>
+        <name>THitProxies</name>
+        <qualifiedname>Bvr::THitProxies</qualifiedname>
+        <briefdescription>
+<para>Hit proxies of one frame, indexed by their id. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/MousePickingRequest.hpp" line="28" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/MousePickingRequest.hpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_i_bvr_renderer_8hpp_1a24e6d557d57a660b74dcb7d57110800f" prot="public" static="no">
+        <type>Renderer::EPrimitiveTopology</type>
+        <definition>using Bvr::ETopology = typedef Renderer::EPrimitiveTopology</definition>
+        <argsstring></argsstring>
+        <name>ETopology</name>
+        <qualifiedname>Bvr::ETopology</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderMesh.hpp" line="13" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderMesh.hpp" bodystart="13" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="29" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_i_bvr_renderer_8hpp_1a5b428650fb657340418d5edc3d17fb4f" prot="public" static="no">
+        <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">THandle</ref>&lt; <ref refid="struct_bvr_1_1_renderer_1_1_texture" kindref="compound">Renderer::Texture</ref> &gt;</type>
+        <definition>using Bvr::ITexture = typedef THandle&lt;Renderer::Texture&gt;</definition>
+        <argsstring></argsstring>
+        <name>ITexture</name>
+        <qualifiedname>Bvr::ITexture</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" line="74" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/IBvrRenderer.hpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="_render_world_8hpp_1a4beb6fc00189f68b75b4d7f7af9f2ea3" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr TSystemLabel</type>
+        <definition>constexpr TSystemLabel Bvr::ExtractRenderEntitiesLbl</definition>
+        <argsstring></argsstring>
+        <name>ExtractRenderEntitiesLbl</name>
+        <qualifiedname>Bvr::ExtractRenderEntitiesLbl</qualifiedname>
+        <initializer>=
+    &quot;ExtractRenderEntities&quot;_lbl</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Label of the system mirroring main world entities into the render world; component extraction must run after it </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" line="55" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_render_world_8hpp_1ad565bc32a49ceda6fcf3fc5d2b1b5a99" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr TSystemLabel</type>
+        <definition>constexpr TSystemLabel Bvr::ExtractMeshEntitiesLbl</definition>
+        <argsstring></argsstring>
+        <name>ExtractMeshEntitiesLbl</name>
+        <qualifiedname>Bvr::ExtractMeshEntitiesLbl</qualifiedname>
+        <initializer>=
+    &quot;ExtractMeshEntities&quot;_lbl</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Label of the EXTRACT system filling GPUMeshInstanceCompilerQueue from mesh entities; systems adding meshes to the queue must run after it </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" line="59" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_render_world_8hpp_1af9b94db6810a412225021137d40f9c89" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr TSystemLabel</type>
+        <definition>constexpr TSystemLabel Bvr::CollectViewMeshesLbl</definition>
+        <argsstring></argsstring>
+        <name>CollectViewMeshesLbl</name>
+        <qualifiedname>Bvr::CollectViewMeshesLbl</qualifiedname>
+        <initializer>= &quot;CollectViewMeshes&quot;_lbl</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Label of the PREPARE system collecting the meshes drawn with IPrimitiveDrawCollector::DrawMesh; systems drawing them must run before it </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" line="63" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_render_world_8hpp_1a290dda62401df70faf478a1906db6607" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr TSystemLabel</type>
+        <definition>constexpr TSystemLabel Bvr::CleanUpRenderWorldsLbl</definition>
+        <argsstring></argsstring>
+        <name>CleanUpRenderWorldsLbl</name>
+        <qualifiedname>Bvr::CleanUpRenderWorldsLbl</qualifiedname>
+        <initializer>=
+    &quot;CleanUpRenderWorlds&quot;_lbl</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Label of the CLEAN_UP system clearing render world entities; CLEAN_UP systems reading them must run before it </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" line="66" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="_render_world_8hpp_1ab334d694a500510c5717b791fe7d8bb3" prot="public" static="no" constexpr="yes" mutable="no">
+        <type>constexpr TSystemLabel</type>
+        <definition>constexpr TSystemLabel Bvr::ExtractRenderViewsLbl</definition>
+        <argsstring></argsstring>
+        <name>ExtractRenderViewsLbl</name>
+        <qualifiedname>Bvr::ExtractRenderViewsLbl</qualifiedname>
+        <initializer>=
+    &quot;ExtractRenderCameras&quot;_lbl</initializer>
+        <briefdescription>
+<para>Label of the system creating <ref refid="struct_bvr_1_1_s_render_info" kindref="compound">SRenderInfo</ref> for every rendered view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" line="69" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderWorld.hpp" bodystart="69" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
@@ -333,13 +390,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" line="53" column="1" declfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" declline="53" declcolumn="1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" line="57" column="1" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderInfo.hpp" declline="57" declcolumn="1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/BindGroupMeta.hpp" line="11" column="1"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderOutput.hpp" line="11" column="1"/>
   </compounddef>
 </doxygen>

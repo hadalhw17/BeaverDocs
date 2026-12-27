@@ -4,14 +4,14 @@
     <compoundname>Bvr::SMoveSelectionCommand</compoundname>
     <basecompoundref refid="struct_bvr_1_1_i_sequencer_selection_command" prot="public" virt="non-virtual">Bvr::ISequencerSelectionCommand</basecompoundref>
     <sectiondef kind="public-func">
-      <memberdef kind="function" id="struct_bvr_1_1_s_move_selection_command_1a4cceb493126e205ea6c065370ce5bf56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="struct_bvr_1_1_s_move_selection_command_1a4e813da3395f8a46e81935f5a54a05f3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>Bvr::SMoveSelectionCommand::SMoveSelectionCommand</definition>
-        <argsstring>(const Handle&lt; Animation::Track &gt; &amp;hTrack, std::shared_ptr&lt; SKeyframeSelection &gt; selection, const float timeParam, const float valParam, bool asTimeDelta=true)</argsstring>
+        <argsstring>(const Handle&lt; Animation::Track &gt; &amp;hTrack, std::shared_ptr&lt; SKeyframeSelection &gt; selection, const float timeParam, const float valParam, bool asTimeDelta=true, CUndo *pUndo=nullptr, const TValueScaleFn &amp;valueScale={})</argsstring>
         <name>SMoveSelectionCommand</name>
         <qualifiedname>Bvr::SMoveSelectionCommand::SMoveSelectionCommand</qualifiedname>
         <param>
-          <type>const <ref refid="struct_bvr_1_1_handle" kindref="compound">Handle</ref>&lt; Animation::Track &gt; &amp;</type>
+          <type>const Handle&lt; Animation::Track &gt; &amp;</type>
           <declname>hTrack</declname>
         </param>
         <param>
@@ -31,13 +31,23 @@
           <declname>asTimeDelta</declname>
           <defval>true</defval>
         </param>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_undo" kindref="compound">CUndo</ref> *</type>
+          <declname>pUndo</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const <ref refid="namespace_bvr_1a9b3c3d0f2257811d53319085c2feaa61" kindref="member">TValueScaleFn</ref> &amp;</type>
+          <declname>valueScale</declname>
+          <defval>{}</defval>
+        </param>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/AnimationEditing/CurveCommands.hpp" line="205" column="5"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/AnimationEditing/CurveCommands.hpp" line="310" column="5"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -66,20 +76,17 @@
       <node id="3">
         <label>Bvr::ISequencerCommandBase</label>
         <link refid="struct_bvr_1_1_i_sequencer_command_base"/>
-        <childnode refid="4" relation="usage">
-          <edgelabel>ActiveTrack</edgelabel>
-        </childnode>
       </node>
       <node id="2">
         <label>Bvr::ISequencerSelectionCommand</label>
         <link refid="struct_bvr_1_1_i_sequencer_selection_command"/>
         <childnode refid="3" relation="public-inheritance">
         </childnode>
-        <childnode refid="5" relation="usage">
+        <childnode refid="4" relation="usage">
           <edgelabel>Selection</edgelabel>
         </childnode>
       </node>
-      <node id="5">
+      <node id="4">
         <label>Bvr::SKeyframeSelection</label>
         <link refid="struct_bvr_1_1_s_keyframe_selection"/>
       </node>
@@ -89,23 +96,19 @@
         <childnode refid="2" relation="public-inheritance">
         </childnode>
       </node>
-      <node id="4">
-        <label>Bvr::Handle&lt; Animation::Track &gt;</label>
-        <link refid="struct_bvr_1_1_handle"/>
-      </node>
     </collaborationgraph>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/AnimationEditing/CurveCommands.hpp" line="204" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/AnimationEditing/CurveCommands.hpp" bodystart="204" bodyend="209"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/AnimationEditing/CurveCommands.hpp" line="309" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/AnimationEditing/CurveCommands.hpp" bodystart="309" bodyend="315"/>
     <listofallmembers>
       <member refid="struct_bvr_1_1_i_sequencer_command_base_1ae6cc1697554d2519a77c29f31078a8f5" prot="protected" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>ActiveTrack</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_selection_command_1a0d0485a7d206c16db7f143fdf7f5aced" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>ForEachCurve</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_selection_command_1a2df0842f91d5aa5b4ff49c63685a3d7f" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>ForEachKeyframe</name></member>
-      <member refid="struct_bvr_1_1_i_sequencer_command_base_1ab9ffe36510b45b312b5790cb490a0b3c" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>GetCurve</name></member>
-      <member refid="struct_bvr_1_1_i_sequencer_command_base_1a65e6e18af2b2ce53586df556b49faaa8" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>GetCurve</name></member>
+      <member refid="struct_bvr_1_1_i_sequencer_command_base_1acd41bd65be1bf3422e82c7630553bd4d" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>GetCurve</name></member>
+      <member refid="struct_bvr_1_1_i_sequencer_command_base_1acc5be90d66607b8c980487e3739e9ff1" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>GetCurve</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_command_base_1aa477d16165abe1223be4b211994a0874" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>GetTrack</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_command_base_1ad872a75d50ae74ab290f4aedc2a70f2a" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>ISequencerCommandBase</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_selection_command_1a0e1ff8f2b332c3973dbf6e05c4a1f6c2" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>ISequencerSelectionCommand</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_selection_command_1adc9a4231f32e1ce25737563b83cdad5c" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>Selection</name></member>
-      <member refid="struct_bvr_1_1_s_move_selection_command_1a4cceb493126e205ea6c065370ce5bf56" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>SMoveSelectionCommand</name></member>
+      <member refid="struct_bvr_1_1_s_move_selection_command_1a4e813da3395f8a46e81935f5a54a05f3" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>SMoveSelectionCommand</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_selection_command_1a72304b2a58f2f7dca03268601226160d" prot="public" virt="non-virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>WeakSelection</name></member>
       <member refid="struct_bvr_1_1_i_sequencer_command_base_1ad324a8022a81d9c7870c9fc6444fc369" prot="public" virt="virtual"><scope>Bvr::SMoveSelectionCommand</scope><name>~ISequencerCommandBase</name></member>
     </listofallmembers>

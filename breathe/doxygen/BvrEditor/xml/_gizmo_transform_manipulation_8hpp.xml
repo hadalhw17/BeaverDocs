@@ -5,9 +5,10 @@
     <includes local="no">BvrEditorExport.hpp</includes>
     <includes local="yes">MousePickingRequest.hpp</includes>
     <includes local="no">Bvr.Math</includes>
+    <includedby refid="_gizmo_math_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoMath.hpp</includedby>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoTransformManipulation.hpp</label>
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoTransformManipulation.hpp</label>
         <link refid="_gizmo_transform_manipulation_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -26,6 +27,18 @@
         <label>MousePickingRequest.hpp</label>
       </node>
     </incdepgraph>
+    <invincdepgraph>
+      <node id="2">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoMath.hpp</label>
+        <link refid="_gizmo_math_8hpp_source"/>
+      </node>
+      <node id="1">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoTransformManipulation.hpp</label>
+        <link refid="_gizmo_transform_manipulation_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
     <innerclass refid="struct_bvr_1_1_gizmo_1_1_hit_proxy" prot="public">Bvr::Gizmo::HitProxy</innerclass>
     <innerclass refid="struct_bvr_1_1_gizmo_1_1_manip_event" prot="public">Bvr::Gizmo::ManipEvent</innerclass>
     <innerclass refid="struct_bvr_1_1_gizmo_1_1_transform_manipulation" prot="public">Bvr::Gizmo::TransformManipulation</innerclass>
@@ -46,7 +59,7 @@
 <codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>Bvr.Math;</highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>Bvr.Core;</highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Bvr<sp/>{</highlight></codeline>
+<codeline lineno="8" refid="namespace_bvr" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_bvr" kindref="compound">Bvr</ref><sp/>{</highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">App;</highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CEntity;</highlight></codeline>
 <codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CWorld;</highlight></codeline>
@@ -169,50 +182,59 @@
 <codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AngleSnap{1.f};</highlight></codeline>
 <codeline lineno="129"><highlight class="normal"></highlight></codeline>
 <codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>TManipulationFlags<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Flags<sp/>=<sp/>EManipulationFlags::Default;</highlight></codeline>
-<codeline lineno="131"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="132"><highlight class="normal"></highlight></codeline>
-<codeline lineno="133" refid="struct_bvr_1_1_gizmo_1_1_manipulation_config" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_gizmo_1_1_manipulation_config" kindref="compound">ManipulationConfig</ref><sp/>{</highlight></codeline>
-<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Activate(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>activate)<sp/>{<sp/>GizmoFlags[EGizmoFlags::Active]<sp/>=<sp/>activate;<sp/>}</highlight></codeline>
-<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>IsActive()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>GizmoFlags[EGizmoFlags::Active];<sp/>}</highlight></codeline>
-<codeline lineno="136"><highlight class="normal"></highlight></codeline>
-<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/><sp/><sp/><sp/><sp/><sp/>PositionSnap{1.f};</highlight></codeline>
-<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/><sp/><sp/><sp/><sp/><sp/>ScaleSnap{1.f};</highlight></codeline>
-<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AngleSnap{1.f};</highlight></codeline>
-<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>IsLocalSpace<sp/><sp/><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EnableSnapping<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>EGizmoMode<sp/><sp/>TransformMode<sp/><sp/>=<sp/>EGizmoMode::Default;</highlight></codeline>
-<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/>TGizmoFlags<sp/>GizmoFlags<sp/><sp/><sp/><sp/><sp/>=<sp/>{};</highlight></codeline>
-<codeline lineno="144"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="145"><highlight class="normal"></highlight></codeline>
-<codeline lineno="146" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag" kindref="compound">GizmoDrag</ref><sp/>{</highlight></codeline>
-<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/>DragFrom{};</highlight></codeline>
-<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/>RayOrigin{};</highlight></codeline>
-<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/>RayDirection{};</highlight></codeline>
-<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/>WasInitialised<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
-<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>float3<sp/>DragTo{};</highlight></codeline>
-<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>AxisDrag;</highlight></codeline>
-<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
-<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>CurrentAngle{};</highlight></codeline>
-<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>DeltaAngle{};</highlight></codeline>
-<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>Rotation;</highlight></codeline>
-<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
-<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/>THoveredOperations<sp/>Operations<sp/><sp/>=<sp/>EHoveredOperations::None;</highlight></codeline>
-<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>TEntity<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Manipulator<sp/>=<sp/>{};</highlight></codeline>
-<codeline lineno="162"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="163"><highlight class="normal"></highlight></codeline>
-<codeline lineno="164"><highlight class="normal">BVREDITOR_API<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_transform_manipulation" kindref="compound">TransformManipulation</ref>*<sp/>SpawnGizmo(CWorld&amp;<sp/>world,<sp/>TEntity<sp/>ent,</highlight></codeline>
-<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EGizmoMode<sp/><sp/>mode,</highlight></codeline>
-<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TEntity<sp/><sp/><sp/><sp/><sp/>manipulatorCamera,</highlight></codeline>
-<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TGizmoFlags<sp/>flags);</highlight></codeline>
-<codeline lineno="168"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>RemoveTransformGizmo(CWorld&amp;<sp/>world,<sp/>TEntity<sp/>hEnt);</highlight></codeline>
-<codeline lineno="169"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>TraceManipulationRay(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CEntity&amp;<sp/>dst);</highlight></codeline>
-<codeline lineno="170"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>RemoveManipulationRay(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CEntity&amp;<sp/>dst);</highlight></codeline>
-<codeline lineno="171"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>BuildTransformManupPlugin(App&amp;<sp/>app);</highlight></codeline>
-<codeline lineno="172"><highlight class="normal"></highlight></codeline>
-<codeline lineno="173"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Gizmos</highlight></codeline>
+<codeline lineno="132" refid="struct_bvr_1_1_gizmo_1_1_transform_manipulation_1ad699c19a42e55fa8f3516634592d73f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>THoveredOperations<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_transform_manipulation_1ad699c19a42e55fa8f3516634592d73f7" kindref="member">Hovered</ref>{};</highlight></codeline>
+<codeline lineno="133"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135" refid="struct_bvr_1_1_gizmo_1_1_manipulation_config" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_gizmo_1_1_manipulation_config" kindref="compound">ManipulationConfig</ref><sp/>{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Activate(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>activate)<sp/>{<sp/>GizmoFlags[EGizmoFlags::Active]<sp/>=<sp/>activate;<sp/>}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>IsActive()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>GizmoFlags[EGizmoFlags::Active];<sp/>}</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/><sp/><sp/><sp/><sp/><sp/>PositionSnap{1.f};</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/><sp/><sp/><sp/><sp/><sp/>ScaleSnap{1.f};</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AngleSnap{1.f};</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>IsLocalSpace<sp/><sp/><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EnableSnapping<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>EGizmoMode<sp/><sp/>TransformMode<sp/><sp/>=<sp/>EGizmoMode::Default;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/>TGizmoFlags<sp/>GizmoFlags<sp/><sp/><sp/><sp/><sp/>=<sp/>{};</highlight></codeline>
+<codeline lineno="146"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag" kindref="compound">GizmoDrag</ref><sp/>{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/>DragFrom{};</highlight></codeline>
+<codeline lineno="151" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1aaa25f9a30609318e4f1014dbb11feb10" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1aaa25f9a30609318e4f1014dbb11feb10" kindref="member">AxisFlip</ref>{1.f};</highlight></codeline>
+<codeline lineno="153" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a929212906ca2d80317dc5b1adab537fa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a929212906ca2d80317dc5b1adab537fa" kindref="member">HandleWorldLength</ref>{1.f};</highlight></codeline>
+<codeline lineno="155" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a3a7035da32befb921b54f8dc0af4203a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>float3<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a3a7035da32befb921b54f8dc0af4203a" kindref="member">GridStep</ref>{};</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/>WasInitialised<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="160" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1ada2e565be5ffd8ab3547eaf78f0dc6c0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>float3<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1ada2e565be5ffd8ab3547eaf78f0dc6c0" kindref="member">DragTo</ref>{};</highlight></codeline>
+<codeline lineno="162" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a5516d6de4a2643d1c8bf0792dd76abb8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>float3<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a5516d6de4a2643d1c8bf0792dd76abb8" kindref="member">StartScale</ref>{};</highlight></codeline>
+<codeline lineno="164" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1ade7a9e7a9bdd974a79ebc152eb013d80" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>float3<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1ade7a9e7a9bdd974a79ebc152eb013d80" kindref="member">AppliedScale</ref>{};</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>AxisDrag;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="168" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a89ffa60fa852a8c4eef0273ceacf92f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a89ffa60fa852a8c4eef0273ceacf92f3" kindref="member">CurrentAngle</ref>{};</highlight></codeline>
+<codeline lineno="170" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1acd53a1ab0aba3be7a30a29bb01dd98f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1acd53a1ab0aba3be7a30a29bb01dd98f4" kindref="member">DeltaAngle</ref>{};</highlight></codeline>
+<codeline lineno="172" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a9c400e41d7b795bcc78b13ae4ab653f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a9c400e41d7b795bcc78b13ae4ab653f5" kindref="member">AccumAngle</ref>{};</highlight></codeline>
+<codeline lineno="174" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a6122d21ca7cb9ed9449eda133b151991" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a6122d21ca7cb9ed9449eda133b151991" kindref="member">AppliedAngle</ref>{};</highlight></codeline>
+<codeline lineno="177" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a74532312602426ed2ea8ca7f96d0e8f5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a74532312602426ed2ea8ca7f96d0e8f5" kindref="member">StartAngle</ref>{};</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>float3<sp/>Axis{};</highlight></codeline>
+<codeline lineno="180" refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a9558d960f863131dc524d46453352b7f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>float3<sp/><ref refid="struct_bvr_1_1_gizmo_1_1_gizmo_drag_1a9558d960f863131dc524d46453352b7f" kindref="member">StartDir</ref>{};</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/>Rotation;</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/>THoveredOperations<sp/>Operations<sp/><sp/>=<sp/>EHoveredOperations::None;</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/>TEntity<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Manipulator<sp/>=<sp/>{};</highlight></codeline>
+<codeline lineno="185"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal">BVREDITOR_API<sp/>TransformManipulation*<sp/>SpawnGizmo(CWorld&amp;<sp/>world,<sp/>TEntity<sp/>ent,</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>EGizmoMode<sp/><sp/>mode,</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TEntity<sp/><sp/><sp/><sp/><sp/>manipulatorCamera,</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>TGizmoFlags<sp/>flags);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>RemoveTransformGizmo(CWorld&amp;<sp/>world,<sp/>TEntity<sp/>hEnt);</highlight></codeline>
+<codeline lineno="192"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>TraceManipulationRay(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CEntity&amp;<sp/>dst);</highlight></codeline>
+<codeline lineno="193"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>RemoveManipulationRay(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CEntity&amp;<sp/>dst);</highlight></codeline>
+<codeline lineno="194"><highlight class="normal">BVREDITOR_API<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>BuildTransformManupPlugin(App&amp;<sp/>app);</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"></highlight></codeline>
+<codeline lineno="196"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Gizmos</highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoTransformManipulation.hpp"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/GizmoTransformManipulation.hpp"/>
   </compounddef>
 </doxygen>

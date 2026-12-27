@@ -1,0 +1,435 @@
+Golden image tests
+==================
+
+.. toctree::
+   :maxdepth: 1
+
+   golden_tests_bugs
+
+A golden image test renders a scene, takes a screenshot and compares it with a reference image, the *golden*,
+that is stored next to the test. It catches what unit tests cannot: a shader that compiles but shades wrong, a
+pass that stopped running, a sprite that is drawn in the wrong place.
+
+The framework is ``BvrGoldenTesting`` in ``Beaver/Code/Tests/GoldenTesting``. Every module can own a *suite*, an
+executable with the tests of that module:
+
+=======================  ==============================================  =======================================
+Suite                    Sources                                         Covers
+=======================  ==============================================  =======================================
+``RendererGoldenTests``  ``Beaver/Code/BvrRenderer/GoldenTests``         meshes, materials, lights, shadows,
+                                                                         cameras, render layers
+``SpriteGoldenTests``    ``Beaver/Code/BvrSprite/GoldenTests``           sprite geometry, textures, blending
+``SVGGoldenTests``       ``Beaver/Code/BvrSVG/GoldenTests``              shapes, paths, strokes, gradients
+``UIGoldenTests``        ``Beaver/Code/BvrUI/GoldenTests``               UI layout and widgets
+``ParticleGoldenTests``  ``Beaver/Code/BvrVFX/GoldenTests``              emitter shapes and modifiers, blending,
+                                                                         forces, colliders, sub emitters, ribbons
+=======================  ==============================================  =======================================
+
+Golden tests need a GPU. CI builds them, so that they keep compiling, but never runs them.
+
+Running
+-------
+
+Build a suite and run its executable from anywhere, it knows where the engine and its golden images are:
+
+.. code-block:: sh
+
+   cmake --build --preset windows_default --config profile --target RendererGoldenTests
+   Build/bin/AMD64/profile/RendererGoldenTests.exe
+
+   # every test of every suite through ctest
+   ctest --preset windows_golden -j 4
+
+The tests of a suite run one after the other in its process, which starts the engine once. A test that crashes
+ends the run: the crash report names it and has the stack, the test is ``Crashed`` in the report and the tests
+after it keep the results of the run before. A frame that does not end within ``--timeout`` is reported the same
+way. With ``--isolate`` every test gets a process of its own
+instead: a test that crashes, asserts or hangs is reported and the others still run, at three times the run time.
+ctest runs the tests that way. The exit code is the number of tests that failed. An argument that is not an
+option is an error, nothing runs. The most useful options, ``--help`` lists all of them:
+
+============================  ==========================================================================
+``--list``                    List the tests and exit
+``--filter <patterns>``       Run the tests named by the comma separated patterns. ``*`` and ``?`` are
+                              wildcards, a pattern that starts with ``~`` excludes what it matches:
+                              ``--filter Text`` is that one test, ``--filter "Text*,~TextGlyphs"`` is not
+``--isolate``                 Run every test in a process of its own
+``--jobs <n>``                Test processes that run at the same time with ``--isolate``. More than two
+                              rarely helps, the start of the renderer is what takes the time
+``--timeout <seconds>``       Time after which the process of a test is killed, and after which a frame
+                              that does not end is reported as a crash, 120 by default
+``--headless``                Render offscreen only, no window is opened. This is the default
+``--window``                  Also show the scene of every test in a window
+``--hold <seconds>``          Time a finished test stays in the window, 1 by default
+``--update``                  Write the golden images that are missing or fail the comparison
+``--update-all``              Write every golden image that is not pixel identical
+``--accept <patterns>``       Make screenshots of the last run the golden images, see below
+``--report``                  Open the report in the browser after the run
+``--show-report``             Open the report of the last run and exit
+``--run-disabled``            Also run the tests registered with ``BVR_GOLDEN_TEST_DISABLED``
+``--output-dir <dir>``        Where the screenshots and the report go, instead of ``Build/GoldenTests``
+``--threshold <0-255>``       Per channel difference that still counts as equal, 8 by default
+``--max-diff <fraction>``     Fraction of pixels allowed over the threshold, 0.001 by default
+``--max-cluster <n>``         Pixels over the threshold allowed within any 16x16 pixels, 12 by default
+``--cvars <name=value,...>``  Console variables to set, e.g. ``sys.MultithreadedApp=false``
+``--min-frames <n>``          Makes every screenshot wait for at least n frames, to tell a scene that
+                              needs longer to settle from a real difference
+``--compression-stats``       Print the size of the screenshots of the run in every encoding
+============================  ==========================================================================
+
+Headless and windowed runs take the same screenshots: the camera of a test always renders to an offscreen image. A
+headless run starts the engine with ``SEngineStartupParams::m_bHeadless``, which creates no main window.
+With ``--window`` a second camera mirrors it to the window, for a person to look at.
+
+What a test can end as:
+
+=================  ====================================================================================
+``Passed``         Pixel identical to its golden image
+``Drifted``        Within the tolerance, but not identical. Does not fail the run. A suite that drifts
+                   on the machine its goldens were made on is about to fail: look at what changed
+``KnownBug``       Still shows the engine bug it is registered with, see below. Does not fail the run
+``Failed``         Differs from its golden image by more than the tolerance
+``Changed``        A known bug test that no longer looks the way its bug did, or no longer crashes
+``MissingGolden``  There is no image to compare with, ``--update`` writes it
+``Error``          No screenshot: the set up was skipped or called ``Golden::Fail``, the test timed out,
+                   or its process ended without the report of a crash
+``Crashed``        The process of the test went down, or the run ended during the test. The line
+                   that says so is followed by the stack
+``Updated``        The golden image was written by this run
+``Skipped``        Disabled, and the run was not asked for it
+=================  ====================================================================================
+
+Debugging a test
+----------------
+
+``--open <Test>`` shows one test in a window and keeps it there until the window is closed:
+
+.. code-block:: sh
+
+   Build/bin/AMD64/profile/RendererGoldenTests.exe --open SunShadows
+
+The name is the exact name of the test as ``--list`` prints it, whatever it is registered as. No screenshot is
+taken, nothing is compared or written and the test never times out. The world keeps running with the fixed
+timestep of the tests, so a scene that moves keeps moving.
+
+* **Debugger**: make the suite the startup project, or attach to it, with ``--open <Test>`` as its arguments.
+  To debug the comparison itself use ``--filter <Test>`` without ``--isolate``.
+* **RenderDoc**: launch the suite executable from RenderDoc with ``--open <Test>`` as its command line arguments,
+  the working directory does not matter. A captured frame holds the camera of the test, which still renders to
+  its offscreen image ``Golden_<Test>`` at the size of the screenshot, and the camera that mirrors it to the
+  window. With several screenshot cameras in a test all of them are in the capture, the window shows the first.
+* ``--cvars`` works with it, for example ``--cvars sys.MultithreadedApp=false``.
+
+Opening a test as a level in the editor is not possible yet: a test is a function that fills a world, it is not
+stored as a scene.
+
+The report
+----------
+
+Every run writes its screenshots and a report to ``Build/GoldenTests`` (``BVR_GOLDEN_OUTPUT_DIR``):
+
+.. code-block:: text
+
+   Build/GoldenTests/
+       index.html                       the report, shows the last result of every test of every suite
+       RendererGoldenTests/
+           results.js                   data of the report
+           LitCube.json                 result of the test, for tools
+           LitCube.log                  with --isolate: what the process of the test printed, and its stack
+                                        if it crashed
+           LitCube.golden.png           the golden the screenshot was compared with
+           LitCube.actual.png           the screenshot
+           LitCube.diff.png             only if they are not identical
+
+``index.html`` shows golden, actual and diff side by side for every screenshot, with the number of differing pixels
+and the largest difference. Every suite is a group that folds, with its counts in the heading. The page opens on
+the tests that need attention if there are any. Holding the mouse button on the actual image swaps in the golden,
+which shows small shifts better than the diff does.
+
+A run of some tests, with ``--filter`` or through ctest, replaces the results of those tests only. The report
+keeps the last result of the others, every test shows when it ran.
+
+In the diff, pixels over the threshold are red on a dimmed copy of the golden. Pixels that differ within the
+tolerance are tinted yellow: they do not fail the test, they make it ``Drifted``.
+
+Accepting a screenshot
+^^^^^^^^^^^^^^^^^^^^^^
+
+A screenshot that differs from its golden image, or has none, has a box *Accept as the golden image* in the
+report. A page cannot write files, so the report shows the command for what is ticked, one per suite, with a
+button that copies it:
+
+.. code-block:: sh
+
+   "…/UIGoldenTests.exe" --output-dir "…/Build/GoldenTests" --golden-dir "…/Golden" --accept Text,FlexWrap.Top
+
+``--accept`` takes the names of tests or of images (``<Test>`` or ``<Test>.<Screenshot>``) with the wildcards and
+exclusions of ``--filter``. It does not start the engine and renders nothing: the ``*.actual.png`` that the last
+run of the test left in the output directory becomes the golden image, so what is accepted is exactly what was
+looked at. The picture of a known bug goes to ``Golden/KnownBugs/``. The stored results and the report are
+updated, the screenshot shows as ``Updated``. Screenshots that passed are left alone, whatever the patterns say.
+
+``--update`` and ``--update-all`` are the other way: they run the tests and write every golden that fails, or is
+not identical, without anybody having looked. Use them when the pictures were reviewed some other way.
+
+A golden image stores the GPU and the driver version it was rendered on, in a text chunk of the PNG. The report
+shows it next to the screenshot, and a comparison that fails on a different GPU or driver says so. Goldens from
+before this was stored do not say.
+
+A run also lists the stale images of the golden directory, on the console and at the top of its suite in the
+report: images of a test that no longer exists, of a screenshot that was renamed, and the picture of a known bug
+whose test is registered as a regular one now, or the other way round. They do not fail the run. Which
+screenshots a test takes is only known once it ran, so a renamed screenshot is found by a run that includes its
+test. A test that is registered differently in another build of the suite keeps the images of that build with
+``BVR_GOLDEN_KEEP_IMAGES(Test, Regular)`` or ``BVR_GOLDEN_KEEP_IMAGES(Test, KnownBug)``.
+
+Writing a test
+--------------
+
+A test is a system that sets up a scene. It gets its arguments from the scheduler like any other system,
+``CWorld&`` is a world created for this test alone. The framework finds the cameras that carry a
+``Golden::Screenshot``, gives them an offscreen render target and does the rest.
+
+.. code-block:: c++
+
+   #include <GoldenTesting/GoldenTest.hpp>
+
+   import std;
+   import Bvr.Math;
+   import Bvr.Core;
+
+   using namespace Bvr;
+
+   void LitCube(CWorld& world, Assets<CMesh>& meshes, Assets<PBRMaterial>& materials) {
+       Golden::AddEnvironment(world);
+       Golden::AddCamera(world, Camera::Perspective(64.f),
+                         Golden::LookingAt({2.f, 11.5f, 3.f}, {0.f, 10.f, 0.f}));
+       Golden::AddMesh(world, meshes, materials, Geometry::Cube(2, 2, 2),
+                       TransformComponent{}.Translation({0.f, 10.f, 0.f}),
+                       Golden::MakeMaterial({0.9f, 0.2f, 0.15f, 1.f}));
+   }
+   BVR_GOLDEN_TEST(LitCube);
+
+Build, run, **look at the image in the report**, accept it there, then commit ``Golden/LitCube.png`` with the test.
+A golden that was never looked at only proves that the renderer still draws what it drew, not that it was right.
+
+The helpers of ``GoldenScene.hpp``:
+
+==============================  ===========================================================================
+``Golden::AddCamera``           Active camera with a ``Screenshot``
+``Golden::Add2DCamera``         Camera for scenes laid out in pixels: sprites, UI, vector graphics
+``Golden::AddEnvironment``      Sun, fixed exposure, no fog, no clouds. Without it a scene has no light
+``Golden::AddMesh``             Entity with a mesh and a ``PBRMaterial``
+``Golden::MakeMaterial``        Opaque material of the deferred pipeline, optionally textured
+``Golden::LookingAt``           Transform at a position that faces a target
+``Golden::MakeCheckerboard``,   Textures generated in code. Tests do not load asset files
+``MakeSolidColour``,
+``MakeTexture``
+``Golden::Fail``                Ends the test as an error with a message
+==============================  ===========================================================================
+
+A set up that cannot build its scene says so instead of leaving a picture that is wrong for no visible reason:
+
+.. code-block:: c++
+
+   if (!hFont)
+       return Golden::Fail("BalooBhaijaan2-Regular.ttf did not load");
+
+When to take the screenshot
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``Golden::Screenshot`` is a component of the camera entity and says when it is taken:
+
+.. code-block:: c++
+
+   Golden::Screenshot{}                        // after 8 frames, enough for a static scene
+   Golden::Screenshot::AfterFrames(30)
+   Golden::Screenshot::AfterSeconds(0.5f)      // of simulated time
+   Golden::Screenshot::WhenReady()             // once Golden::Ready is added to the camera entity
+
+   Golden::Screenshot::AfterFrames(30).Named("Top").Size(256, 256).Tolerance(4, 0.f).MaxCluster(0)
+
+``WhenReady`` is for a scene that only knows at runtime that it finished setting up: a system of the test adds the
+``Golden::Ready`` tag to the camera entity when that happened.
+
+Whatever the trigger, a screenshot also waits until the scene has reached the GPU: the thread pools are
+idle, no mesh or image asset is waiting to be extracted, and every mesh of the world has finished
+uploading. The renderer leaves a draw out while its mesh uploads, it does not wait for it. The clock of the test
+stands still during that wait: the timestep is 0 and the frames are not counted, so a scene that moves is in the
+same state when it is captured however long the uploads took. Frames that a system of a test counts itself still
+pass. The frame counts are still needed for what settles over frames without being an asset: UI layout,
+accumulated effects.
+
+A test can have several cameras with a ``Screenshot`` as long as they are ``Named`` differently, the images are
+``<Test>.<Name>.png``. Screenshots are 1280x720 unless ``Size`` says otherwise. Much smaller ones hide or
+exaggerate what the renderer does: at 320x240 the noise of the sun shadows on a lit floor was two and a half times
+as strong as at 720p.
+
+Systems and resources of a suite
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tests that need their own systems put them in a plugin and register it. It is added to the app once, before the
+tests run:
+
+.. code-block:: c++
+
+   struct SpinPlugin {
+       void Build(App& app) { app.AddSystem(DefaultStages::UPDATE, &SpinMeshes); }
+   };
+   BVR_GOLDEN_PLUGIN(SpinPlugin);
+
+Tests that hit an engine bug
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A scene that the engine renders wrong, or that crashes it, is not given a golden and is not left out either. It is
+registered with what is wrong and described in :doc:`golden_tests_bugs`:
+
+.. code-block:: c++
+
+   BVR_GOLDEN_TEST_KNOWN_BUG(SkewTransforms, "SkewX and SkewY are swapped");
+   BVR_GOLDEN_TEST_CRASHES(SquareLineCaps, "Asserts in StrokeBrush::DrawCaps_Square");
+
+A known bug test runs with all the others, one that is expected to crash in a process of its own. Its screenshot is compared with a picture of the bug, which
+``--update`` writes to ``Golden/KnownBugs/``, and it ends as ``KnownBug`` as long as it looks like that. When it
+stops, it is ``Changed`` and fails the run: either the bug was fixed, then register the test with
+``BVR_GOLDEN_TEST``, delete the picture of the bug and capture a golden, or it turned into a different bug, then
+look at it and ``--update``. A test that is expected to crash is ``Changed`` once it no longer does.
+
+``BVR_GOLDEN_TEST_DISABLED`` is left for a scene that cannot be compared at all, one that renders differently on
+every run. It only runs with ``--run-disabled``.
+
+Adding a suite to a module
+--------------------------
+
+.. code-block:: text
+
+   Beaver/Code/BvrSprite/
+       CMakeLists.txt                   add: bvr_golden_test_module(GoldenTests)
+       GoldenTests/
+           CMakeLists.txt
+           SpriteGoldenTests.cpp
+           Golden/*.png
+
+.. code-block:: cmake
+
+   # GoldenTests/CMakeLists.txt
+   bvr_add_golden_tests(SpriteGoldenTests
+       SOURCES SpriteGoldenTests.cpp
+       PLUGINS BvrSprite)
+
+``PLUGINS`` are the engine plugins the tests need on top of the renderer and the 3D engine. They are linked, and
+loaded before the tests run. ``LIBS`` links further libraries, ``GOLDEN_DIR`` moves the golden images.
+``main`` comes from the framework.
+
+``-DENABLE_GOLDEN_TESTS=OFF`` removes the framework and every suite from the build. The option does not depend
+on ``ENABLE_TESTING``.
+
+Building a suite registers every one of its tests in ctest as ``<Suite>.<Test>`` with the label ``golden``:
+``ctest --preset windows_golden -R UIGoldenTests.Text``. The test presets that CI uses (``windows_default``,
+``linux_default``) exclude that label, ``windows_golden`` and ``linux_golden`` run nothing else.
+
+How a run works
+---------------
+
+The runner is a resource and a handful of systems in two single threaded stages, ``golden_begin`` after ``first``
+and ``golden_end`` after the renderer's clean up. For every test:
+
+1. Wait until the engine's thread pools have been idle for a few frames, so that work left over from start up or
+   from the previous test does not land in this one.
+2. Create an unpaused world and run the set up system on it once. A set up system that the scheduler skips,
+   because one of its arguments does not exist, fails the test with a message that says so.
+3. A world system gives every new ``Screenshot`` camera a render target of the requested size.
+4. A world system counts frames per screenshot. When its trigger is reached, it adds the renderer's
+   ``OutputReadback`` to the camera.
+5. The read back image is compared, and written to the output directory. Once every screenshot of the test is in,
+   the world is released with everything in it.
+
+With ``--isolate`` the executable of a suite starts itself once per test instead, with ``--child <Test>``, and
+collects what each process leaves behind: its result in ``<Test>.json`` and its output in ``<Test>.log``. A
+process that ends without a result crashed, the reason and the stack are in its log. One that takes longer than
+``--timeout`` is killed. Tests that are expected to crash always run like that.
+
+What keeps the results the same from run to run:
+
+* **Fixed timestep.** ``CTimestep`` and ``CTime`` are overwritten with 1/60 s per frame, counted from the start of
+  the test, and with 0 while the test waits for its assets. ``AfterSeconds(0.5f)`` is 30 simulated frames on
+  every machine.
+* **Console variables per test.** A console variable that a test changes is set back before the next one.
+* **A world per test.** Nothing a test creates is visible to the next one. Tests are sorted by name and the result
+  of a test does not depend on which tests ran before it: every suite passes pixel identical with ``--isolate``
+  too.
+* **A fixed environment.** ``AddEnvironment`` pins the exposure and its automatic compensation, so that a change of
+  one object does not change the brightness of the whole picture, and turns fog and volumetric clouds off, which are
+  accumulated over frames.
+* **Instant eye adaptation.** Tests that turn automatic exposure on follow the brightness of the scene. The
+  runner sets ``r.EyeAdaptationSpeed`` so high that no frame from before the uploads finished affects it.
+* **No dithering.** The runner sets ``r.OutputDither=false``. Blue noise in the output is not a source of
+  flakiness, it is the same every frame, but it doubles the size of every golden image.
+
+On the development machine (RTX 4070 SUPER) repeated runs are bit identical. The default tolerance, a difference
+of 8 per channel on up to 0.1% of the pixels, is there for other GPUs and driver versions, which round
+differently. Rounding differences are scattered over the picture, so on top of that no 16x16 pixels may hold more
+than 12 pixels over the threshold: 0.1% of 1280x720 is 921 pixels, enough for a missing icon or a border of one
+pixel, which would pass otherwise. ``Screenshot::MaxCluster`` and ``--max-cluster`` change that limit. A test that needs more than that on the machine it was made on is flaky, and should wait for
+something (``AfterFrames``, ``WhenReady``) instead of getting a larger tolerance.
+
+Size of the golden images
+-------------------------
+
+Golden images live in git, through LFS as every ``*.png`` of the repository, so their size was measured. The ten
+1280x720 screenshots of ``RendererGoldenTests``:
+
+================================================================  ============  =========  ===============
+Encoding                                                          Bytes         Of raw     Encoding time
+================================================================  ============  =========  ===============
+Raw RGBA8                                                         36 864 000   100%
+PNG, ``stb_image_write``                                           1 921 861   5.21%     0.5 s
+PNG RGBA8, lodepng defaults (what ``CImageSaver`` writes)          1 194 195   3.24%     1.8 s
+PNG, smallest colour type                                          1 064 147   2.89%     1.5 s
+PNG, smallest colour type, strongest deflate, entropy filter         832 927   2.26%     6.5 s
+PNG, as above, brute force filter                                    813 667   2.21%     189 s
+**PNG, smallest of zero, minsum and entropy filters (goldens)**    **819 779**  **2.22%**  **9.0 s**
+PNG as goldens, posterised to 6 bits per channel (lossy)             375 055   1.02%
+PNG as goldens, posterised to 5 bits per channel (lossy)             217 686   0.59%
+PNG as goldens, posterised to 4 bits per channel (lossy)             140 013   0.38%
+JPEG quality 95 (lossy)                                              633 944   1.72%     93 ms
+JPEG quality 80 (lossy)                                              281 367   0.76%     57 ms
+================================================================  ============  =========  ===============
+
+The same ten screenshots at 320x240 were 158 294 bytes as goldens, a twelfth of the pixels and a fifth of the
+size. The encoding time is only spent when a golden is written, the images of a run are written with a fast encoder.
+The three filter strategies of a golden are encoded side by side, which is why it takes less than their sum.
+
+What follows from it:
+
+* The largest saving is not in the encoder. **Turning the output dither off halves the files** (249 KB to 129 KB
+  for six of the images at 320x240).
+* Goldens are **lossless PNG**: the alpha channel is dropped when it is opaque, the colour type is the smallest
+  that holds the image (a UI screenshot with few colours becomes a palette image), deflate uses its largest
+  window, and the smallest result of three filter strategies is kept. That is 20% less than the engine's own PNG
+  writer. The brute force filter gains another 2% for twelve times the encoding time and is not used.
+* The screenshots of a run (``*.actual.png``) are written with the fast settings, they are not stored.
+* JPEG is small but its artefacts are larger than the tolerance around every edge, and it cannot be compared
+  exactly. Not used.
+* ``--golden-bits <5-8>`` posterises the golden images that ``--update`` writes. 6 bits halve them again and all
+  tests still pass with the default tolerance, the error of at most 3 is well below it. It is off by default: a
+  lossless golden lets a run report *identical*, and leaves the whole tolerance for differences between GPUs. It
+  is there for a suite that grows large. 4 bits are not offered, their error of up to 15 is more than the
+  tolerance.
+
+The framework has unit tests of its own, ``GoldenTestingUnitTests`` in ``Tests/GoldenTesting/Tests``: the
+comparison, the PNG encoding, the stored results and the report, the filters, the options and the stale images.
+They need no GPU and run with the other unit tests in CI.
+
+Limits
+------
+
+* Golden images made on one GPU are compared on others with a tolerance, there is one set of goldens, not one
+  per vendor.
+* Without ``--isolate`` a test that crashes takes the tests after it down with it. The crash report names the
+  test, the tests after it are not run.
+* ``--isolate`` takes about three times as long: every process starts the renderer, which takes half a second
+  and does not get faster with more than two processes at a time.
+* The wait for uploads knows about meshes and images. A material that is still waiting for a texture, and the
+  draw lists of the UI and SVG modules, cannot be seen from outside the renderer.
+* The background of a camera without an environment is undefined, a 2D scene has to cover the picture.

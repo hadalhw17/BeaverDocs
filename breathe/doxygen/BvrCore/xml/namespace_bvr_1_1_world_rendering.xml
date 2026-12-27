@@ -4,18 +4,22 @@
     <compoundname>Bvr::WorldRendering</compoundname>
     <innerclass refid="struct_bvr_1_1_world_rendering_1_1_plugin" prot="public">Bvr::WorldRendering::Plugin</innerclass>
     <sectiondef kind="func">
-      <memberdef kind="function" id="_render_system_8hpp_1ae5c17e089669e84ae97c6e3d22425592" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="_render_system_8hpp_1aca023d140d751b2f885d67d5cdeca19f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void Bvr::WorldRendering::ExtractRenderInfos</definition>
-        <argsstring>(IBvrRenderer &amp;renderer, IBvrEngine &amp;beaver, App &amp;app, CWorld &amp;world, Query&lt; With&lt; SRenderInfo, Camera &gt; &gt; query)</argsstring>
+        <argsstring>(WRes&lt; RenderWorld &gt; renderWorld, IBvrRenderer &amp;renderer, const IBvrEngine &amp;beaver, App &amp;app, const Query&lt; With&lt; Renderer::RenderView, Camera, ViewLayout, ComputedRenderMatrix, Option&lt; Renderer::PipelineFlagsOverride &gt;, Option&lt; Renderer::CursorPositionOffsetOverride &gt;, Option&lt; Renderer::RenderModeOverride &gt; &gt; &gt; &amp;cameras)</argsstring>
         <name>ExtractRenderInfos</name>
         <qualifiedname>Bvr::WorldRendering::ExtractRenderInfos</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_w_res" kindref="compound">WRes</ref>&lt; <ref refid="struct_bvr_1_1_render_world" kindref="compound">RenderWorld</ref> &gt;</type>
+          <declname>renderWorld</declname>
+        </param>
         <param>
           <type><ref refid="struct_bvr_1_1_i_bvr_renderer" kindref="compound">IBvrRenderer</ref> &amp;</type>
           <declname>renderer</declname>
         </param>
         <param>
-          <type><ref refid="struct_bvr_1_1_i_bvr_engine" kindref="compound">IBvrEngine</ref> &amp;</type>
+          <type>const <ref refid="struct_bvr_1_1_i_bvr_engine" kindref="compound">IBvrEngine</ref> &amp;</type>
           <declname>beaver</declname>
         </param>
         <param>
@@ -23,12 +27,8 @@
           <declname>app</declname>
         </param>
         <param>
-          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
-          <declname>world</declname>
-        </param>
-        <param>
-          <type><ref refid="class_bvr_1_1_e_c_s_1_1_t_query" kindref="compound">Query</ref>&lt; <ref refid="struct_bvr_1_1_e_c_s_1_1_with" kindref="compound">With</ref>&lt; <ref refid="struct_bvr_1_1_s_render_info" kindref="compound">SRenderInfo</ref>, <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref> &gt; &gt;</type>
-          <declname>query</declname>
+          <type>const Query&lt; With&lt; <ref refid="struct_bvr_1_1_renderer_1_1_render_view" kindref="compound">Renderer::RenderView</ref>, <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref>, <ref refid="struct_bvr_1_1_view_layout" kindref="compound">ViewLayout</ref>, <ref refid="struct_bvr_1_1_computed_render_matrix" kindref="compound">ComputedRenderMatrix</ref>, Option&lt; <ref refid="struct_bvr_1_1_renderer_1_1_pipeline_flags_override" kindref="compound">Renderer::PipelineFlagsOverride</ref> &gt;, Option&lt; <ref refid="struct_bvr_1_1_renderer_1_1_cursor_position_offset_override" kindref="compound">Renderer::CursorPositionOffsetOverride</ref> &gt;, Option&lt; <ref refid="struct_bvr_1_1_renderer_1_1_render_mode_override" kindref="compound">Renderer::RenderModeOverride</ref> &gt; &gt; &gt; &amp;</type>
+          <declname>cameras</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -36,17 +36,43 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="13" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="13" bodyend="36"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="15" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="15" bodyend="81"/>
       </memberdef>
-      <memberdef kind="function" id="_render_system_8hpp_1a1d05c3f2b2c93e7a712cd18080ef9fbb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="_render_system_8hpp_1a26909827973d8d48ae3e6ee8d9a73a4c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void Bvr::WorldRendering::UpdateCameraProjection</definition>
-        <argsstring>(Query&lt; With&lt; SRenderInfo, TRenderTarget, Camera &gt; &gt; query, const Window::Windows &amp;windows, const Assets&lt; CImage &gt; &amp;images)</argsstring>
-        <name>UpdateCameraProjection</name>
-        <qualifiedname>Bvr::WorldRendering::UpdateCameraProjection</qualifiedname>
+        <definition>void Bvr::WorldRendering::InitComputedRenderMatrix</definition>
+        <argsstring>(CWorld &amp;w, const Query&lt; With&lt; Camera, TransformComponent &gt;, WithOut&lt; ComputedRenderMatrix &gt; &gt; &amp;cameras)</argsstring>
+        <name>InitComputedRenderMatrix</name>
+        <qualifiedname>Bvr::WorldRendering::InitComputedRenderMatrix</qualifiedname>
         <param>
-          <type><ref refid="class_bvr_1_1_e_c_s_1_1_t_query" kindref="compound">Query</ref>&lt; <ref refid="struct_bvr_1_1_e_c_s_1_1_with" kindref="compound">With</ref>&lt; <ref refid="struct_bvr_1_1_s_render_info" kindref="compound">SRenderInfo</ref>, <ref refid="struct_bvr_1_1_renderer_1_1_s_render_target" kindref="compound">TRenderTarget</ref>, <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref> &gt; &gt;</type>
-          <declname>query</declname>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <param>
+          <type>const Query&lt; With&lt; <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref>, <ref refid="struct_bvr_1_1_transform_component" kindref="compound">TransformComponent</ref> &gt;, WithOut&lt; <ref refid="struct_bvr_1_1_computed_render_matrix" kindref="compound">ComputedRenderMatrix</ref> &gt; &gt; &amp;</type>
+          <declname>cameras</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="84" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="84" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_system_8hpp_1a8a324415f531313cbd507be2c790243c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::WorldRendering::ComputeViewLayout</definition>
+        <argsstring>(CWorld &amp;w, const Query&lt; With&lt; Camera, TRenderTarget &gt; &gt; &amp;cameras, const Window::Windows &amp;windows, const Assets&lt; CImage &gt; &amp;images)</argsstring>
+        <name>ComputeViewLayout</name>
+        <qualifiedname>Bvr::WorldRendering::ComputeViewLayout</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <param>
+          <type>const Query&lt; With&lt; <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref>, <ref refid="namespace_bvr_1a9b8e00f7fbd455286ff5ae411884c888" kindref="member">TRenderTarget</ref> &gt; &gt; &amp;</type>
+          <declname>cameras</declname>
         </param>
         <param>
           <type>const Window::Windows &amp;</type>
@@ -62,16 +88,16 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="38" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="38" bodyend="89"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="92" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="92" bodyend="119"/>
       </memberdef>
-      <memberdef kind="function" id="_render_system_8hpp_1ad19467dbd94d601d57c0032fffb73ad9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="_render_system_8hpp_1a1ce45f0b12d9e53fccdf86d7cfc49d69" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void Bvr::WorldRendering::UpdateCameraView</definition>
-        <argsstring>(Query&lt; With&lt; SRenderInfo, WorldSpaceTransform &gt; &gt; query)</argsstring>
-        <name>UpdateCameraView</name>
-        <qualifiedname>Bvr::WorldRendering::UpdateCameraView</qualifiedname>
+        <definition>void Bvr::WorldRendering::UpdateCameraProjection</definition>
+        <argsstring>(Query&lt; With&lt; ViewLayout, Camera, Mut&lt; ComputedRenderMatrix &gt;, Option&lt; Renderer::PipelineFlagsOverride &gt; &gt; &gt; query)</argsstring>
+        <name>UpdateCameraProjection</name>
+        <qualifiedname>Bvr::WorldRendering::UpdateCameraProjection</qualifiedname>
         <param>
-          <type><ref refid="class_bvr_1_1_e_c_s_1_1_t_query" kindref="compound">Query</ref>&lt; <ref refid="struct_bvr_1_1_e_c_s_1_1_with" kindref="compound">With</ref>&lt; <ref refid="struct_bvr_1_1_s_render_info" kindref="compound">SRenderInfo</ref>, <ref refid="struct_bvr_1_1_world_space_transform" kindref="compound">WorldSpaceTransform</ref> &gt; &gt;</type>
+          <type>Query&lt; With&lt; <ref refid="struct_bvr_1_1_view_layout" kindref="compound">ViewLayout</ref>, <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref>, Mut&lt; <ref refid="struct_bvr_1_1_computed_render_matrix" kindref="compound">ComputedRenderMatrix</ref> &gt;, Option&lt; <ref refid="struct_bvr_1_1_renderer_1_1_pipeline_flags_override" kindref="compound">Renderer::PipelineFlagsOverride</ref> &gt; &gt; &gt;</type>
           <declname>query</declname>
         </param>
         <briefdescription>
@@ -80,20 +106,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="92" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="92" bodyend="101"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="122" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="122" bodyend="152"/>
       </memberdef>
-      <memberdef kind="function" id="_render_system_8hpp_1aaad743404f6222152370f094f808d557" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="_render_system_8hpp_1a922e5a85355d293fdc65c50296c23286" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::WorldRendering::UpdateCameraView</definition>
+        <argsstring>(Query&lt; With&lt; Mut&lt; ComputedRenderMatrix &gt;, WorldSpaceTransform &gt; &gt; query)</argsstring>
+        <name>UpdateCameraView</name>
+        <qualifiedname>Bvr::WorldRendering::UpdateCameraView</qualifiedname>
+        <param>
+          <type>Query&lt; With&lt; Mut&lt; <ref refid="struct_bvr_1_1_computed_render_matrix" kindref="compound">ComputedRenderMatrix</ref> &gt;, <ref refid="struct_bvr_1_1_world_space_transform" kindref="compound">WorldSpaceTransform</ref> &gt; &gt;</type>
+          <declname>query</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="155" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="155" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_system_8hpp_1aac86ed4447a85caeec8a705470901e89" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void Bvr::WorldRendering::ResetVisibility</definition>
-        <argsstring>(CWorld &amp;w, Query&lt; With&lt; Camera, SRenderInfo &gt; &gt; cameras)</argsstring>
+        <argsstring>(Query&lt; With&lt; Camera, Option&lt; WorldSpaceTransform &gt;, Option&lt; TRenderTarget &gt;, Option&lt; Mut&lt; Renderer::VisibleEntities &gt; &gt;, Option&lt; Mut&lt; Renderer::RenderView &gt; &gt; &gt; &gt; cameras)</argsstring>
         <name>ResetVisibility</name>
         <qualifiedname>Bvr::WorldRendering::ResetVisibility</qualifiedname>
         <param>
-          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
-          <declname>w</declname>
-        </param>
-        <param>
-          <type><ref refid="class_bvr_1_1_e_c_s_1_1_t_query" kindref="compound">Query</ref>&lt; <ref refid="struct_bvr_1_1_e_c_s_1_1_with" kindref="compound">With</ref>&lt; <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref>, <ref refid="struct_bvr_1_1_s_render_info" kindref="compound">SRenderInfo</ref> &gt; &gt;</type>
+          <type>Query&lt; With&lt; <ref refid="struct_bvr_1_1_camera" kindref="compound">Camera</ref>, Option&lt; <ref refid="struct_bvr_1_1_world_space_transform" kindref="compound">WorldSpaceTransform</ref> &gt;, Option&lt; <ref refid="namespace_bvr_1a9b8e00f7fbd455286ff5ae411884c888" kindref="member">TRenderTarget</ref> &gt;, Option&lt; Mut&lt; <ref refid="struct_bvr_1_1_renderer_1_1_visible_entities" kindref="compound">Renderer::VisibleEntities</ref> &gt; &gt;, Option&lt; Mut&lt; <ref refid="struct_bvr_1_1_renderer_1_1_render_view" kindref="compound">Renderer::RenderView</ref> &gt; &gt; &gt; &gt;</type>
           <declname>cameras</declname>
         </param>
         <briefdescription>
@@ -102,24 +142,24 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="103" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="103" bodyend="116"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="167" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="167" bodyend="192"/>
       </memberdef>
-      <memberdef kind="function" id="_render_system_8hpp_1a824b80c4cc9dddeb0845cdb5799cce16" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="_render_system_8hpp_1abc04d94f1a46c9d66b6b96665e86aa3b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
         <definition>void Bvr::WorldRendering::UpdateVisibility</definition>
-        <argsstring>(const CWorld &amp;w, const Query&lt; With&lt; WorldSpaceTransform &gt; &gt; &amp;xForms, Query&lt; With&lt; Renderer::VisibleEntities &gt; &gt; collectors)</argsstring>
+        <argsstring>(CWorld &amp;w, const Query&lt; With&lt; WorldSpaceTransform, Option&lt; TRenderLayer &gt;, Option&lt; Renderer::Hidden &gt; &gt; &gt; &amp;xForms, Option&lt; Query&lt; With&lt; Mut&lt; Renderer::VisibleEntities &gt;, Option&lt; TRenderLayer &gt; &gt; &gt; &gt; collectors)</argsstring>
         <name>UpdateVisibility</name>
         <qualifiedname>Bvr::WorldRendering::UpdateVisibility</qualifiedname>
         <param>
-          <type>const <ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
           <declname>w</declname>
         </param>
         <param>
-          <type>const <ref refid="class_bvr_1_1_e_c_s_1_1_t_query" kindref="compound">Query</ref>&lt; <ref refid="struct_bvr_1_1_e_c_s_1_1_with" kindref="compound">With</ref>&lt; <ref refid="struct_bvr_1_1_world_space_transform" kindref="compound">WorldSpaceTransform</ref> &gt; &gt; &amp;</type>
+          <type>const Query&lt; With&lt; <ref refid="struct_bvr_1_1_world_space_transform" kindref="compound">WorldSpaceTransform</ref>, Option&lt; <ref refid="namespace_bvr_1a161a5c1dba3b3ac0514b28fdb44af8c2" kindref="member">TRenderLayer</ref> &gt;, Option&lt; <ref refid="struct_bvr_1_1_renderer_1_1_hidden" kindref="compound">Renderer::Hidden</ref> &gt; &gt; &gt; &amp;</type>
           <declname>xForms</declname>
         </param>
         <param>
-          <type><ref refid="class_bvr_1_1_e_c_s_1_1_t_query" kindref="compound">Query</ref>&lt; <ref refid="struct_bvr_1_1_e_c_s_1_1_with" kindref="compound">With</ref>&lt; <ref refid="struct_bvr_1_1_renderer_1_1_visible_entities" kindref="compound">Renderer::VisibleEntities</ref> &gt; &gt;</type>
+          <type>Option&lt; Query&lt; With&lt; Mut&lt; <ref refid="struct_bvr_1_1_renderer_1_1_visible_entities" kindref="compound">Renderer::VisibleEntities</ref> &gt;, Option&lt; <ref refid="namespace_bvr_1a161a5c1dba3b3ac0514b28fdb44af8c2" kindref="member">TRenderLayer</ref> &gt; &gt; &gt; &gt;</type>
           <declname>collectors</declname>
         </param>
         <briefdescription>
@@ -128,13 +168,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="119" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="119" bodyend="137"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="194" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" bodystart="194" bodyend="240"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="12" column="1"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Bvr3DEngine/RenderSystem.hpp" line="13" column="1"/>
   </compounddef>
 </doxygen>

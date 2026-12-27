@@ -3,7 +3,7 @@
   <compounddef id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics" kind="struct" language="C++" prot="public">
     <compoundname>Bvr::Renderer::ExecutionUtils::Graphics</compoundname>
     <sectiondef kind="public-static-func">
-      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a427027055504452660e0be075a846551" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a073f752e3fece16fa38286efee04d81b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename ExtraFn</type>
@@ -12,7 +12,7 @@
         </templateparamlist>
         <type>void</type>
         <definition>static void Bvr::Renderer::ExecutionUtils::Graphics::FullScreenPass</definition>
-        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, CFrameContext &amp;ctx, SGraphicsPSODesc pipeline, const ExtraFn &amp;extraFn={})</argsstring>
+        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, CFrameContext &amp;ctx, SGraphicsPSODesc pipeline, const HKernel hKernel, const ExtraFn &amp;extraFn={})</argsstring>
         <name>FullScreenPass</name>
         <qualifiedname>Bvr::Renderer::ExecutionUtils::Graphics::FullScreenPass</qualifiedname>
         <param>
@@ -32,6 +32,10 @@
           <declname>pipeline</declname>
         </param>
         <param>
+          <type>const <ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
+          <declname>hKernel</declname>
+        </param>
+        <param>
           <type>const ExtraFn &amp;</type>
           <declname>extraFn</declname>
           <defval>{}</defval>
@@ -42,9 +46,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="233" column="21" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="233" bodyend="249"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="235" column="9" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="235" bodyend="250"/>
       </memberdef>
-      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a391e1a75ef6a9149708b8365beb39858" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1aedb8892d6d2ce6c704f6121d02b5f9cd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename ExtraFn</type>
@@ -53,7 +57,7 @@
         </templateparamlist>
         <type><ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
         <definition>static CFGNode &amp; Bvr::Renderer::ExecutionUtils::Graphics::FullScreenPass</definition>
-        <argsstring>(CRenderPassScheduler &amp;scheduler, std::string_view name, const STechniqueDesc &amp;tech, const ExtraFn &amp;extraFn={}, const SBlendStateInfo *pBlendState=nullptr, EPipelineProperty extraProps=EPipelineProperty::None)</argsstring>
+        <argsstring>(CRenderPassScheduler &amp;scheduler, std::string_view name, const STechniqueDesc &amp;tech, const ExtraFn &amp;extraFn={}, const HBlendState hBlendState={}, EPipelineProperty extraProps=EPipelineProperty::None)</argsstring>
         <name>FullScreenPass</name>
         <qualifiedname>Bvr::Renderer::ExecutionUtils::Graphics::FullScreenPass</qualifiedname>
         <param>
@@ -74,9 +78,9 @@
           <defval>{}</defval>
         </param>
         <param>
-          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_blend_state_info" kindref="compound">SBlendStateInfo</ref> *</type>
-          <declname>pBlendState</declname>
-          <defval>nullptr</defval>
+          <type>const <ref refid="struct_bvr_1_1_t_handle" kindref="compound">HBlendState</ref></type>
+          <declname>hBlendState</declname>
+          <defval>{}</defval>
         </param>
         <param>
           <type>EPipelineProperty</type>
@@ -89,62 +93,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="253" column="9" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="253" bodyend="272"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="254" column="9" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="254" bodyend="272"/>
       </memberdef>
-      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a6bfe04f88ac78cd609acaa42478e8634" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1ae7444a08f731ec3426b669999f4f7c7e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename ExtraFn</type>
+            <defval><ref refid="struct_bvr_1_1_renderer_1_1_no_op" kindref="compound">NoOp</ref></defval>
+          </param>
+        </templateparamlist>
         <type><ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
-        <definition>static CFGNode &amp; Bvr::Renderer::ExecutionUtils::Graphics::DrawList</definition>
-        <argsstring>(CRenderPassScheduler &amp;scheduler, std::string_view name, const ERenderList list, const EPipelineProperty passProps, const uint32 sceneBindSlot, const uint32 visibleItemsSlot, const CFGNode::EFlags nodeFlags={}, std::function&lt; void(CCommandList *)&gt; extra=&amp;NoOp::Do)</argsstring>
-        <name>DrawList</name>
-        <qualifiedname>Bvr::Renderer::ExecutionUtils::Graphics::DrawList</qualifiedname>
-        <param>
-          <type><ref refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler" kindref="compound">CRenderPassScheduler</ref> &amp;</type>
-          <declname>scheduler</declname>
-        </param>
-        <param>
-          <type>std::string_view</type>
-          <declname>name</declname>
-        </param>
-        <param>
-          <type>const ERenderList</type>
-          <declname>list</declname>
-        </param>
-        <param>
-          <type>const EPipelineProperty</type>
-          <declname>passProps</declname>
-        </param>
-        <param>
-          <type>const uint32</type>
-          <declname>sceneBindSlot</declname>
-        </param>
-        <param>
-          <type>const uint32</type>
-          <declname>visibleItemsSlot</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node_1a51f0267e7056df34c5b1280555cb8ef3" kindref="member">CFGNode::EFlags</ref></type>
-          <declname>nodeFlags</declname>
-          <defval>{}</defval>
-        </param>
-        <param>
-          <type>std::function&lt; void(CCommandList *)&gt;</type>
-          <declname>extra</declname>
-          <defval>&amp;NoOp::Do</defval>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="275" column="9"/>
-      </memberdef>
-      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1ae3c99331d2f71a0e1d2787f9e54cbcd6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
-        <definition>static CFGNode &amp; Bvr::Renderer::ExecutionUtils::Graphics::DrawIndirect</definition>
-        <argsstring>(CRenderPassScheduler &amp;scheduler, std::string_view name, const STechniqueDesc &amp;tech, const EPipelineProperty passProps, const uint32 drawCount, const size_t indirectOffset=0, const SBlendStateInfo *pBlendState=nullptr)</argsstring>
-        <name>DrawIndirect</name>
-        <qualifiedname>Bvr::Renderer::ExecutionUtils::Graphics::DrawIndirect</qualifiedname>
+        <definition>static CFGNode &amp; Bvr::Renderer::ExecutionUtils::Graphics::Draw</definition>
+        <argsstring>(CRenderPassScheduler &amp;scheduler, std::string_view name, const STechniqueDesc &amp;tech, const EPipelineProperty passProps, const uint32 vertexCount, const uint32 instanceCount, const ExtraFn &amp;extraFn={}, const HBlendState hBlendState={})</argsstring>
+        <name>Draw</name>
+        <qualifiedname>Bvr::Renderer::ExecutionUtils::Graphics::Draw</qualifiedname>
         <param>
           <type><ref refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler" kindref="compound">CRenderPassScheduler</ref> &amp;</type>
           <declname>scheduler</declname>
@@ -163,17 +125,66 @@
         </param>
         <param>
           <type>const uint32</type>
+          <declname>vertexCount</declname>
+        </param>
+        <param>
+          <type>const uint32</type>
+          <declname>instanceCount</declname>
+        </param>
+        <param>
+          <type>const ExtraFn &amp;</type>
+          <declname>extraFn</declname>
+          <defval>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_t_handle" kindref="compound">HBlendState</ref></type>
+          <declname>hBlendState</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Draws <computeroutput>vertexCount</computeroutput> vertices <computeroutput>instanceCount</computeroutput> times without vertex buffers, for geometry the vertex shader generates </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="278" column="9" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="278" bodyend="300"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a60c4efcac4bfe6f74f01e2522f95c9a4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
+        <definition>static CFGNode &amp; Bvr::Renderer::ExecutionUtils::Graphics::DrawIndirect</definition>
+        <argsstring>(CRenderPassScheduler &amp;scheduler, std::string_view name, const STechniqueDesc &amp;tech, EPipelineProperty passProps, uint32 drawCount, size_t indirectOffset=0, HBlendState hBlendState={})</argsstring>
+        <name>DrawIndirect</name>
+        <qualifiedname>Bvr::Renderer::ExecutionUtils::Graphics::DrawIndirect</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler" kindref="compound">CRenderPassScheduler</ref> &amp;</type>
+          <declname>scheduler</declname>
+        </param>
+        <param>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_technique_desc" kindref="compound">STechniqueDesc</ref> &amp;</type>
+          <declname>tech</declname>
+        </param>
+        <param>
+          <type>EPipelineProperty</type>
+          <declname>passProps</declname>
+        </param>
+        <param>
+          <type>uint32</type>
           <declname>drawCount</declname>
         </param>
         <param>
-          <type>const size_t</type>
+          <type>size_t</type>
           <declname>indirectOffset</declname>
           <defval>0</defval>
         </param>
         <param>
-          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_blend_state_info" kindref="compound">SBlendStateInfo</ref> *</type>
-          <declname>pBlendState</declname>
-          <defval>nullptr</defval>
+          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HBlendState</ref></type>
+          <declname>hBlendState</declname>
+          <defval>{}</defval>
         </param>
         <briefdescription>
         </briefdescription>
@@ -181,19 +192,19 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="282" column="9"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="303" column="9"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="231" column="5" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="231" bodyend="287"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="232" column="5" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" bodystart="232" bodyend="307"/>
     <listofallmembers>
-      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1ae3c99331d2f71a0e1d2787f9e54cbcd6" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>DrawIndirect</name></member>
-      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a6bfe04f88ac78cd609acaa42478e8634" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>DrawList</name></member>
-      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a427027055504452660e0be075a846551" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>FullScreenPass</name></member>
-      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a391e1a75ef6a9149708b8365beb39858" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>FullScreenPass</name></member>
+      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1ae7444a08f731ec3426b669999f4f7c7e" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>Draw</name></member>
+      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a60c4efcac4bfe6f74f01e2522f95c9a4" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>DrawIndirect</name></member>
+      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1a073f752e3fece16fa38286efee04d81b" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>FullScreenPass</name></member>
+      <member refid="struct_bvr_1_1_renderer_1_1_execution_utils_1_1_graphics_1aedb8892d6d2ce6c704f6121d02b5f9cd" prot="public" virt="non-virtual"><scope>Bvr::Renderer::ExecutionUtils::Graphics</scope><name>FullScreenPass</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

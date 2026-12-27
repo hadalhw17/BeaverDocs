@@ -1,22 +1,23 @@
+
 <!DOCTYPE html>
 
-<html lang="C++" data-content_root="./">
+<html lang="C++">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.19: https://docutils.sourceforge.io/" />
 
     <title>Systems &#8212; Beaver Engine 0.0.1 documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=2bf1fcf8" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css" />
     
-    <script src="_static/documentation_options.js?v=0d3201d4"></script>
-    <script src="_static/doctools.js?v=9bcbadda"></script>
-    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/sphinx_highlight.js"></script>
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" /> 
   </head><body>
-    <div class="related" role="navigation" aria-label="Related">
+    <div class="related" role="navigation" aria-label="related navigation">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -33,7 +34,7 @@
           <div class="body" role="main">
             
   <section id="systems">
-<h1>Systems<a class="headerlink" href="#systems" title="Link to this heading">¶</a></h1>
+<h1>Systems<a class="headerlink" href="#systems" title="Permalink to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 </div>
 <p>Systems are the core unit of the engine that is responsible for invoking engine logic. All of the systems are organised in a schedule, which itself is split into stages.
@@ -42,12 +43,13 @@ Stages run sequentially in the order that is specified during app building stage
 <div><ol class="arabic simple">
 <li><p><a class="reference internal" href="#stage">Stage</a>.</p></li>
 <li><p><a class="reference internal" href="#system">System</a>.</p></li>
+<li><p><a class="reference internal" href="#queries">Queries</a>.</p></li>
 <li><p><a class="reference internal" href="#condition">Condition</a>.</p></li>
 <li><p><a class="reference internal" href="#threading">Threading</a>.</p></li>
 </ol>
 </div></blockquote>
 <section id="stage">
-<h2>Stage<a class="headerlink" href="#stage" title="Link to this heading">¶</a></h2>
+<h2>Stage<a class="headerlink" href="#stage" title="Permalink to this heading">¶</a></h2>
 <p>To simiplify logic organisation of the app, it is possible to split logic onto stages which will be independent from each other. Meaning that they do not share any state or could run in parallel.
 Stages can be added to the app using <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Bvr::App::AddStage()</span></code> to just add a stage, <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Bvr::App::AddStageBefore()</span></code> or <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Bvr::App::AddStageAfter()</span></code>
 to add a stage at a specific position relative to some other stage.
@@ -55,40 +57,81 @@ Aa menitoned, Beaver is fully build using this workflow, so it exposes a set of 
 It is totally normal to add new stages and move component updates there.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>doxygennamespace: Cannot find namespace &quot;Bvr::DefaultStages&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/runner/work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
+<p>doxygennamespace: Cannot find namespace &quot;Bvr::DefaultStages&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
 </div>
 <p>Additionally renderer is using its own set of stages:</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>doxygennamespace: Cannot find namespace &quot;Bvr::Renderer::Stages&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/runner/work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
+<p>doxygennamespace: Cannot find namespace &quot;Bvr::Renderer::Stages&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
 </div>
 </section>
 <section id="system">
-<h2>System<a class="headerlink" href="#system" title="Link to this heading">¶</a></h2>
+<h2>System<a class="headerlink" href="#system" title="Permalink to this heading">¶</a></h2>
 <p>Systems directly map to functions in c++ and can be added to stage along with system dependencies to other stages. To add a system to the app, it is possible to call <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">App::AddSystem()</span></code>
 with the stage name and function pointer that needs to be executed. Note that also lambdas can be passed. To specify order dependencies between systems, <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Bvr::SystemDesc</span></code>
 should be passed to <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Bvr::SystemDesc</span></code> with function labels of dependent systems passed into <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Bvr::SystemDesc::Before()</span></code> to execute this system before specified systems
 and <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">Bvr::SystemDesc::After()</span></code> to execute after specified systems.
 For example:</p>
-<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// In the stage &quot;Update&quot;, execute &quot;Count&quot; before &quot;Print&quot;</span>
-<span class="hll"><span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">&quot;Update&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{</span><span class="o">&amp;</span><span class="n">Count</span><span class="p">}.</span><span class="n">Before</span><span class="p">(</span><span class="n">AsLabel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Print</span><span class="p">)));</span>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// In the stage "Update", execute "Count" before "Print"</span>
+<span class="hll"><span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">"Update"</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{</span><span class="o">&amp;</span><span class="n">Count</span><span class="p">}.</span><span class="n">Before</span><span class="p">(</span><span class="n">AsLabel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Print</span><span class="p">)));</span>
 </span>
 <span class="c1">// Alternatively same logic could be expressed in reverse</span>
-<span class="c1">// In the stage &quot;Update&quot;, execute &quot;Print&quot; after &quot;Count&quot;</span>
-<span class="hll"><span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">&quot;Update&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{</span><span class="o">&amp;</span><span class="n">Print</span><span class="p">}.</span><span class="n">After</span><span class="p">(</span><span class="n">AsLabel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Count</span><span class="p">)));</span>
+<span class="c1">// In the stage "Update", execute "Print" after "Count"</span>
+<span class="hll"><span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">"Update"</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{</span><span class="o">&amp;</span><span class="n">Print</span><span class="p">}.</span><span class="n">After</span><span class="p">(</span><span class="n">AsLabel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Count</span><span class="p">)));</span>
 </span></pre></div>
 </div>
 <p>For all registered systems, scheduler also acts as an argument provider, which is able to figure out the scope of execution: app or simulation, fetch all required resources from their owner,
 whcich are resoures or components respectively for app and simulation scope.</p>
 </section>
+<section id="queries">
+<h2>Queries<a class="headerlink" href="#queries" title="Permalink to this heading">¶</a></h2>
+<p>A system that takes a <code class="docutils literal notranslate"><span class="pre">Query</span></code> runs once per world and iterates the entities that have every component in <code class="docutils literal notranslate"><span class="pre">With&lt;...&gt;</span></code> and
+none in <code class="docutils literal notranslate"><span class="pre">WithOut&lt;...&gt;</span></code>. Every term is read only unless it is marked <code class="docutils literal notranslate"><span class="pre">Mut&lt;T&gt;</span></code>:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Velocity is read, Transform is written</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Move</span><span class="p">(</span><span class="n">Query</span><span class="o">&lt;</span><span class="n">With</span><span class="o">&lt;</span><span class="n">Velocity</span><span class="p">,</span><span class="w"> </span><span class="n">Mut</span><span class="o">&lt;</span><span class="n">Transform</span><span class="o">&gt;&gt;&gt;&amp;</span><span class="w"> </span><span class="n">query</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">query</span><span class="p">.</span><span class="n">each</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">Velocity</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">Transform</span><span class="o">&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">Position</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">Dir</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">get&lt;T&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">GetSingle</span></code> and <code class="docutils literal notranslate"><span class="pre">each</span></code> hand out <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">T&amp;</span></code> for a plain term and <code class="docutils literal notranslate"><span class="pre">T&amp;</span></code> for a <code class="docutils literal notranslate"><span class="pre">Mut&lt;T&gt;</span></code> term. Taking <code class="docutils literal notranslate"><span class="pre">T&amp;</span></code> in
+<code class="docutils literal notranslate"><span class="pre">each</span></code>, or calling <code class="docutils literal notranslate"><span class="pre">patch&lt;T&gt;</span></code> / <code class="docutils literal notranslate"><span class="pre">remove&lt;T&gt;</span></code>, for a term that is not <code class="docutils literal notranslate"><span class="pre">Mut&lt;T&gt;</span></code> does not compile.</p></li>
+<li><p>Mutable access to a <code class="docutils literal notranslate"><span class="pre">Mut&lt;T&gt;</span></code> term stamps the component as changed, so <code class="docutils literal notranslate"><span class="pre">Updated&lt;T&gt;</span></code> matches it in systems that run later. Read
+a <code class="docutils literal notranslate"><span class="pre">Mut&lt;T&gt;</span></code> term through <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">T&amp;</span></code> (or <code class="docutils literal notranslate"><span class="pre">std::as_const(query)</span></code>) when the system decides not to write it.</p></li>
+<li><p>The scheduler reads the access set from the query type: plain terms are reads and may run in parallel, a <code class="docutils literal notranslate"><span class="pre">Mut&lt;T&gt;</span></code> term is a write
+and orders the system against every other system using <code class="docutils literal notranslate"><span class="pre">T</span></code>. A <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">Query&lt;...&gt;&amp;</span></code> parameter reads all of its terms.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Updated&lt;T&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">Initialised&lt;T&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">Removed&lt;T&gt;</span></code> filter on change detection and are reads of <code class="docutils literal notranslate"><span class="pre">T</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Or&lt;Ts...&gt;</span></code> matches when any of its terms does, for components (<code class="docutils literal notranslate"><span class="pre">Or&lt;B,</span> <span class="pre">C&gt;</span></code>) or change filters. It only reads its components and
+cannot lead a query, so put a component first. It also works inside <code class="docutils literal notranslate"><span class="pre">WithOut&lt;...&gt;</span></code>, excluding entities that match any term.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Option&lt;T&gt;</span></code> matches entities with or without <code class="docutils literal notranslate"><span class="pre">T</span></code> and hands out <code class="docutils literal notranslate"><span class="pre">Option&lt;const</span> <span class="pre">T&gt;</span></code>, which is null when the entity has no <code class="docutils literal notranslate"><span class="pre">T</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Option&lt;Mut&lt;T&gt;&gt;</span></code> hands out <code class="docutils literal notranslate"><span class="pre">Option&lt;T&gt;</span></code> and stamps <code class="docutils literal notranslate"><span class="pre">T</span></code> only when present. Like <code class="docutils literal notranslate"><span class="pre">Or&lt;&gt;</span></code>, it cannot lead a query. It is the
+same <code class="docutils literal notranslate"><span class="pre">Option</span></code> used for app resources that may be absent.</p></li>
+<li><p>A system is skipped when one of its queries matches nothing. Take the query as <code class="docutils literal notranslate"><span class="pre">Option&lt;Query&lt;...&gt;&gt;</span></code> (by value) to run it anyway:
+the <code class="docutils literal notranslate"><span class="pre">Option</span></code> is null when nothing matches. <code class="docutils literal notranslate"><span class="pre">Option&lt;const</span> <span class="pre">Query&lt;...&gt;&gt;</span></code> reads every term.</p></li>
+</ul>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">CountEnemies</span><span class="p">(</span><span class="n">Option</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">Query</span><span class="o">&lt;</span><span class="n">With</span><span class="o">&lt;</span><span class="n">Enemy</span><span class="o">&gt;&gt;&gt;</span><span class="w"> </span><span class="n">enemies</span><span class="p">,</span><span class="w"> </span><span class="n">Hud</span><span class="o">&amp;</span><span class="w"> </span><span class="n">hud</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">hud</span><span class="p">.</span><span class="n">EnemyCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enemies</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">enemies</span><span class="o">-&gt;</span><span class="n">Size</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">Draw</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Query</span><span class="o">&lt;</span><span class="n">With</span><span class="o">&lt;</span><span class="n">Sprite</span><span class="p">,</span><span class="w"> </span><span class="n">Option</span><span class="o">&lt;</span><span class="n">Tint</span><span class="o">&gt;&gt;&gt;&amp;</span><span class="w"> </span><span class="n">query</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">query</span><span class="p">.</span><span class="n">each</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">Sprite</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">Option</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">Tint</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tint</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Submit</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">tint</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">tint</span><span class="o">-&gt;</span><span class="n">Colour</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Colour</span><span class="o">::</span><span class="n">White</span><span class="p">);</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="p">}</span>
+
+<span class="c1">// Rebuilds when either the mesh or its transform changed</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Rebuild</span><span class="p">(</span><span class="n">Query</span><span class="o">&lt;</span><span class="n">With</span><span class="o">&lt;</span><span class="n">Mut</span><span class="o">&lt;</span><span class="n">Bounds</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Or</span><span class="o">&lt;</span><span class="n">Updated</span><span class="o">&lt;</span><span class="n">Handle</span><span class="o">&lt;</span><span class="n">CMesh</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Updated</span><span class="o">&lt;</span><span class="n">WorldSpaceTransform</span><span class="o">&gt;&gt;&gt;&gt;&amp;</span><span class="w"> </span><span class="n">query</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
 <section id="condition">
-<h2>Condition<a class="headerlink" href="#condition" title="Link to this heading">¶</a></h2>
+<h2>Condition<a class="headerlink" href="#condition" title="Permalink to this heading">¶</a></h2>
 <p>Due to the fact that engine schedule is mainly statically build ruring startup poses a limitation on how dynamic the engine could be. To overcome this limit and schedule <strong>all</strong> functions
 in advance during the build scope, but then conditionally execute them when needed, <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Bvr::ConditionDesc</span></code>.
 A condition is a regular system that is returning <code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">Bvr::EShouldRun</span></code> enum.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>doxygenenum: Cannot find enum &quot;Bvr::EShouldRun&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/runner/work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
+<p>doxygenenum: Cannot find enum &quot;Bvr::EShouldRun&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
 </div>
 <p>All systems that are returning <code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">Bvr::EShouldRun</span></code> are automatically converted to
 conditons and could be referenced by other systems. It is possible to execute the system several times per stage using <strong>EShouldRun::&lt;Yes/No&gt;AndCheckAgain</strong> values. The stage will run
@@ -98,34 +141,34 @@ As mentioned previously, conditions are basically regular systems, so they shoul
 <div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// Counter resurce</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">Counter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 <span class="n">app</span><span class="p">.</span><span class="n">CreateResource</span><span class="o">&lt;</span><span class="n">Counter</span><span class="o">&gt;</span><span class="p">();</span>
-<span class="c1">// Register the condition to the &quot;Update&quot; stage and name it &quot;Cond&quot;</span>
+<span class="c1">// Register the condition to the "Update" stage and name it "Cond"</span>
 <span class="c1">// Which would only be satisfied on even frames</span>
-<span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">&quot;Update&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{[](</span><span class="n">Counter</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cnd</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EShouldRun</span><span class="w"> </span><span class="p">{</span>
+<span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">"Update"</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{[](</span><span class="n">Counter</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cnd</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">EShouldRun</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">cnd</span><span class="p">.</span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">EShouldRun</span><span class="o">::</span><span class="n">Yes</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">EShouldRun</span><span class="o">::</span><span class="n">No</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}}.</span><span class="n">Label</span><span class="p">(</span><span class="s">&quot;IsEven&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}}.</span><span class="n">Label</span><span class="p">(</span><span class="s">"IsEven"</span><span class="p">));</span>
 
-<span class="c1">// In the stage &quot;Update&quot;, execute &quot;Print&quot; every other frame</span>
-<span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">&quot;Update&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{</span><span class="o">&amp;</span><span class="n">Print</span><span class="p">}</span>
-<span class="hll"><span class="w">    </span><span class="p">.</span><span class="n">WithCondition</span><span class="p">(</span><span class="n">AsLabel</span><span class="p">(</span><span class="s">&quot;IsEven&quot;</span><span class="p">)));</span>
+<span class="c1">// In the stage "Update", execute "Print" every other frame</span>
+<span class="n">app</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">"Update"</span><span class="p">,</span><span class="w"> </span><span class="n">SystemDesc</span><span class="p">{</span><span class="o">&amp;</span><span class="n">Print</span><span class="p">}</span>
+<span class="hll"><span class="w">    </span><span class="p">.</span><span class="n">WithCondition</span><span class="p">(</span><span class="n">AsLabel</span><span class="p">(</span><span class="s">"IsEven"</span><span class="p">)));</span>
 </span></pre></div>
 </div>
 </section>
 <section id="threading">
-<h2>Threading<a class="headerlink" href="#threading" title="Link to this heading">¶</a></h2>
+<h2>Threading<a class="headerlink" href="#threading" title="Permalink to this heading">¶</a></h2>
 <p>The main reason for such design is scalability and potential for threading. Now that all functions and their inputs are all exposed,
 it is possible to figure out all dependencies and schedule everything as jobs respecting initially specified order and avoiding systems that could race on resources at the same time.
 Threading is controlled by <code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">Bvr::EStageFlags</span></code> which could be passed to stage registration. Threading is done using engine's job system <code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">Bvr::MT::CThreadPool</span></code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>doxygenclass: Cannot find class &quot;Bvr::CSchedule&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/runner/work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
+<p>doxygenclass: Cannot find class &quot;Bvr::CSchedule&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>doxygenstruct: Cannot find class &quot;Bvr::SystemDesc&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/runner/work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
+<p>doxygenstruct: Cannot find class &quot;Bvr::SystemDesc&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>doxygenstruct: Cannot find class &quot;Bvr::ConditionDesc&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/runner/work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
+<p>doxygenstruct: Cannot find class &quot;Bvr::ConditionDesc&quot; in doxygen xml output for project &quot;BeaverEngine&quot; from directory: /home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/solutions/Docs/docs/doxygen/xml</p>
 </div>
 </section>
 </section>
@@ -135,7 +178,7 @@ Threading is controlled by <code class="xref cpp cpp-enum docutils literal notra
           </div>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
         <div class="sphinxsidebarwrapper">
   <div>
     <h3><a href="index.html">Table of Contents</a></h3>
@@ -143,6 +186,7 @@ Threading is controlled by <code class="xref cpp cpp-enum docutils literal notra
 <li><a class="reference internal" href="#">Systems</a><ul>
 <li><a class="reference internal" href="#stage">Stage</a></li>
 <li><a class="reference internal" href="#system">System</a></li>
+<li><a class="reference internal" href="#queries">Queries</a></li>
 <li><a class="reference internal" href="#condition">Condition</a></li>
 <li><a class="reference internal" href="#threading">Threading</a></li>
 </ul>
@@ -157,7 +201,7 @@ Threading is controlled by <code class="xref cpp cpp-enum docutils literal notra
             rel="nofollow">Show Source</a></li>
     </ul>
    </div>
-<search id="searchbox" style="display: none" role="search">
+<div id="searchbox" style="display: none" role="search">
   <h3 id="searchlabel">Quick search</h3>
     <div class="searchformwrapper">
     <form class="search" action="search.html" method="get">
@@ -165,13 +209,13 @@ Threading is controlled by <code class="xref cpp cpp-enum docutils literal notra
       <input type="submit" value="Go" />
     </form>
     </div>
-</search>
+</div>
 <script>document.getElementById('searchbox').style.display = "block"</script>
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related" role="navigation" aria-label="Related">
+    <div class="related" role="navigation" aria-label="related navigation">
       <h3>Navigation</h3>
       <ul>
         <li class="right" style="margin-right: 10px">
@@ -182,8 +226,8 @@ Threading is controlled by <code class="xref cpp cpp-enum docutils literal notra
       </ul>
     </div>
     <div class="footer" role="contentinfo">
-    &#169; Copyright 2022-2023, Aleksandr Slobodov.
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+        &#169; Copyright 2022-2023, Aleksandr Slobodov.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 6.2.1.
     </div>
   </body>
 </html>

@@ -6,16 +6,20 @@
       <param>
         <type>typename Container</type>
       </param>
+      <param>
+        <type>typename T</type>
+      </param>
     </templateparamlist>
-    <initializer>template&lt;typename Container&gt;
+    <initializer>template&lt;typename Container, typename T&gt;
 concept <ref refid="concept_bvr_1_1_util_1_1_detail_1_1_is_seq_container" kindref="compound">Bvr::Util::Detail::IsSeqContainer</ref> =  requires(Container c) {
         std::is_pointer_v&lt;decltype(c.data())&gt;;
+		std::is_same_v&lt;typename Container::value_type, T&gt;;
         { c.size() } -&gt; std::convertible_to&lt;std::size_t&gt;;
     }    </initializer>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Utils/Span.hpp" line="130" column="5"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Utils/Span.hpp" line="134" column="5"/>
   </compounddef>
 </doxygen>

@@ -29,7 +29,7 @@
   </compound>
   <compound refid="struct_bvr_1_1_ocean_1_1_config" kind="struct"><name>Bvr::Ocean::Config</name>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1a13ce90d8ee46237b54198d8d126c3a2f" kind="variable"><name>Level</name></member>
-    <member refid="struct_bvr_1_1_ocean_1_1_config_1a80c8451099d24ef2011bdbd870ade722" kind="variable"><name>Resolution</name></member>
+    <member refid="struct_bvr_1_1_ocean_1_1_config_1aceff4fa77c1a8972822ddb842d99ab96" kind="variable"><name>Resolution</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1ae7ade6f2971f378a313d4773ec97bf19" kind="variable"><name>WindSpeed</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1a287b20c9fe3cfbf0acdb3cd587428d0e" kind="variable"><name>WindDirection</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1aa773ff41c578f98a7308ba796d43604e" kind="variable"><name>Amplitude</name></member>
@@ -43,6 +43,7 @@
     <member refid="struct_bvr_1_1_ocean_1_1_config_1ac74f01025d5e6f1b462d964997a514f8" kind="variable"><name>GridSize</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1af90f6875b2b89aba325ccefc987cf361" kind="variable"><name>TileSize</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1a177e20947a13c3290d414b8aaa5ddb07" kind="variable"><name>MaxLOD</name></member>
+    <member refid="struct_bvr_1_1_ocean_1_1_config_1a5451189884904758e38693e504b26b20" kind="function"><name>SideSize</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1a2cb177fb05b5c9c445384e5a7ded83cd" kind="function"><name>TextureSize</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1a04bb6dcea1d0592f8ca58b26718f714a" kind="function"><name>operator==</name></member>
     <member refid="struct_bvr_1_1_ocean_1_1_config_1a3115de328fe333593fda52b46de9fde1" kind="function"><name>operator!=</name></member>
@@ -56,7 +57,10 @@
     <member refid="class_bvr_1_1_c_terrain_1a7d76c7510f2b8179b2f02503f41b679f" kind="variable"><name>m_layerImages</name></member>
     <member refid="class_bvr_1_1_c_terrain_1afb166985d2ca5dc306a56c3220733883" kind="variable"><name>MaxAltitude</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a18a91ce987a23e8992dc74e150e70b24" kind="variable"><name>NeedsUpdate</name></member>
-    <member refid="class_bvr_1_1_c_terrain_1aa85b1238b83f9daa781eab7be623abfe" kind="variable"><name>BVR_REFLECTION_FRIEND</name></member>
+    <member refid="class_bvr_1_1_c_terrain_1a8a228c6c8bc1bfed9387b2a45863a905" kind="variable"><name>m_builtTerrainSize</name></member>
+    <member refid="class_bvr_1_1_c_terrain_1aa277fa93c3c8dde21cb0620c87440fae" kind="variable"><name>m_builtGridResolution</name></member>
+    <member refid="class_bvr_1_1_c_terrain_1af6cf6571c076112d1ec5b084facaea69" kind="variable"><name>m_builtMaxAltitude</name></member>
+    <member refid="class_bvr_1_1_c_terrain_1a14db76a33cf02cd5d79927a5de5a6499" kind="variable"><name>m_builtHeightmap</name></member>
     <member refid="class_bvr_1_1_c_terrain_1aa19db515009cd85bb9c29ac504d1fdc6" kind="function"><name>operator=</name></member>
     <member refid="class_bvr_1_1_c_terrain_1aa199c05d525ba836d4cf853dc058a6e5" kind="function"><name>CTerrain</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a8cc8a5e5f0d4a8235c057ab97a94a074" kind="function"><name>~CTerrain</name></member>
@@ -82,12 +86,13 @@
     <member refid="class_bvr_1_1_c_terrain_1a96fc0072e143322d2ea09acd27a37e47" kind="function"><name>AddLayerMask</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a2d185886a9a20f1cca6c167f5bdff000" kind="function"><name>FindLayerMask</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a8123e7ae4ef794b075e43a8cc16b11e1" kind="function"><name>ClearMasks</name></member>
-    <member refid="class_bvr_1_1_c_terrain_1a5cd72330b75ff617da7067f28026221b" kind="function"><name>InitSystem</name></member>
+    <member refid="class_bvr_1_1_c_terrain_1aa2faa2f22828d7b513f1bff0dd268c3b" kind="function"><name>InitSystem</name></member>
     <member refid="class_bvr_1_1_c_terrain_1afa70f996de7fac5d3a763cf5e26e465d" kind="function"><name>SetBoundsSystem</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a75d23b417fa5053ace67b94c7bc2e3c3" kind="function"><name>GenerateTemplateIndexBuffer</name></member>
     <member refid="class_bvr_1_1_c_terrain_1aac216e84e1697da952886c3780ffe63e" kind="function"><name>GenerateTemplateVertexBuffer</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a624c138f09f55441300560e2fe7edbab" kind="function"><name>WriteNormalValue</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a038c9b588686f04cd14ca0a8b02ff15d" kind="function"><name>UpdateConfiguration</name></member>
+    <member refid="class_bvr_1_1_c_terrain_1a80bccbc271c7c3760a7c629276d3286d" kind="function"><name>void::BvrReflectionFunctionBlock</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a58421e88deadc71aaa57f82588e05bfc" kind="function"><name>OnRetryUpdate</name></member>
     <member refid="class_bvr_1_1_c_terrain_1a8025902e357e4e2051f504e7e9ac3a7a" kind="function"><name>OnUpdateSuccess</name></member>
   </compound>
@@ -238,6 +243,12 @@
     <member refid="_noise_8hpp_1aeba4b3a9f6620a6a7486f0f931f655c1" kind="function"><name>FBMHeight</name></member>
   </compound>
   <compound refid="namespace_bvr_1_1_ocean" kind="namespace"><name>Bvr::Ocean</name>
+    <member refid="_ocean_8hpp_1a21dc6ff2099678f8951c4627b7765b29" kind="enum"><name>EResolution</name></member>
+    <member refid="_ocean_8hpp_1a21dc6ff2099678f8951c4627b7765b29a95c866efff64ea784eb901abfcd1d99b" kind="enumvalue"><name>R64</name></member>
+    <member refid="_ocean_8hpp_1a21dc6ff2099678f8951c4627b7765b29a5923c17421524ddd3d38a4e36ccb14b1" kind="enumvalue"><name>R128</name></member>
+    <member refid="_ocean_8hpp_1a21dc6ff2099678f8951c4627b7765b29a66d9816b318da25aa89b6e08e373de05" kind="enumvalue"><name>R256</name></member>
+    <member refid="_ocean_8hpp_1a21dc6ff2099678f8951c4627b7765b29aa6dd675487c5e8846d06ee78cec908d9" kind="enumvalue"><name>R512</name></member>
+    <member refid="_ocean_8hpp_1a21dc6ff2099678f8951c4627b7765b29aa7230f8840822ac023c962bebac3fd81" kind="enumvalue"><name>R1024</name></member>
   </compound>
   <compound refid="namespace_bvr_1_1_renderer" kind="namespace"><name>Bvr::Renderer</name>
   </compound>
@@ -256,10 +267,10 @@
   </compound>
   <compound refid="_terrain_editor_8hpp" kind="file"><name>TerrainEditor.hpp</name>
   </compound>
-  <compound refid="dir_bf191f2946e9ec8ff3e25d32364701e1" kind="dir"><name>/home/runner/work/BeaverEngine/BeaverEngine/Beaver</name>
+  <compound refid="dir_bf191f2946e9ec8ff3e25d32364701e1" kind="dir"><name>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver</name>
   </compound>
-  <compound refid="dir_e2670756ff0018619ec6cfcd17e2302d" kind="dir"><name>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrTerrain</name>
+  <compound refid="dir_e2670756ff0018619ec6cfcd17e2302d" kind="dir"><name>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrTerrain</name>
   </compound>
-  <compound refid="dir_041d8bafae9b4d23bf8d84190ab93709" kind="dir"><name>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code</name>
+  <compound refid="dir_041d8bafae9b4d23bf8d84190ab93709" kind="dir"><name>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code</name>
   </compound>
 </doxygenindex>

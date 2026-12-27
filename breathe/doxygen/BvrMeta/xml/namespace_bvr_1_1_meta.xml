@@ -30,6 +30,7 @@
     <innerclass refid="struct_bvr_1_1_meta_1_1_has_cmp_eq" prot="public">Bvr::Meta::HasCmpEq</innerclass>
     <innerclass refid="struct_bvr_1_1_meta_1_1_has_cmp_eq_impl" prot="public">Bvr::Meta::HasCmpEqImpl</innerclass>
     <innerclass refid="struct_bvr_1_1_meta_1_1_has_cmp_eq_impl_3_01std_1_1pair_3_01_t_f_00_01_t_s_01_4_00_01std_1_1pair_3_01_t_f_00_01_t_s_01_4_01_4" prot="public">Bvr::Meta::HasCmpEqImpl&lt; std::pair&lt; TF, TS &gt;, std::pair&lt; TF, TS &gt; &gt;</innerclass>
+    <innerclass refid="struct_bvr_1_1_meta_1_1_has_cmp_eq_impl_3_01std_1_1variant_3_01_ts_8_8_8_01_4_00_01std_1_1variant_3_01_ts_8_8_8_01_4_01_4" prot="public">Bvr::Meta::HasCmpEqImpl&lt; std::variant&lt; Ts... &gt;, std::variant&lt; Ts... &gt; &gt;</innerclass>
     <innerclass refid="class_bvr_1_1_meta_1_1_instance" prot="public">Bvr::Meta::Instance</innerclass>
     <innerclass refid="struct_bvr_1_1_meta_1_1_is_property_of" prot="public">Bvr::Meta::IsPropertyOf</innerclass>
     <innerclass refid="class_bvr_1_1_meta_1_1_local_reg_sink" prot="public">Bvr::Meta::LocalRegSink</innerclass>
@@ -56,6 +57,7 @@
     <innerclass refid="struct_bvr_1_1_meta_1_1_raw_array_type_impl_3_01_t_0fsize_0e_4" prot="public">Bvr::Meta::RawArrayTypeImpl&lt; T[size]&gt;</innerclass>
     <innerclass refid="class_bvr_1_1_meta_1_1_registry_replayer" prot="public">Bvr::Meta::RegistryReplayer</innerclass>
     <innerclass refid="struct_bvr_1_1_meta_1_1_static_method_wrapper" prot="public">Bvr::Meta::StaticMethodWrapper</innerclass>
+    <innerclass refid="struct_bvr_1_1_meta_1_1_t_var_instanciate" prot="public">Bvr::Meta::TVarInstanciate</innerclass>
     <innerclass refid="class_bvr_1_1_meta_1_1_type" prot="public">Bvr::Meta::Type</innerclass>
     <innerclass refid="struct_bvr_1_1_meta_1_1_type_data" prot="public">Bvr::Meta::TypeData</innerclass>
     <innerclass refid="struct_bvr_1_1_meta_1_1_typed_conversion_method" prot="public">Bvr::Meta::TypedConversionMethod</innerclass>
@@ -164,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="30" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="30" bodyend="41"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="31" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="31" bodyend="42"/>
       </memberdef>
       <memberdef kind="enum" id="_variant_policy_8hpp_1ab51851a60a29e0d06f7a48e35d0b6df0" prot="public" static="no" strong="yes">
         <type></type>
@@ -275,10 +277,163 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="60" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="60" bodyend="75"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="60" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="60" bodyend="75"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="typedef">
+      <memberdef kind="typedef" id="_variant_8hpp_1a2e8649d4b7c67360495fb1b6d84f5160" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="struct_bvr_1_1_meta_1_1_decay_except_array" kindref="compound">DecayExceptArray</ref>&lt; T &gt;::Type</type>
+        <definition>using Bvr::Meta::DecayExceptArrayT = typedef typename DecayExceptArray&lt;T&gt;::Type</definition>
+        <argsstring></argsstring>
+        <name>DecayExceptArrayT</name>
+        <qualifiedname>Bvr::Meta::DecayExceptArrayT</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" line="30" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_variant_8hpp_1ab52b7833952c292d8f63651398331f29" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename Decayed</type>
+            <defval>DecayExceptArrayT&lt;T&gt;</defval>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt;!std::is_same_v&lt; Decayed, <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> &gt;, Decayed &gt;</type>
+        <definition>using Bvr::Meta::DecayVariantT = typedef std::enable_if_t&lt;!std::is_same_v&lt;Decayed, Variant&gt;, Decayed&gt;</definition>
+        <argsstring></argsstring>
+        <name>DecayVariantT</name>
+        <qualifiedname>Bvr::Meta::DecayVariantT</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" line="33" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_local_reg_sink_8hpp_1a669251e9532a322dd268849cafa44d4e" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::conditional_t&lt; std::is_same_v&lt; T, void &gt;, <ref refid="class_bvr_1_1_meta_1_1_type_registry" kindref="compound">TypeRegistry</ref>, <ref refid="class_bvr_1_1_meta_1_1_type_registry_1_1_class__" kindref="compound">TypeRegistry::Class_</ref>&lt; T &gt; &gt;</type>
+        <definition>using Bvr::Meta::BinderBase = typedef std::conditional_t&lt;std::is_same_v&lt;T, void&gt;, TypeRegistry, TypeRegistry::Class_&lt;T&gt; &gt;</definition>
+        <argsstring></argsstring>
+        <name>BinderBase</name>
+        <qualifiedname>Bvr::Meta::BinderBase</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="198" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_type_8hpp_1a19e1683ad25c01fd4300683749273abe" prot="public" static="no">
+        <type>Bvr::uintptr_t</type>
+        <definition>typedef std::uintptr_t Bvr::Meta::ptr_t</definition>
+        <argsstring></argsstring>
+        <name>ptr_t</name>
+        <qualifiedname>Bvr::Meta::ptr_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Type.hpp" line="18" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Type.hpp" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_type_desc_8hpp_1adf2cd026e2649e6c4bc35cd48262b195" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using Bvr::Meta::TypeTraitVal = typedef std::size_t</definition>
+        <argsstring></argsstring>
+        <name>TypeTraitVal</name>
+        <qualifiedname>Bvr::Meta::TypeTraitVal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="30" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_type_desc_8hpp_1ae55a1020172e55266b3352c39db5597b" prot="public" static="no">
+        <type>std::bitset&lt; static_cast&lt; std::size_t &gt;(TypeTraitsInfos::Count)&gt;</type>
+        <definition>using Bvr::Meta::TypeTraits = typedef std::bitset&lt;static_cast&lt;std::size_t&gt;(TypeTraitsInfos::Count)&gt;</definition>
+        <argsstring></argsstring>
+        <name>TypeTraits</name>
+        <qualifiedname>Bvr::Meta::TypeTraits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="44" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_variant_data_8hpp_1afa6442145b5bd080706c4eaab39e8200" prot="public" static="no">
+        <type>AsTypeListT&lt; int, long int, float, double, unsigned int, unsigned long int, signed char, unsigned char, signed short int, unsigned short int, long int, unsigned long long int, long double, void * &gt;</type>
+        <definition>using Bvr::Meta::VariantBaseTypes = typedef AsTypeListT&lt;int, long int, float, double, unsigned int, unsigned long int, signed char, unsigned char, signed short int, unsigned short int, long int, unsigned long long int, long double, void*&gt;</definition>
+        <argsstring></argsstring>
+        <name>VariantBaseTypes</name>
+        <qualifiedname>Bvr::Meta::VariantBaseTypes</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" line="7" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_variant_data_8hpp_1a8d7ffc3a2d2bc2df16e9e5da79917561" prot="public" static="no">
+        <type><ref refid="struct_bvr_1_1_meta_1_1_aligned_storage" kindref="compound">AlignedStorage</ref>&lt; MaxSizeOfList&lt; VariantBaseTypes &gt;::value, MaxAlignOfList&lt; VariantBaseTypes &gt;::value &gt;::Type</type>
+        <definition>using Bvr::Meta::VariantData = typedef AlignedStorage&lt;MaxSizeOfList&lt;VariantBaseTypes&gt;::value, MaxAlignOfList&lt;VariantBaseTypes&gt;::value&gt;::Type</definition>
+        <argsstring></argsstring>
+        <name>VariantData</name>
+        <qualifiedname>Bvr::Meta::VariantData</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" line="13" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_argument_extractor_8hpp_1a142f0b1631b96f63bc4fc681ab79f21d" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename FilterT</type>
+          </param>
+          <param>
+            <type>typename ListT</type>
+          </param>
+        </templateparamlist>
+        <type>std::integral_constant&lt; std::size_t, <ref refid="struct_bvr_1_1_meta_1_1_count_args_impl" kindref="compound">CountArgsImpl</ref>&lt; FilterT, AsTypeListT&lt; ListT &gt; &gt;::Value &gt;</type>
+        <definition>using Bvr::Meta::CountArgs = typedef std::integral_constant&lt;std::size_t, CountArgsImpl&lt;FilterT, AsTypeListT&lt;ListT&gt; &gt;::Value&gt;</definition>
+        <argsstring></argsstring>
+        <name>CountArgs</name>
+        <qualifiedname>Bvr::Meta::CountArgs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" line="20" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" bodystart="22" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1acde3f003514a0d58ece94733f66322d1" prot="public" static="no">
         <type>std::size_t</type>
         <definition>using Bvr::Meta::size_t = typedef std::size_t</definition>
@@ -291,7 +446,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="6" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="6" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="6" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="6" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1a529a8c121c081fde57e66a5b34fb470a" prot="public" static="no">
         <type>std::ptrdiff_t</type>
@@ -305,21 +460,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="7" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="7" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_property_traits_8hpp_1a19e1683ad25c01fd4300683749273abe" prot="public" static="no">
-        <type>std::uintptr_t</type>
-        <definition>typedef std::uintptr_t Bvr::Meta::ptr_t</definition>
-        <argsstring></argsstring>
-        <name>ptr_t</name>
-        <qualifiedname>Bvr::Meta::ptr_t</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="8" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="8" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="7" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="7" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1a91d8431bdc95eb74fe0f848ad2aad767" prot="public" static="no">
         <templateparamlist>
@@ -340,7 +481,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="85" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="85" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="90" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="90" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1ac35042bfac1e43a01ca4d11441fe37a2" prot="public" static="no">
         <templateparamlist>
@@ -361,7 +502,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="103" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="103" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="108" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="108" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1a8184e8b72b8fced61b11722a73d46697" prot="public" static="no">
         <templateparamlist>
@@ -385,7 +526,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="120" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="120" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="125" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="125" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1a3cb9fa3d473771bcdb453f033ab34cd4" prot="public" static="no">
         <templateparamlist>
@@ -406,7 +547,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="132" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="132" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="137" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="137" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_property_traits_8hpp_1abba63a8fc410e70e3dfd90c4ddbc7eb0" prot="public" static="no">
         <templateparamlist>
@@ -427,165 +568,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="146" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="146" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_type_desc_8hpp_1adf2cd026e2649e6c4bc35cd48262b195" prot="public" static="no">
-        <type>std::size_t</type>
-        <definition>using Bvr::Meta::TypeTraitVal = typedef std::size_t</definition>
-        <argsstring></argsstring>
-        <name>TypeTraitVal</name>
-        <qualifiedname>Bvr::Meta::TypeTraitVal</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="29" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="29" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_type_desc_8hpp_1ae55a1020172e55266b3352c39db5597b" prot="public" static="no">
-        <type>std::bitset&lt; static_cast&lt; std::size_t &gt;(TypeTraitsInfos::Count)&gt;</type>
-        <definition>using Bvr::Meta::TypeTraits = typedef std::bitset&lt;static_cast&lt;std::size_t&gt;(TypeTraitsInfos::Count)&gt;</definition>
-        <argsstring></argsstring>
-        <name>TypeTraits</name>
-        <qualifiedname>Bvr::Meta::TypeTraits</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="43" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="44" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_type_desc_8hpp_1a669251e9532a322dd268849cafa44d4e" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>std::conditional_t&lt; std::is_same_v&lt; T, void &gt;, <ref refid="class_bvr_1_1_meta_1_1_type_registry" kindref="compound">TypeRegistry</ref>, <ref refid="class_bvr_1_1_meta_1_1_type_registry_1_1_class__" kindref="compound">TypeRegistry::Class_</ref>&lt; T &gt; &gt;</type>
-        <definition>using Bvr::Meta::BinderBase = typedef std::conditional_t&lt;std::is_same_v&lt;T, void&gt;, TypeRegistry, TypeRegistry::Class_&lt;T&gt; &gt;</definition>
-        <argsstring></argsstring>
-        <name>BinderBase</name>
-        <qualifiedname>Bvr::Meta::BinderBase</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="394" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="395" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_variant_8hpp_1a2e8649d4b7c67360495fb1b6d84f5160" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>typename <ref refid="struct_bvr_1_1_meta_1_1_decay_except_array" kindref="compound">DecayExceptArray</ref>&lt; T &gt;::Type</type>
-        <definition>using Bvr::Meta::DecayExceptArrayT = typedef typename DecayExceptArray&lt;T&gt;::Type</definition>
-        <argsstring></argsstring>
-        <name>DecayExceptArrayT</name>
-        <qualifiedname>Bvr::Meta::DecayExceptArrayT</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" line="30" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" bodystart="30" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_variant_8hpp_1ab52b7833952c292d8f63651398331f29" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-          <param>
-            <type>typename Decayed</type>
-            <defval>DecayExceptArrayT&lt;T&gt;</defval>
-          </param>
-        </templateparamlist>
-        <type>std::enable_if_t&lt;!std::is_same_v&lt; Decayed, <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> &gt;, Decayed &gt;</type>
-        <definition>using Bvr::Meta::DecayVariantT = typedef std::enable_if_t&lt;!std::is_same_v&lt;Decayed, Variant&gt;, Decayed&gt;</definition>
-        <argsstring></argsstring>
-        <name>DecayVariantT</name>
-        <qualifiedname>Bvr::Meta::DecayVariantT</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" line="33" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Variant.hpp" bodystart="34" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_argument_extractor_8hpp_1a142f0b1631b96f63bc4fc681ab79f21d" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>typename FilterT</type>
-          </param>
-          <param>
-            <type>typename ListT</type>
-          </param>
-        </templateparamlist>
-        <type>std::integral_constant&lt; std::size_t, <ref refid="struct_bvr_1_1_meta_1_1_count_args_impl" kindref="compound">CountArgsImpl</ref>&lt; FilterT, AsTypeListT&lt; ListT &gt; &gt;::Value &gt;</type>
-        <definition>using Bvr::Meta::CountArgs = typedef std::integral_constant&lt;std::size_t, CountArgsImpl&lt;FilterT, AsTypeListT&lt;ListT&gt; &gt;::Value&gt;</definition>
-        <argsstring></argsstring>
-        <name>CountArgs</name>
-        <qualifiedname>Bvr::Meta::CountArgs</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" line="19" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" bodystart="21" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_variant_data_8hpp_1afa6442145b5bd080706c4eaab39e8200" prot="public" static="no">
-        <type>AsTypeListT&lt; int, long int, float, double, unsigned int, unsigned long int, signed char, unsigned char, signed short int, unsigned short int, long int, unsigned long long int, long double, void * &gt;</type>
-        <definition>using Bvr::Meta::VariantBaseTypes = typedef AsTypeListT&lt;int, long int, float, double, unsigned int, unsigned long int, signed char, unsigned char, signed short int, unsigned short int, long int, unsigned long long int, long double, void*&gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantBaseTypes</name>
-        <qualifiedname>Bvr::Meta::VariantBaseTypes</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" line="7" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" bodystart="11" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_variant_data_8hpp_1a8d7ffc3a2d2bc2df16e9e5da79917561" prot="public" static="no">
-        <type><ref refid="struct_bvr_1_1_meta_1_1_aligned_storage" kindref="compound">AlignedStorage</ref>&lt; MaxSizeOfList&lt; VariantBaseTypes &gt;::value, MaxAlignOfList&lt; VariantBaseTypes &gt;::value &gt;::Type</type>
-        <definition>using Bvr::Meta::VariantData = typedef AlignedStorage&lt;MaxSizeOfList&lt;VariantBaseTypes&gt;::value, MaxAlignOfList&lt;VariantBaseTypes&gt;::value&gt;::Type</definition>
-        <argsstring></argsstring>
-        <name>VariantData</name>
-        <qualifiedname>Bvr::Meta::VariantData</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" line="13" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantData.hpp" bodystart="15" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="typedef" id="_argument_8hpp_1acdf6e64de6b6858fd8d1ffc4973ea28c" prot="public" static="no">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>std::is_same&lt; <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref>, std::remove_cv_t&lt; std::remove_reference_t&lt; T &gt; &gt; &gt;</type>
-        <definition>using Bvr::Meta::IsVariant = typedef std::is_same&lt;Variant, std::remove_cv_t&lt;std::remove_reference_t&lt;T&gt; &gt;&gt;</definition>
-        <argsstring></argsstring>
-        <name>IsVariant</name>
-        <qualifiedname>Bvr::Meta::IsVariant</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Argument.hpp" line="13" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Argument.hpp" bodystart="14" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="151" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="151" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_variant_policy_8hpp_1a6e88a4615e262446c1656f367a95ecd9" prot="public" static="no">
         <templateparamlist>
@@ -610,7 +593,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="80" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="80" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="80" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="80" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_variant_policy_8hpp_1a9e9eeb8f3b6885f5d872ec6369911545" prot="public" static="no">
         <templateparamlist>
@@ -629,7 +612,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="97" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="97" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="97" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="97" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_variant_policy_8hpp_1aa73e11c5bccc641c9ce4e3c3a25256fb" prot="public" static="no">
         <templateparamlist>
@@ -648,7 +631,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="100" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="103" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="100" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="103" bodyend="-1"/>
       </memberdef>
       <memberdef kind="typedef" id="_variant_policy_8hpp_1a2c4ab96b01e97f62b2b54af9852eb16f" prot="public" static="no">
         <templateparamlist>
@@ -667,7 +650,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="106" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="124" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="106" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="_argument_8hpp_1acdf6e64de6b6858fd8d1ffc4973ea28c" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::is_same&lt; <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref>, std::remove_cv_t&lt; std::remove_reference_t&lt; T &gt; &gt; &gt;</type>
+        <definition>using Bvr::Meta::IsVariant = typedef std::is_same&lt;Variant, std::remove_cv_t&lt;std::remove_reference_t&lt;T&gt; &gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>IsVariant</name>
+        <qualifiedname>Bvr::Meta::IsVariant</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Argument.hpp" line="13" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Argument.hpp" bodystart="14" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="var">
@@ -689,136 +691,38 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="72" column="37" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="72" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="77" column="37" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="77" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1ab27c7eaed30c204fca59591cc9d55224" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicyAritmetic&lt; char &gt;</definition>
+      <memberdef kind="variable" id="_variant_policy_8hpp_1ae331a25b70d7b58fdb153c5801f91594" prot="public" static="yes" mutable="no">
+        <type><ref refid="struct_bvr_1_1_meta_1_1_t_var_instanciate" kindref="compound">TVarInstanciate</ref>&lt; char, bool, float, uint8, uint16, uint32, uint64, int8, int16, int32, int64 &gt;</type>
+        <definition>TVarInstanciate&lt;char, bool, float, uint8, uint16, uint32, uint64, int8, int16, int32, int64&gt; Bvr::Meta::unused</definition>
         <argsstring></argsstring>
-        <name>VariantPolicyAritmetic&lt; char &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicyAritmetic&lt; char &gt;</qualifiedname>
+        <name>unused</name>
+        <qualifiedname>Bvr::Meta::unused</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="363" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="363" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1a067cd74a6d20edc7191e64c8fff263ff" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicyAritmetic&lt; bool &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicyAritmetic&lt; bool &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicyAritmetic&lt; bool &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="364" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="364" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1a60104954e74ce4c67644fcb9414040d3" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicyAritmetic&lt; float &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicyAritmetic&lt; float &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicyAritmetic&lt; float &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="365" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="365" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1a65235d9f2130725686938e5721630bb6" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicyAritmetic&lt; double &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicyAritmetic&lt; double &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicyAritmetic&lt; double &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="366" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="366" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1afeb33259e0d79b5bbff0f6d084c3ffdf" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicySmall&lt; char * &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicySmall&lt; char * &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicySmall&lt; char * &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="379" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="379" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1a7c61396e29e3bd263fef013887249eeb" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicySmall&lt; bool * &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicySmall&lt; bool * &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicySmall&lt; bool * &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="380" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="380" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1a6d400abc1a77c07907ae84edf6e5ec97" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicySmall&lt; float * &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicySmall&lt; float * &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicySmall&lt; float * &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="381" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="381" bodyend="-1"/>
-      </memberdef>
-      <memberdef kind="variable" id="_variant_policy_8hpp_1a72c984b25950036462b7dc01cc11d922" prot="public" static="no" mutable="no">
-        <type>template struct BVRMETA_API</type>
-        <definition>template struct BVRMETA_API Bvr::Meta::VariantPolicySmall&lt; double * &gt;</definition>
-        <argsstring></argsstring>
-        <name>VariantPolicySmall&lt; double * &gt;</name>
-        <qualifiedname>Bvr::Meta::VariantPolicySmall&lt; double * &gt;</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="382" column="27" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="382" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" line="371" column="5" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantPolicy.hpp" bodystart="371" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="_property_traits_8hpp_1a3667c94ee60a1257cc40cfb7ebef2808" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_local_reg_sink_8hpp_1a4d97d48cfcdd263ce8bb2bdbc8f6e885" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <templateparamlist>
           <param>
-            <type>typename T</type>
+            <type>typename Item</type>
           </param>
         </templateparamlist>
-        <type>ptr_t</type>
-        <definition>ptr_t Bvr::Meta::AsPointer</definition>
-        <argsstring>(const T &amp;obj)</argsstring>
-        <name>AsPointer</name>
-        <qualifiedname>Bvr::Meta::AsPointer</qualifiedname>
+        <type>BVRMETA_LOCAL decltype(auto)</type>
+        <definition>BVRMETA_LOCAL decltype(auto) Bvr::Meta::RegItem</definition>
+        <argsstring>(Item item)</argsstring>
+        <name>RegItem</name>
+        <qualifiedname>Bvr::Meta::RegItem</qualifiedname>
         <param>
-          <type>const T &amp;</type>
-          <declname>obj</declname>
+          <type>Item</type>
+          <declname>item</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -826,28 +730,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="196" column="19" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="196" bodyend="198"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="144" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="144" bodyend="146"/>
       </memberdef>
-      <memberdef kind="function" id="_type_desc_8hpp_1a7f02eb0163b6def5f185ee6b005cdce1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>std::unique_ptr&lt; <ref refid="struct_bvr_1_1_meta_1_1_type_data" kindref="compound">TypeData</ref> &gt;</type>
-        <definition>static std::unique_ptr&lt; TypeData &gt; Bvr::Meta::MakeTypeData</definition>
-        <argsstring>()</argsstring>
-        <name>MakeTypeData</name>
-        <qualifiedname>Bvr::Meta::MakeTypeData</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="307" column="25" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="307" bodyend="342"/>
-      </memberdef>
-      <memberdef kind="function" id="_type_desc_8hpp_1a38c35063843a6a8144b6babaa6d53647" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_local_reg_sink_8hpp_1a38c35063843a6a8144b6babaa6d53647" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
@@ -881,9 +766,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="361" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="361" bodyend="366"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="165" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="165" bodyend="170"/>
       </memberdef>
-      <memberdef kind="function" id="_type_desc_8hpp_1ae68d75ae8470be520a34b04d4065fef5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_local_reg_sink_8hpp_1ae68d75ae8470be520a34b04d4065fef5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename TParent</type>
@@ -929,9 +814,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="371" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="371" bodyend="383"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="175" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="175" bodyend="187"/>
       </memberdef>
-      <memberdef kind="function" id="_type_desc_8hpp_1a8a327de18af81df9e83254bb0d10b0f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_local_reg_sink_8hpp_1a8a327de18af81df9e83254bb0d10b0f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename...</type>
@@ -954,9 +839,9 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="385" column="18" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="385" bodyend="387"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="189" column="18" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="189" bodyend="191"/>
       </memberdef>
-      <memberdef kind="function" id="_type_desc_8hpp_1aae0d6e6181f00a712e5f3775506f2dfb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_local_reg_sink_8hpp_1aae0d6e6181f00a712e5f3775506f2dfb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename...</type>
@@ -979,22 +864,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="389" column="18" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="389" bodyend="391"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="193" column="18" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="193" bodyend="195"/>
       </memberdef>
-      <memberdef kind="function" id="_variant_impl_8hpp_1a9b60aacd8b612fb6db8a6260bd0fb6e3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="_enum_8hpp_1af2004a7559eb72bd1d6bf6f70233a256" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
-            <type>typename T</type>
+            <type>typename EnumT</type>
           </param>
         </templateparamlist>
-        <type>T *</type>
-        <definition>T * Bvr::Meta::unsafe_variant_cast</definition>
-        <argsstring>(Variant *variant) noexcept</argsstring>
-        <name>unsafe_variant_cast</name>
-        <qualifiedname>Bvr::Meta::unsafe_variant_cast</qualifiedname>
+        <type><ref refid="class_bvr_1_1_meta_1_1_detail_1_1_enum_data" kindref="compound">Detail::EnumData</ref>&lt; EnumT &gt;</type>
+        <definition>Detail::EnumData&lt; EnumT &gt; Bvr::Meta::Value</definition>
+        <argsstring>(std::string_view name, EnumT val)</argsstring>
+        <name>Value</name>
+        <qualifiedname>Bvr::Meta::Value</qualifiedname>
         <param>
-          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> *</type>
-          <declname>variant</declname>
+          <type>std::string_view</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>EnumT</type>
+          <declname>val</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -1002,76 +891,26 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="11" column="22" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="11" bodyend="13"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Enum.hpp" line="121" column="18" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Enum.hpp" bodystart="121" bodyend="123"/>
       </memberdef>
-      <memberdef kind="function" id="_variant_impl_8hpp_1a0cd9245735c9aeda80d9f44de6088145" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+      <memberdef kind="function" id="_type_desc_8hpp_1a7f02eb0163b6def5f185ee6b005cdce1" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
             <type>typename T</type>
           </param>
         </templateparamlist>
-        <type>const T *</type>
-        <definition>const T * Bvr::Meta::unsafe_variant_cast</definition>
-        <argsstring>(const Variant *variant) noexcept</argsstring>
-        <name>unsafe_variant_cast</name>
-        <qualifiedname>Bvr::Meta::unsafe_variant_cast</qualifiedname>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> *</type>
-          <declname>variant</declname>
-        </param>
+        <type>std::unique_ptr&lt; <ref refid="struct_bvr_1_1_meta_1_1_type_data" kindref="compound">TypeData</ref> &gt;</type>
+        <definition>static std::unique_ptr&lt; TypeData &gt; Bvr::Meta::MakeTypeData</definition>
+        <argsstring>()</argsstring>
+        <name>MakeTypeData</name>
+        <qualifiedname>Bvr::Meta::MakeTypeData</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="16" column="16" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="16" bodyend="19"/>
-      </memberdef>
-      <memberdef kind="function" id="_variant_impl_8hpp_1ab72db80d49dfcac352440e25a8523da9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T Bvr::Meta::variant_cast</definition>
-        <argsstring>(Variant &amp;variant)</argsstring>
-        <name>variant_cast</name>
-        <qualifiedname>Bvr::Meta::variant_cast</qualifiedname>
-        <param>
-          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> &amp;</type>
-          <declname>variant</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="21" column="22" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="21" bodyend="29"/>
-      </memberdef>
-      <memberdef kind="function" id="_variant_impl_8hpp_1aa15aa6b2b8aead3b4fad8660edcf3396" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>T</type>
-        <definition>T Bvr::Meta::variant_cast</definition>
-        <argsstring>(Variant &amp;&amp;variant)</argsstring>
-        <name>variant_cast</name>
-        <qualifiedname>Bvr::Meta::variant_cast</qualifiedname>
-        <param>
-          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> &amp;&amp;</type>
-          <declname>variant</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="31" column="22" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="31" bodyend="37"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" line="310" column="25" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeDesc.hpp" bodystart="310" bodyend="346"/>
       </memberdef>
       <memberdef kind="function" id="_argument_extractor_8hpp_1a750161383356bf5e164a2d0b88c42e78" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1099,7 +938,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" line="58" column="13" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" bodystart="58" bodyend="60"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" line="59" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" bodystart="59" bodyend="61"/>
       </memberdef>
       <memberdef kind="function" id="_argument_extractor_8hpp_1a81a15796880adaa8d9b86576b10d0ab1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
@@ -1127,26 +966,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" line="64" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" bodystart="64" bodyend="66"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" line="65" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/ArgumentExtractor.hpp" bodystart="65" bodyend="67"/>
       </memberdef>
-      <memberdef kind="function" id="_enum_8hpp_1af2004a7559eb72bd1d6bf6f70233a256" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="_property_traits_8hpp_1a3667c94ee60a1257cc40cfb7ebef2808" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <templateparamlist>
           <param>
-            <type>typename EnumT</type>
+            <type>typename T</type>
           </param>
         </templateparamlist>
-        <type><ref refid="class_bvr_1_1_meta_1_1_detail_1_1_enum_data" kindref="compound">Detail::EnumData</ref>&lt; EnumT &gt;</type>
-        <definition>Detail::EnumData&lt; EnumT &gt; Bvr::Meta::Value</definition>
-        <argsstring>(std::string_view name, EnumT val)</argsstring>
-        <name>Value</name>
-        <qualifiedname>Bvr::Meta::Value</qualifiedname>
+        <type>ptr_t</type>
+        <definition>ptr_t Bvr::Meta::AsPointer</definition>
+        <argsstring>(const T &amp;obj)</argsstring>
+        <name>AsPointer</name>
+        <qualifiedname>Bvr::Meta::AsPointer</qualifiedname>
         <param>
-          <type>std::string_view</type>
-          <declname>name</declname>
-        </param>
-        <param>
-          <type>EnumT</type>
-          <declname>val</declname>
+          <type>const T &amp;</type>
+          <declname>obj</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -1154,22 +989,22 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Enum.hpp" line="121" column="18" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/Enum.hpp" bodystart="121" bodyend="123"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="201" column="19" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" bodystart="201" bodyend="203"/>
       </memberdef>
-      <memberdef kind="function" id="_local_reg_sink_8hpp_1a4d97d48cfcdd263ce8bb2bdbc8f6e885" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="_variant_impl_8hpp_1a9b60aacd8b612fb6db8a6260bd0fb6e3" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
         <templateparamlist>
           <param>
-            <type>typename Item</type>
+            <type>typename T</type>
           </param>
         </templateparamlist>
-        <type>BVRMETA_LOCAL decltype(auto)</type>
-        <definition>BVRMETA_LOCAL decltype(auto) Bvr::Meta::RegItem</definition>
-        <argsstring>(Item item)</argsstring>
-        <name>RegItem</name>
-        <qualifiedname>Bvr::Meta::RegItem</qualifiedname>
+        <type>T *</type>
+        <definition>T * Bvr::Meta::unsafe_variant_cast</definition>
+        <argsstring>(Variant *variant) noexcept</argsstring>
+        <name>unsafe_variant_cast</name>
+        <qualifiedname>Bvr::Meta::unsafe_variant_cast</qualifiedname>
         <param>
-          <type>Item</type>
-          <declname>item</declname>
+          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> *</type>
+          <declname>variant</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -1177,13 +1012,82 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" line="125" column="31" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/LocalRegSink.hpp" bodystart="125" bodyend="127"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="12" column="22" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="12" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="function" id="_variant_impl_8hpp_1a0cd9245735c9aeda80d9f44de6088145" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>const T *</type>
+        <definition>const T * Bvr::Meta::unsafe_variant_cast</definition>
+        <argsstring>(const Variant *variant) noexcept</argsstring>
+        <name>unsafe_variant_cast</name>
+        <qualifiedname>Bvr::Meta::unsafe_variant_cast</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> *</type>
+          <declname>variant</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="17" column="16" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="17" bodyend="20"/>
+      </memberdef>
+      <memberdef kind="function" id="_variant_impl_8hpp_1ab72db80d49dfcac352440e25a8523da9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Bvr::Meta::variant_cast</definition>
+        <argsstring>(Variant &amp;variant)</argsstring>
+        <name>variant_cast</name>
+        <qualifiedname>Bvr::Meta::variant_cast</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> &amp;</type>
+          <declname>variant</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="22" column="22" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="22" bodyend="30"/>
+      </memberdef>
+      <memberdef kind="function" id="_variant_impl_8hpp_1aa15aa6b2b8aead3b4fad8660edcf3396" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>T</type>
+        <definition>T Bvr::Meta::variant_cast</definition>
+        <argsstring>(Variant &amp;&amp;variant)</argsstring>
+        <name>variant_cast</name>
+        <qualifiedname>Bvr::Meta::variant_cast</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_meta_1_1_variant" kindref="compound">Variant</ref> &amp;&amp;</type>
+          <declname>variant</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" line="32" column="22" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/VariantImpl.hpp" bodystart="32" bodyend="38"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/PropertyTraits.hpp" line="5" column="1"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/Meta/TypeImpl.hpp" line="6" column="1"/>
   </compounddef>
 </doxygen>

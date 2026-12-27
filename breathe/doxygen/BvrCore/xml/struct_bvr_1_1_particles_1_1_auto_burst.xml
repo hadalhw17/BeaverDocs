@@ -4,20 +4,21 @@
     <compoundname>Bvr::Particles::AutoBurst</compoundname>
     <includes refid="_particle_system_8hpp" local="no">ParticleSystem.hpp</includes>
     <sectiondef kind="public-attrib">
-      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1aef0b49e00b59d07cd625d32a4829e46c" prot="public" static="no" mutable="no">
-        <type>uint32</type>
-        <definition>uint32 Bvr::Particles::AutoBurst::BurstCount</definition>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1a48c13602bd6cfb8bfea9c4d4c0c9bc66" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Bvr::Particles::AutoBurst::Rate</definition>
         <argsstring></argsstring>
-        <name>BurstCount</name>
-        <qualifiedname>Bvr::Particles::AutoBurst::BurstCount</qualifiedname>
-        <initializer>= 0</initializer>
+        <name>Rate</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Rate</qualifiedname>
+        <initializer>= 0.f</initializer>
         <briefdescription>
+<para>Particles, or ribbon points, per second. </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="18" column="12" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="18" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="36" column="12" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="36" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1abc3b0fbe8327378136c8182c1140aeda" prot="public" static="no" mutable="no">
         <type>bool</type>
@@ -32,18 +33,207 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="19" column="12" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="19" bodyend="-1"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="37" column="12" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1aefda643a8776297dd032ac2ecaa051c8" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Bvr::Particles::AutoBurst::Remainder</definition>
+        <argsstring></argsstring>
+        <name>Remainder</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Remainder</qualifiedname>
+        <initializer>= 0.f</initializer>
+        <briefdescription>
+<para>Fraction of a particle carried over to the next frame. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="39" column="12" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1ab4b832de0a9ee1e2ebbb215c146c6c46" prot="public" static="no" mutable="no">
+        <type>FloatCurve</type>
+        <definition>FloatCurve Bvr::Particles::AutoBurst::RateScale</definition>
+        <argsstring></argsstring>
+        <name>RateScale</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::RateScale</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Multiplies Rate over the seconds since the start, or since the start of the loop. Its Wrap decides what happens after the last key. No effect without keys </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="43" column="16" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1acbd1346b9313574ba39f93f343785810" prot="public" static="no" mutable="no">
+        <type>std::vector&lt; <ref refid="struct_bvr_1_1_particles_1_1_timed_burst" kindref="compound">TimedBurst</ref> &gt;</type>
+        <definition>std::vector&lt;TimedBurst&gt; Bvr::Particles::AutoBurst::Bursts</definition>
+        <argsstring></argsstring>
+        <name>Bursts</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Bursts</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+<para>On top of Rate. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="45" column="17" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="45" bodyend="45"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1a120a8e1a8402c5143c0a2e9e575b21af" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Bvr::Particles::AutoBurst::StartDelay</definition>
+        <argsstring></argsstring>
+        <name>StartDelay</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::StartDelay</qualifiedname>
+        <initializer>= 0.f</initializer>
+        <briefdescription>
+<para>Seconds between becoming active and the start. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="47" column="16" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1a61920a18172116176202abd9afb252ba" prot="public" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Bvr::Particles::AutoBurst::Duration</definition>
+        <argsstring></argsstring>
+        <name>Duration</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Duration</qualifiedname>
+        <initializer>= 0.f</initializer>
+        <briefdescription>
+<para>Seconds until it ends or starts over, 0 is endless. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="49" column="16" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1af8edd373b56d883d4d93bd7a3b3c0cb4" prot="public" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Bvr::Particles::AutoBurst::IsLooping</definition>
+        <argsstring></argsstring>
+        <name>IsLooping</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::IsLooping</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+<para>Starts over after Duration. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="51" column="16" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_bvr_1_1_particles_1_1_auto_burst_1af767e9ccaa6356c6b8054f30435f5518" prot="public" static="no" mutable="no">
+        <type>double</type>
+        <definition>double Bvr::Particles::AutoBurst::Time</definition>
+        <argsstring></argsstring>
+        <name>Time</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Time</qualifiedname>
+        <initializer>= 0.</initializer>
+        <briefdescription>
+<para>Seconds since it became active. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="53" column="16" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="struct_bvr_1_1_particles_1_1_auto_burst_1a17874e27a53b210496a41857ae54fd61" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::Particles::AutoBurst::CanSpawn</definition>
+        <argsstring>() const</argsstring>
+        <name>CanSpawn</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::CanSpawn</qualifiedname>
+        <briefdescription>
+<para>Whether there is anything to spawn, now or later. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="56" column="11" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="56" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="struct_bvr_1_1_particles_1_1_auto_burst_1aeaa83374ec6fe84f783999da353b845f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32</type>
+        <definition>uint32 Bvr::Particles::AutoBurst::Advance</definition>
+        <argsstring>(const float dt)</argsstring>
+        <name>Advance</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Advance</qualifiedname>
+        <param>
+          <type>const float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+<para>Whole particles due after dt seconds. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="61" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="61" bodyend="88"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="struct_bvr_1_1_particles_1_1_auto_burst_1adb852ce76721d094033b65dc3cfb1af3" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32</type>
+        <definition>uint32 Bvr::Particles::AutoBurst::Spawn</definition>
+        <argsstring>(const double loopStart, const double start, const double end)</argsstring>
+        <name>Spawn</name>
+        <qualifiedname>Bvr::Particles::AutoBurst::Spawn</qualifiedname>
+        <param>
+          <type>const double</type>
+          <declname>loopStart</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>const double</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds the steady particles between two times to Remainder, as far as they are in the loop that begins at loopStart <simplesect kind="return"><para>particles of the timed bursts between them </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="94" column="12" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="94" bodyend="117"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
-<para>Per frame emitter burst. </para>
     </briefdescription>
     <detaileddescription>
+<para>Keeps bursting the <ref refid="struct_bvr_1_1_particles_1_1_emitter" kindref="compound">Emitter</ref> or <ref refid="struct_bvr_1_1_particles_1_1_ribbon_emitter" kindref="compound">RibbonEmitter</ref> on the same entity at a steady rate and at given times, independent of the frame time </para>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="17" column="1" bodyfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="17" bodyend="20"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" line="34" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrVFX/ParticleSystem.hpp" bodystart="34" bodyend="118"/>
     <listofallmembers>
-      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1aef0b49e00b59d07cd625d32a4829e46c" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>BurstCount</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1aeaa83374ec6fe84f783999da353b845f" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Advance</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1acbd1346b9313574ba39f93f343785810" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Bursts</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1a17874e27a53b210496a41857ae54fd61" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>CanSpawn</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1a61920a18172116176202abd9afb252ba" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Duration</name></member>
       <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1abc3b0fbe8327378136c8182c1140aeda" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>IsActive</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1af8edd373b56d883d4d93bd7a3b3c0cb4" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>IsLooping</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1a48c13602bd6cfb8bfea9c4d4c0c9bc66" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Rate</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1ab4b832de0a9ee1e2ebbb215c146c6c46" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>RateScale</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1aefda643a8776297dd032ac2ecaa051c8" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Remainder</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1adb852ce76721d094033b65dc3cfb1af3" prot="private" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Spawn</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1a120a8e1a8402c5143c0a2e9e575b21af" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>StartDelay</name></member>
+      <member refid="struct_bvr_1_1_particles_1_1_auto_burst_1af767e9ccaa6356c6b8054f30435f5518" prot="public" virt="non-virtual"><scope>Bvr::Particles::AutoBurst</scope><name>Time</name></member>
     </listofallmembers>
   </compounddef>
 </doxygen>

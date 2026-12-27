@@ -1,0 +1,421 @@
+Engine bugs found by the golden tests
+=====================================
+
+Found while building the golden test framework and its suites on ``main`` at ``c0cfba67``. The framework does
+not fix them. The entries marked as fixed no longer reproduce since ``29ed8a4c``, the render view rework, was
+merged from ``main``: every disabled test was run again on its own after the merge, the ones that used to crash
+four to eight times. Their tests are regular tests now and guard against a regression, so a fixed bug no longer
+shows with its repro steps. 3 and 34 were checked later by removing their workarounds from the framework, 30 was
+fixed on this branch. The entries without a test (6, 7, 12, 22's cause, 33 and the observations) were not checked
+again. Suites are run from the repository root, their executables are in ``Build/bin/<arch>/<config>``.
+
+A bug that still reproduces and has a test is registered with ``BVR_GOLDEN_TEST_KNOWN_BUG`` or
+``BVR_GOLDEN_TEST_CRASHES``. Those tests run with every suite and end as ``KnownBug`` while the bug is there. Once
+one ends as ``Changed``, its bug was fixed or looks different, see :doc:`golden_tests`. ``Text`` of the UI suite is
+one of them, because of the text alignment and line height observations below.
+
+Bugs
+----
+
+1. ``main`` does not compile (fixed)
+   ``BvrRendererPlugin::Build`` orders ``CleanUpExpiredFrameGraphs`` before ``CleanUpRenderWorlds``, a system that
+   only exists on ``render-view-rework``. Introduced by ``c0cfba67``.
+
+   Repro: check out ``c0cfba67`` and build ``BvrRenderer``. ``Renderer.cpp(968): error C2039: 'CleanUpRenderWorlds'
+   is not a member of 'Bvr::Renderer::CRenderer::RenderSystems'``.
+
+2. A material that samples the render target of a camera asserts (fixed)
+   ``BvrAssert(GetSelf() != FG::Null)`` in ``CFrameGraph::AddInputImage``, ``FrameGraph.cpp:532``, reached from
+   ``CFrameContext`` when it tracks the render target textures of a material. The process aborts.
+
+   Repro: run the ``RenderToTexture`` example, it aborts within the first frames. Or
+   ``RendererGoldenTests --filter RenderToTexture``.
+
+3. The first ``Renderer::OutputReadback`` of a process returns garbage (fixed)
+   The image handed to the callback is noise, or the rendered image with a band of noise. Every later read back is
+   correct, however many frames the first one waits for. Two read backs requested in the same frame are both
+   affected, the second one partly. Not investigated further, the download in ``CImage::Download``
+   (``DeviceTexture.cpp``) and its fence are the place to look.
+
+   The framework worked around it by spending one read back on a throwaway camera before the first test. Since
+   the merge all four suites pass pixel identical without it, and every test is the first read back of its
+   process now, so the workaround and its ``--no-priming`` option were removed.
+
+   Repro, before the merge: ``RendererGoldenTests --no-priming --filter SunShadows`` failed with 99% of the pixels
+   different, ``Build/GoldenTests/RendererGoldenTests/SunShadows.actual.png`` was noise.
+
+4. ``EGraphicsPipelineFlags::Only2D`` pipelines crash when their stages are ordered (fixed)
+   ``BuildDefaultPipelineStages`` (``GraphicsPipeline.cpp``) registers ``CSelectionIDPass`` with
+   ``.After<CGBufferPass>()`` for every pipeline, but a 2D only pipeline has no ``CGBufferPass``.
+   ``BuildDependencyGraph`` (``BvrCommon/Utils/DependencyGraph.hpp:75``) then dereferences
+   ``labels.find(label)->second`` of a label that no node has. This is undefined behaviour: it is an access violation
+   most of the time with ``sys.MultithreadedApp`` on, and goes unnoticed with it off.
+
+   The framework worked around it with the default pipeline in ``Golden::Add2DCamera``. It uses ``Only2D`` now, the
+   pictures of all three 2D suites are pixel identical with either.
+
+   Repro: ``SpriteGoldenTests --filter SpriteOn2DOnlyCamera``, crashed in 4 of 6 runs with
+   ``BuildDependencyGraph`` at the top of the stack that the suite prints.
+
+5. A 2D only camera does not clear its render target (fixed)
+   With nothing drawn, and also with a sprite in the world, the render target of an ``Only2D`` camera holds
+   uninitialised memory.
+
+   Repro: ``SpriteGoldenTests --filter SpriteOn2DOnlyCamera --cvars sys.MultithreadedApp=false``,
+   then look at ``Build/GoldenTests/SpriteGoldenTests/SpriteOn2DOnlyCamera.actual.png``.
+
+6. ``Geometry::TruncatedTorus`` generates wrong normals
+   The normal of a vertex is ``cross(segPos, UpVec)``, which does not depend on the angle around the tube, and
+   ``segPos`` scales only one of its components by the radius. Half of the torus is lit as if it faced away from
+   the light.
+
+   Repro: ``RendererGoldenTests --filter Primitives``, the torus on the right of
+   ``Beaver/Code/BvrRenderer/GoldenTests/Golden/Primitives.png`` is black on its left half.
+
+7. ``Geometry::Plane`` with ``subDivAmount`` 1 divides by zero
+   ``subDivAmount`` is the number of vertices per side, 1 gives ``t = i / 0``, no indices and an invisible mesh
+   without any diagnostic.
+
+   Repro: ``Geometry::Plane(MathConstants::UpVec, 1, {}, float3{1.f})`` on an entity with a material.
+
+8. Sprites are never drawn in a world without a parent and child
+   ``Sprite::EvaluateHierarchySortOrder`` (``Sprite.cpp``) takes ``Query<With<SHierarchyComponent>>`` and
+   ``Query<With<SParentComponent>>`` by reference. The scheduler skips a system with an empty query, so in a world
+   where no entity has a parent the sprites never get their ``SEvaluatedProperties``, no geometry is generated and
+   the ``Sprite`` shader is not even compiled.
+
+   Repro: a world with a camera and one entity with ``TransformComponent`` and ``Sprite::SSprite``. The log has no
+   ``Compiling shader Sprite`` line on a cold shader cache. Make any entity a child of another one
+   (``CWorld::CreateChild``) and it has.
+
+9. Sprites are never drawn: their mesh is uploaded again every frame (fixed)
+   ``ClearCache`` and ``GenerateSpriteGeometry`` (``Sprite.cpp``) get the sprite mesh through
+   ``Assets<CMesh>::GetMut``, which queues a ``Modified`` event every frame. ``ExtractMeshes`` (``Renderer.cpp``)
+   uploads the mesh again in every ``EXTRACT`` and ``CRenderMesh::UploadGeometry`` gives it a new upload fence.
+   ``CFrameContext::AddMeshPrimitives`` (``FrameContext.cpp``) skips a mesh that is not ``IsReady()``, and the
+   fence of this frame never is by the time sprites are drawn in ``PREPARE``. The wait after the upload was
+   commented out and the ``IsReady`` check added in ``94e904e0``. Any mesh that is modified every frame is
+   affected the same way.
+
+   The sprite suite worked around it with a system that kept the mesh events from the renderer. The system and
+   its repro test ``SpriteMeshUploadedEveryFrame`` are removed, the suite passes without them.
+
+10. ``TRenderLayer`` of a sprite is ignored (fixed)
+    ``GenerateSpriteGeometry`` (``Sprite.cpp``) initialises ``lastRenderLayer`` to ``All()`` and never assigns it,
+    so every batch is stored with all layers and every camera draws every sprite. A sprite with a layer also
+    starts a new batch for every sprite, since ``props.layers != lastRenderLayer`` stays true.
+
+    Repro: ``SpriteGoldenTests --filter RenderLayers``, ``RenderLayers.Layer1.actual.png`` and
+    ``RenderLayers.Layer2.actual.png`` both show the red and the blue sprite.
+
+11. The Vulkan device is lost when an untextured sprite is drawn before a textured one (fixed)
+    ``Detail::DrawList`` (``RenderPassScheduler.cpp``) sets the default shader resources and binds the per pass
+    set once, for the shader of the first item of the list. The bindless texture pool is bound only if that
+    shader uses it. The untextured ``Sprite`` permutation does not, so a textured sprite later in the list
+    samples a set that is not bound. Any HUD or direct draw list that mixes such shaders should be affected.
+
+    The sprite suite works around it with a textured backdrop sprite below everything else.
+
+    Repro: ``SpriteGoldenTests --filter UntexturedBelowTextured``, ``vkQueueSubmit`` returns
+    ``DEVICE_LOST`` and the suite reports a crash.
+
+12. Sprites are scaled by ``w / (w - 1)``
+    ``Sprite.rfx`` divides pixel positions by ``PerViewCB.ScreenSizeTr.xy``, which is the resolution minus one
+    (``FrameContext.cpp``). On a 1280x720 screenshot a 480x320 sprite centred at (640, 360) covers 481 columns and
+    321 rows, 400 to 880 and 200 to 520. The error grows to a pixel towards the right and bottom edge. The UI is
+    drawn with the same shader and is affected as well. The goldens of the sprite and UI suites contain this and
+    need ``--update`` once it is fixed.
+
+    Repro: ``SpriteGoldenTests --filter PositionAndSize``, the green square that should cover columns 1184 to 1279
+    of ``Beaver/Code/BvrSprite/GoldenTests/Golden/PositionAndSize.png`` starts at 1185.
+
+13. A camera in a world without an environment has garbage in its background (fixed)
+    The picture of a default pipeline camera without ``WorldProperties`` and ``Sun`` is black with grey tile
+    aligned blocks and lines of noise, which change with the orientation and projection of the camera. The pass
+    that produces them was not identified.
+
+    The 2D suites cover the whole picture with a backdrop.
+
+    Repro: ``SpriteGoldenTests --filter SpriteWithoutHierarchy``, see
+    ``Build/GoldenTests/SpriteGoldenTests/SpriteWithoutHierarchy.actual.png``.
+
+BvrSVG
+~~~~~~
+
+Repro of each: ``SVGGoldenTests --filter <Test>``, then look at
+``Build/GoldenTests/SVGGoldenTests/<Test>.actual.png``.
+
+14. BvrSVG draws nothing (fixed)
+    The body of ``TComponentRenderSystem<SVG::RenderNode>::Draw`` (``BvrSVG/Rendering.cpp``) is commented out since
+    ``913fb38d``. Meshes, materials and ``CRenderingCache::BatchProps`` are still generated every frame and never
+    submitted.
+
+    The SVG suite worked around it with a system that submitted the meshes, which is removed.
+
+    Repro: ``DrawnByTheModule``, the picture is only the background.
+
+15. Square line caps assert and abort
+    ``idx < m_size`` in ``Span.ixx``, from a thread pool job. ``MeshGenJob::Generate`` (``Rendering.cpp``) reserves
+    4 cap vertices per polygon, ``StrokeBrush::DrawCaps_Square`` (``EarClipper.cpp``) writes 4 for each of the two
+    caps.
+
+    Repro: ``SquareLineCaps``, exit code 3.
+
+16. Round line caps are jagged full discs
+    ``EarClipper.cpp``: ``deltaTheta = endTheta - startTheta / Float(NumSegments)`` lacks parentheses, a step is
+    about 95 degrees.
+
+    Repro: ``RoundLineCaps``.
+
+17. Linear gradients only work along (1, 0)
+    ``LinearPaintServer::GetMatrix`` (``PaintServers.cpp``) divides the projection by the squared length a second
+    time and the shader reads only ``GradPos.x``. A gradient vector that is not of length 1 along x gives the
+    colour of the first stop.
+
+    Repro: ``LinearGradientVectors``, three flat rectangles.
+
+18. ``ObjectBoundingBox`` gradients ignore the position of the bounding box
+    Both ``GetMatrix`` functions in ``PaintServers.cpp`` use ``bounds.GetSize()`` and never ``bounds.Min``.
+
+    Repro: ``BoundingBoxGradients``, the shapes at the origin are right, their moved copies are flat.
+
+19. ``SkewX`` and ``SkewY`` are swapped
+    ``Rendering.cpp``: ``skewMat[1][0] = tan(SkewY)``, ``skewMat[0][1] = tan(SkewX)`` with column major matrices.
+
+    Repro: ``SkewTransforms``, the ``SkewX`` square has vertical sides and a slanted top.
+
+20. The origin of a view box is applied unscaled
+    ``ResolveDimensions`` (``Rendering.cpp``) builds ``translate(-offset) * scale(scale)``, the translation is not
+    scaled.
+
+    Repro: ``ViewBoxOrigin`` shows only the background, ``ViewBox`` shows the same content with an origin of 0.
+
+21. The hole of a square centred in a square is not cut
+    ``M 15 15 H 105 V 105 H 15 Z M 40 40 V 80 H 80 V 40 Z`` renders as a full square. Moving the hole by 3 pixels
+    or a non square outline cuts it. Cause not found, the bridge search in ``HoleConnector.cpp`` is the suspect.
+
+    Repro: ``ConcentricSquareHole``.
+
+22. A loaded SVG document is black when the engine is a single executable (fixed)
+    ``SVG::Style::Fill`` and ``Stroke`` do not survive ``CWorld::CloneFrom``, a JSON round trip, and
+    ``CSVGLoader::Load`` returns a copy of its scene. A world with ``Style{Fill = green, Stroke = red}`` copied
+    with ``CWorld copy = src`` has a black fill and a stroke with alpha 0. Geometry, order, transforms, opacity and
+    stroke width arrive. Whether other ``Colour::SRGBa`` properties are affected was not checked.
+
+    Only with ``BVR_SINGLE_EXECUTABLE=ON``. Built as DLLs the same document is drawn in its colours, so the
+    properties were probably not registered for serialisation in the static build. Both builds draw the document
+    in its colours, ``ParsedDocument`` is a regular test in both.
+
+    Repro, before the fix: ``ParsedDocument`` in a static build, which loads
+    ``Beaver/Code/BvrSVG/GoldenTests/ParsedDocument.svg``.
+
+31. The first three points of a polygon are filled as a triangle even when the second one is concave
+    A star that starts at its top point has the notch between its top and its right point filled. The same star
+    starting at a notch is right. Cause not investigated, the ear clipper is the suspect.
+
+    Repro: ``StarPolygon``.
+
+32. The fill of a shape is painted over its stroke (fixed)
+    SVG paints the stroke on top. Of a 24 pixel stroke only the outer 12 pixels show on a filled shape, and
+    through a translucent fill the inner half is visible underneath:
+    ``Beaver/Code/BvrSVG/GoldenTests/Golden/Opacity.png``. The goldens of ``Strokes``, ``Opacity``, ``DrawOrder``,
+    ``Paths``, ``PathsWithHoles``, ``ViewBox`` and ``ChangedAfterFirstFrames`` contained this and were captured
+    again after the fix.
+
+    Repro: ``SVGGoldenTests --filter Opacity``.
+
+Found by reading ``SVGLoading.cpp``, not run:
+
+* ``rotate(...)`` is ignored, the parser looks for ``rotation(``.
+* ``<polyline>`` is never parsed, the parser matches ``polyLine``.
+* ``fill="url(#g)"`` as an attribute becomes white, only ``style="fill:url(#g)"`` is handled.
+* A linear gradient without ``x1`` to ``y2`` has a zero vector and would hit
+  ``BvrAssert(texSize != 0, "Invalid gradient!")``.
+* ``ParseLength`` passes an index as the length of a ``substr``, ``" 70px"`` parses as 0.
+* XML comments are not skipped.
+
+BvrUI
+~~~~~
+
+Repro of each: ``UIGoldenTests --filter <Test>``, then look at
+``Build/GoldenTests/UIGoldenTests/<Test>.actual.png``.
+
+23. BvrUI draws nothing: its world resource is never created (fixed)
+    ``UI::RenderingPlugin::Build`` (``BvrUI/Rendering.cpp``) calls ``AddWResource<UI::ExtractedNode>()``, every
+    system takes ``WRes<ExtractedNodes>``. The resource does not exist, so ``ExtractNodes``, ``ExtractTextNodes``,
+    ``ExtractImageNodes``, ``GenerateUIGeometry`` and ``CleanUpNodes`` are all skipped. Since ``bfc1515b``.
+
+    The UI suite worked around it with a stand-in for the resource. The stand-in and its repro test
+    ``UINodesNeverExtracted`` are removed, the suite passes without them.
+
+24. UI is not drawn: its mesh is uploaded again every frame (fixed)
+    Bug 9 for ``ClearUICache`` and ``GenerateUIGeometry``. The work around of the UI suite and its repro test
+    ``UIMeshUploadedEveryFrame`` are removed.
+
+25. Text with more than one glyph crashes (fixed)
+    ``GenerateUIGeometry`` stores a range of quads in ``PerViewElems``, ``TComponentRenderSystem<UI::ExtractedNode>
+    ::Draw`` (``Rendering.cpp``) indexes ``DrawItems`` with it, which are batches. A text has many quads in a
+    batch, ``Draw`` reads past the end of the vector. A node that is clipped away entirely is counted in the range
+    as well and makes ``Draw`` read one item past the end.
+
+    Repro: ``--filter "T?xt"``, access violation in 11 of 12 runs. ``FullyClippedNode`` for the clipped node, which
+    did not crash in 6 runs.
+
+26. ``overflow-x`` decides the clipping of both axes
+    ``ComputeClippingRectImpl`` (``BvrUI.cpp``) tests ``eOverflowX`` twice.
+
+    Repro: ``OverflowPerAxis``.
+
+27. A node with a fixed size grows to its content along the main axis of its parent
+    ``ComputeLayout`` (``BvrUI.cpp``) takes ``flexSize.MaybeMax(minMain)`` as the hypothetical main size. A 400
+    pixel panel with a 560 pixel child is 560 pixels wide. Only ``maxSize`` stops it.
+
+    Repro: ``SizeSmallerThanContent``.
+
+28. The siblings after a hidden node take its place
+    ``layoutItem`` in ``ComputeLayout`` returns for an item that is not visible before it advances
+    ``totalOffsetMain``. The parent is still sized for the hidden node.
+
+    Repro: ``HiddenKeepsItsSpace``.
+
+29. ``Style::ePositionType`` is never read
+    An absolute node is laid out like a relative one.
+
+    Repro: ``AbsolutePosition``.
+
+38. ``EOverflow::Scroll`` and ``EOverflow::Auto`` do not clip
+    ``ComputeClippingRectImpl`` (``BvrUI.cpp``) only tests for ``EOverflow::Hidden``, the other two values are
+    never read anywhere in the module. A child that is larger than a panel with either of them is drawn over the
+    edge of the panel, exactly like ``Visible``, also on a panel that has ``Hidden`` on the other axis. There is
+    no scrolling either.
+
+    Repro: ``OverflowScroll`` and ``OverflowAuto``, the red child should end at the right and bottom edge of both
+    panels.
+
+30. ``BvrUI`` and ``BvrSVG`` cannot be used from another module when they are DLLs (fixed)
+    Neither exports a symbol. ``UI::Style::FlexGrow`` and the other setters of ``Style`` and
+    ``SVG::RendPoly::~RendPoly`` are unresolved in anything that links against the DLLs.
+
+    Fixed with the golden tests: ``UI::Style``, ``UI::Plugin``, ``UI::RenderingPlugin``, ``SVG::Plugin``,
+    ``SVG::RendPoly`` and ``SVG::CombineTransforms`` carry the export macro of their module, and both suites are
+    built in either library mode. The paint servers, ``EarClipper``, ``HoleConnector``, ``PathDrawer`` and
+    ``QuadTree`` of BvrSVG are still not exported.
+
+    Repro, before that: configure with ``-DBVR_SINGLE_EXECUTABLE=OFF``, ``UIGoldenTests`` failed to link with 22
+    unresolved externals.
+
+33. A UI font size of 312 or more asserts
+    ``FontCache::CreateScaledFont`` (``BvrFont/Font.cpp``) packs the printable ASCII glyphs into a fixed 1024x1024
+    atlas. With ``BalooBhaijaan2-Regular`` size 308 fits and 312 hits ``BvrAssert(0, "Failed to pack font")``,
+    reached from ``UI::ResolveTextSize``.
+
+    Repro: give the "B" of ``TextGlyphs`` in ``UIGoldenTests.cpp`` a font size of 360 and run
+    ``UIGoldenTests --filter TextGlyphs``, the suite reports ``[Crashed] TextGlyphs (assert)``.
+
+34. The renderer crashes when the app is released while a world still has a camera (fixed)
+    ``CRenderer::~CRenderer`` destroys the graphics pipelines of the cameras that are left, and
+    ``CGraphicsPipeline::~CGraphicsPipeline`` (``GraphicsPipeline.cpp:74``) has an access violation in the
+    destructor of its ``CDebugRenderer``.
+
+    The framework worked around it: a run that was ended by closing its window released the world of the test
+    and ran a few more frames before ``App::Release``. Without that block eight opened tests of three suites were
+    closed by their window after the merge and all exited cleanly, so it was removed.
+
+    Repro, before the merge: ``SpriteGoldenTests --open Rotation`` without the workaround, close the window: exit
+    code 3 and the stack above.
+
+Draw order
+~~~~~~~~~~
+
+The draw order of BvrSVG and BvrUI was compared with the SVG and the CSS flexbox specifications, in the code and
+with tests. What matches:
+
+* SVG elements are drawn in document order. The loader numbers them depth first (``SpawnNode``,
+  ``SVGLoading.cpp``), so the children of a group are drawn after the group and before its next sibling, and
+  ``DrawOrder`` shows that the renderer follows ``Element::Order``. The fill of a shape is drawn before its stroke.
+* UI nodes are drawn in tree order, children over their parent and a later sibling over an earlier one
+  (``ZOrder``). ``zOrder`` works like ``z-index`` on a flex item: it starts a stacking context, a higher one is
+  drawn later, and a context is drawn as a whole when the z orders differ (``NestedZOrder``).
+* A reversed flex direction changes the layout and not the draw order (``ReverseDirectionPaintOrder``). The
+  layout order of ``row``, ``row-reverse``, ``column``, ``column-reverse``, ``wrap`` and ``wrap-reverse`` is the
+  one of the specification (``FlexDirections``, ``FlexWrap``).
+
+What does not:
+
+35. The elements of several SVG drawings in a world are interleaved
+    The sort key of an element is ``Element::Order`` plus the z of its transform, and every document numbers its
+    elements from 0. Two drawings are not drawn one after the other: an element of the first one with a higher
+    order covers the second one.
+
+    Repro: ``SVGGoldenTests --filter TwoDrawings``, the red and yellow rectangles of the first
+    drawing are visible over the background of the second, yellow also over its circle.
+
+36. UI nodes with the same z order share a stacking context
+    ``BuildUIStackRecursive`` (``BvrUI.cpp``) keeps one context for each z order of a parent context, in a
+    ``std::map<int, UIStackContext>``. Siblings with the same ``zOrder`` end up in the same context, so a child
+    with a ``zOrder`` of the first one is drawn after the second sibling. In CSS every such sibling is a context of
+    its own and they are drawn one after the other in tree order.
+
+    Repro: ``UIGoldenTests --filter EqualZOrderContexts``, yellow, a child of red, is drawn over
+    blue, the sibling after red with the same z order.
+
+37. A UI node with a negative z order is drawn below the background of its stacking context
+    ``UIStackContext::Each`` draws the negative contexts before the nodes of the context, the first of which is
+    the node that owns it. In CSS that node's background comes first and negative z orders after it. Under a root
+    that has a background, a negative ``zOrder`` is never visible.
+
+    Repro: ``UIGoldenTests --filter NegativeZOrder``, the red node is missing. It should show where
+    it reaches out of the grey panel.
+
+Not part of either module: the SVG ``paint-order`` property and markers, and the flexbox ``order`` property.
+Group opacity in SVG was not looked at.
+
+BvrVFX
+~~~~~~
+
+Repro of each: ``ParticleGoldenTests --filter <Test>``, then look at
+``Build/GoldenTests/ParticleGoldenTests/<Test>.actual.png``.
+
+38. Particles are not reproducible from run to run
+    ``EmitParticlesCS`` (``ParticleSimulation.rfx``) seeds its random numbers with ``PerViewCB.AnimParams.y``, the
+    frame index of the view. The same burst draws other positions, speeds and directions when it is emitted in
+    another frame, which a slower asset load or shader compile is enough for. ``Emitter::RandomSeed`` cannot
+    make an effect repeat. The particle suite works around it where it can: streams with random numbers are avoided,
+    bursts that move are held back until the clock runs and stopped by drag, and ``SuzanneMesh`` has a larger
+    tolerance. ``ArcModes`` and ``DirectionModifiers`` still fail when the frame of their first emission changes.
+
+    Repro: delay the burst of ``DirectionModifiers`` by a few frames, 3.1% of the pixels differ.
+
+Observations
+------------
+
+Behaviour that looks wrong but was not confirmed to be a bug.
+
+* Volumetric clouds with the default ``CloudParams`` and a fixed exposure of EV 15 render as white streaks on a
+  black sky. The golden tests turn clouds off (``SEnvironmentDesc::CloudDensity``).
+* A child sprite is drawn below its parent at equal z: ``props.sortKey += parentSortKey - 0.1f`` in
+  ``EvaluateHierarchySortOrder``. The z of the parent is also counted twice, in the world position and in
+  ``parentSortKey``. ``HierarchyDrawOrder`` of the sprite suite pins the behaviour.
+* The texture of a sprite wraps at its edges: a thin line of the colour of the opposite edge shows at the borders
+  of textured sprites, see ``Beaver/Code/BvrSprite/GoldenTests/Golden/Rotation.png``.
+* ``SSprite::rect`` is reflected but never used, UVs are always 0 to 1. The scale of the transform is ignored,
+  only ``customSize`` sizes a sprite.
+* ``SSprite::colour`` is taken as linear: (0.9, 0.2, 0.15) reads back as (243, 124, 108).
+* The tessellation of circles and curves ignores the scale of view boxes and transforms: a circle of radius 15
+  in a view box that is scaled 16 times is a 13-gon in ``Beaver/Code/BvrSVG/GoldenTests/Golden/ViewBox.png``, and
+  the curve below it has 8 segments. Circles of that size in pixels are round.
+* ``ResolveScalar`` (``BvrSVG/Rendering.cpp``) uses ``dims.x`` twice for the diagonal that percentages of radii
+  and stroke widths refer to.
+* Glyphs are about 0.37 of their font size: the cap height at size 192 is about 72 pixels.
+* Text alignment has no effect: ``GetGlyphsForLine`` (``BvrFont/Font.cpp``) hands ``alignLine`` the bounds of the
+  glyphs instead of ``maxBounds``. Seen in the one run of the disabled ``Text`` test that did not crash.
+* The lines of a two line text overlap, ``ScaledFont::GetLineHeight()`` returns ``-descent + lineGap`` without the
+  ascent. Same picture.
+* Percentages of UI offsets, padding, margin and border always refer to the width of the parent, also for top and
+  bottom. Read in the code, not tested.
+* ``UI::ResolveInteractions`` takes ``Window::Windows`` and ``Window::MouseWindow`` and uses neither, without a
+  window no interaction is resolved. The UI suite creates ``MouseWindow`` for headless runs.
+* The device loss of bug 11 with UI (``UntexturedRoot``) happened in 3 of 3 runs of the test alone and never when
+  other tests ran before it in the process.
+* A system whose query is emptied only by its ``WithOut`` terms still runs, unlike one whose ``With`` terms match
+  nothing.

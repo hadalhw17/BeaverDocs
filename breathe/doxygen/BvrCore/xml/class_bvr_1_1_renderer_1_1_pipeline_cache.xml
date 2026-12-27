@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="class_bvr_1_1_renderer_1_1_pipeline_cache" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>Bvr::Renderer::PipelineCache</compoundname>
+    <basecompoundref refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache" prot="public" virt="non-virtual">Bvr::Renderer::IPipelineCache</basecompoundref>
+    <includes refid="_pipeline_cache_8hpp" local="no">PipelineCache.hpp</includes>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_pipeline_cache_1_1_s_cached_p_s_o" prot="private">Bvr::Renderer::PipelineCache::SCachedPSO</innerclass>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a5afa049dd0bdefb4a9f64ed03c95fab3" prot="private" static="no" mutable="no">
+        <type>std::unique_ptr&lt; <ref refid="struct_bvr_1_1_renderer_1_1_i_pipeline_backend" kindref="compound">IPipelineBackend</ref> &gt;</type>
+        <definition>std::unique_ptr&lt;IPipelineBackend&gt; Bvr::Renderer::PipelineCache::m_pBackend</definition>
+        <argsstring></argsstring>
+        <name>m_pBackend</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::m_pBackend</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="56" column="31" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a0135a8e76d7608f3d5fe3e964ffbd503" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; SCachedPSO &gt;</type>
+        <definition>std::vector&lt;SCachedPSO&gt; Bvr::Renderer::PipelineCache::m_graphicsPSOs</definition>
+        <argsstring></argsstring>
+        <name>m_graphicsPSOs</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::m_graphicsPSOs</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="57" column="37" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a265732e05922d2f00c083dd4225d3dd9" prot="private" static="no" mutable="no">
+        <type>std::unordered_map&lt; Util::Hash, <ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref> &gt;</type>
+        <definition>std::unordered_map&lt;Util::Hash, PipelineKey&gt; Bvr::Renderer::PipelineCache::m_pipelineKeys</definition>
+        <argsstring></argsstring>
+        <name>m_pipelineKeys</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::m_pipelineKeys</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="58" column="24" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1ae1275989b57629bc9fd0b04192e74688" prot="private" static="no" mutable="yes">
+        <type><ref refid="class_bvr_1_1_m_t_1_1_c_r_w_spin_lock" kindref="compound">MT::CRWSpinLock</ref></type>
+        <definition>MT::CRWSpinLock Bvr::Renderer::PipelineCache::m_lock</definition>
+        <argsstring></argsstring>
+        <name>m_lock</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::m_lock</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="60" column="49" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a3451d90837b6be622de756f459b5847f" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Bvr::Renderer::PipelineCache::PipelineCache</definition>
+        <argsstring>(std::unique_ptr&lt; IPipelineBackend &gt; pBackend)</argsstring>
+        <name>PipelineCache</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::PipelineCache</qualifiedname>
+        <param>
+          <type>std::unique_ptr&lt; <ref refid="struct_bvr_1_1_renderer_1_1_i_pipeline_backend" kindref="compound">IPipelineBackend</ref> &gt;</type>
+          <declname>pBackend</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="24" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1ac33eede7dd88a39ece06049612c571ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Bvr::Renderer::PipelineCache::~PipelineCache</definition>
+        <argsstring>() override</argsstring>
+        <name>~PipelineCache</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::~PipelineCache</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="25" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1ad7a92c672ce81a689370071cdedb1a0e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>Bvr::Renderer::PipelineCache::PipelineCache</definition>
+        <argsstring>(PipelineCache &amp;&amp;) noexcept=delete</argsstring>
+        <name>PipelineCache</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::PipelineCache</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_cache" kindref="compound">PipelineCache</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="27" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a5d54d4e4db33f85f720d68059a4b8447" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_cache" kindref="compound">PipelineCache</ref> &amp;</type>
+        <definition>PipelineCache &amp; Bvr::Renderer::PipelineCache::operator=</definition>
+        <argsstring>(PipelineCache &amp;&amp;) noexcept=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::operator=</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_cache" kindref="compound">PipelineCache</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="28" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a3c77d67e5aeca84061c3675e03682ddd" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref></type>
+        <definition>PipelineKey Bvr::Renderer::PipelineCache::CreatePipeline</definition>
+        <argsstring>(const SGraphicsPSODesc &amp;desc) override</argsstring>
+        <name>CreatePipeline</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::CreatePipeline</qualifiedname>
+        <reimplements refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache_1a1348db72cd6f521b957c36f84a9aa7ce">CreatePipeline</reimplements>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_graphics_p_s_o_desc" kindref="compound">SGraphicsPSODesc</ref> &amp;</type>
+          <declname>desc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="31" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a1cb98f9e92adb3721bf1172ad0bcca75" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HGraphicsPSO</ref></type>
+        <definition>HGraphicsPSO Bvr::Renderer::PipelineCache::GetGraphicsPSO</definition>
+        <argsstring>(PipelineKey key) const override</argsstring>
+        <name>GetGraphicsPSO</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::GetGraphicsPSO</qualifiedname>
+        <reimplements refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache_1afd0e0485e19195af8e7019bb32d0ffd3">GetGraphicsPSO</reimplements>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref></type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="33" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1aa89ff3b52eb818dc9062fbb04f867eb9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
+        <definition>HKernel Bvr::Renderer::PipelineCache::GetKernelForPSO</definition>
+        <argsstring>(PipelineKey key) const override</argsstring>
+        <name>GetKernelForPSO</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::GetKernelForPSO</qualifiedname>
+        <reimplements refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache_1a152ad1dca158f970ca4ad298089c3483">GetKernelForPSO</reimplements>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref></type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="35" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a56819e44269275f4bcec93eb7ae1e2df" prot="public" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>EPipelineProperty</type>
+        <definition>EPipelineProperty Bvr::Renderer::PipelineCache::GetPipelineProperties</definition>
+        <argsstring>(PipelineKey key) const override</argsstring>
+        <name>GetPipelineProperties</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::GetPipelineProperties</qualifiedname>
+        <reimplements refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache_1aaf9a3aacf15666fc5ebe8286d030ccab">GetPipelineProperties</reimplements>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref></type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="38" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a19cf7d4f46d89a42b83fd40165e5614d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::Renderer::PipelineCache::OnShadersReload</definition>
+        <argsstring>(const TReloadMap &amp;updatedKernels)</argsstring>
+        <name>OnShadersReload</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::OnShadersReload</qualifiedname>
+        <param>
+          <type>const TReloadMap &amp;</type>
+          <declname>updatedKernels</declname>
+        </param>
+        <briefdescription>
+<para>Rebuilds every PSO using a kernel in <computeroutput>updatedKernels</computeroutput>, keeping its key. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="41" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a0ba6a04ff465f7f6e230e12c746e33de" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t Bvr::Renderer::PipelineCache::GetPipelineCount</definition>
+        <argsstring>() const</argsstring>
+        <name>GetPipelineCount</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::GetPipelineCount</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="43" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" bodystart="43" bodyend="45"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_pipeline_cache_1a03da842d3f340c5cfc7d3f8f8e8befd5" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Util::Hash</type>
+        <definition>Util::Hash Bvr::Renderer::PipelineCache::HashDesc</definition>
+        <argsstring>(const SGraphicsPSODesc &amp;desc) const</argsstring>
+        <name>HashDesc</name>
+        <qualifiedname>Bvr::Renderer::PipelineCache::HashDesc</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_graphics_p_s_o_desc" kindref="compound">SGraphicsPSODesc</ref> &amp;</type>
+          <declname>desc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="54" column="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Maps graphics PSO descriptions to stable keys that survive shader reloads. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Bvr::Renderer::IPipelineCache</label>
+        <link refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache"/>
+      </node>
+      <node id="1">
+        <label>Bvr::Renderer::PipelineCache</label>
+        <link refid="class_bvr_1_1_renderer_1_1_pipeline_cache"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Bvr::Renderer::IPipelineCache</label>
+        <link refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache"/>
+      </node>
+      <node id="1">
+        <label>Bvr::Renderer::PipelineCache</label>
+        <link refid="class_bvr_1_1_renderer_1_1_pipeline_cache"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" line="22" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/PipelineCache.hpp" bodystart="22" bodyend="61"/>
+    <listofallmembers>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a3c77d67e5aeca84061c3675e03682ddd" prot="public" virt="virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>CreatePipeline</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a1cb98f9e92adb3721bf1172ad0bcca75" prot="public" virt="virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>GetGraphicsPSO</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1aa89ff3b52eb818dc9062fbb04f867eb9" prot="public" virt="virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>GetKernelForPSO</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a0ba6a04ff465f7f6e230e12c746e33de" prot="public" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>GetPipelineCount</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a56819e44269275f4bcec93eb7ae1e2df" prot="public" virt="virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>GetPipelineProperties</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a03da842d3f340c5cfc7d3f8f8e8befd5" prot="private" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>HashDesc</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a0135a8e76d7608f3d5fe3e964ffbd503" prot="private" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>m_graphicsPSOs</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1ae1275989b57629bc9fd0b04192e74688" prot="private" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>m_lock</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a5afa049dd0bdefb4a9f64ed03c95fab3" prot="private" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>m_pBackend</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a265732e05922d2f00c083dd4225d3dd9" prot="private" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>m_pipelineKeys</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a19cf7d4f46d89a42b83fd40165e5614d" prot="public" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>OnShadersReload</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a5d54d4e4db33f85f720d68059a4b8447" prot="public" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>operator=</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1a3451d90837b6be622de756f459b5847f" prot="public" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>PipelineCache</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1ad7a92c672ce81a689370071cdedb1a0e" prot="public" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>PipelineCache</name></member>
+      <member refid="struct_bvr_1_1_renderer_1_1_i_pipeline_cache_1a82b1e504c1cca8916a934db1c22d09ae" prot="public" virt="virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>~IPipelineCache</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_pipeline_cache_1ac33eede7dd88a39ece06049612c571ab" prot="public" virt="non-virtual"><scope>Bvr::Renderer::PipelineCache</scope><name>~PipelineCache</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

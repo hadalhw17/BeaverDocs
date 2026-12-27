@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="_mesh_phases_8hpp" kind="file" language="C++">
+    <compoundname>MeshPhases.hpp</compoundname>
+    <includes refid="_g_p_u_pipeline_defs_8hpp" local="yes">GPUPipelineDefs.hpp</includes>
+    <includes local="no">BvrRenderer/CommonRenderer.hpp</includes>
+    <includes local="no">BvrRenderer/DrawFunction.hpp</includes>
+    <includes local="no">BvrRenderer/FrameGraph.hpp</includes>
+    <incdepgraph>
+      <node id="2">
+        <label>GPUPipelineDefs.hpp</label>
+        <link refid="_g_p_u_pipeline_defs_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/GraphicsPipeline/MeshPhases.hpp</label>
+        <link refid="_mesh_phases_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>Bvr.Math</label>
+      </node>
+      <node id="6">
+        <label>BvrRenderer/CommonRenderer.hpp</label>
+      </node>
+      <node id="7">
+        <label>BvrRenderer/DrawFunction.hpp</label>
+      </node>
+      <node id="8">
+        <label>BvrRenderer/FrameGraph.hpp</label>
+      </node>
+      <node id="3">
+        <label>CommonShaders.hpp</label>
+      </node>
+      <node id="4">
+        <label>IPipelineCache.hpp</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" prot="public">Bvr::Renderer::TMeshPhaseItem</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_opaque3_d_tag" prot="public">Bvr::Renderer::Opaque3DTag</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_shadow3_d_tag" prot="public">Bvr::Renderer::Shadow3DTag</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_transparent3_d_tag" prot="public">Bvr::Renderer::Transparent3DTag</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_h_u_d3_d_tag" prot="public">Bvr::Renderer::HUD3DTag</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_debug3_d_tag" prot="public">Bvr::Renderer::Debug3DTag</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc" prot="public">Bvr::Renderer::SMeshPassDesc</innerclass>
+    <innerclass refid="class_bvr_1_1_renderer_1_1_c_mesh_pass_state" prot="public">Bvr::Renderer::CMeshPassState</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_direct_mesh_instances" prot="public">Bvr::Renderer::DirectMeshInstances</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" prot="public">Bvr::Renderer::SMeshDrawContext</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_draw_list_batch" prot="public">Bvr::Renderer::DrawListBatch</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_draw_direct_mesh" prot="public">Bvr::Renderer::DrawDirectMesh</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_mesh_phases_plugin" prot="public">Bvr::Renderer::MeshPhasesPlugin</innerclass>
+    <innernamespace refid="namespace_bvr">Bvr</innernamespace>
+    <innernamespace refid="namespace_bvr_1_1_renderer">Bvr::Renderer</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;GPUPipelineDefs.hpp&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;BvrRenderer/CommonRenderer.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;BvrRenderer/DrawFunction.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;BvrRenderer/FrameGraph.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Bvr::Renderer<sp/>{</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CShader;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CFrameContext;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CIndirectDrawList;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CRenderPassScheduler;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15" refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" refkind="compound"><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>Tag,<sp/>EPhaseSorting<sp/>S&gt;<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">TMeshPhaseItem</ref><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>Sorting<sp/>=<sp/>S;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item_1ab040ca57e4b9d2d8ad47ceae03fc6b20" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item_1ab040ca57e4b9d2d8ad47ceae03fc6b20" kindref="member">SortKey</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>S<sp/>==<sp/>EPhaseSorting::Binned<sp/>?<sp/>payload<sp/>:<sp/>sortKey;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Payload()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>payload;<sp/>}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>Renderer::PipelineKey<sp/>PipelineKey()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>pipelineKey;<sp/>}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/>DrawFunctionId<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DrawFunction()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>funcId;<sp/>}</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>payload;</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>DrawFunctionId<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>funcId;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/>Renderer::PipelineKey<sp/>pipelineKey;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sortKey<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="struct_bvr_1_1_renderer_1_1_opaque3_d_tag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_opaque3_d_tag" kindref="compound">Opaque3DTag</ref><sp/>{};</highlight></codeline>
+<codeline lineno="33" refid="struct_bvr_1_1_renderer_1_1_shadow3_d_tag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_shadow3_d_tag" kindref="compound">Shadow3DTag</ref><sp/>{};</highlight></codeline>
+<codeline lineno="34" refid="struct_bvr_1_1_renderer_1_1_transparent3_d_tag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_transparent3_d_tag" kindref="compound">Transparent3DTag</ref><sp/>{};</highlight></codeline>
+<codeline lineno="35" refid="struct_bvr_1_1_renderer_1_1_h_u_d3_d_tag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_h_u_d3_d_tag" kindref="compound">HUD3DTag</ref><sp/>{};</highlight></codeline>
+<codeline lineno="36" refid="struct_bvr_1_1_renderer_1_1_debug3_d_tag" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_debug3_d_tag" kindref="compound">Debug3DTag</ref><sp/>{};</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">Opaque3D</ref><sp/>=<sp/><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">TMeshPhaseItem&lt;Opaque3DTag, EPhaseSorting::Binned&gt;</ref>;</highlight></codeline>
+<codeline lineno="41"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">Shadow3D</ref><sp/>=<sp/><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">TMeshPhaseItem&lt;Shadow3DTag, EPhaseSorting::Binned&gt;</ref>;</highlight></codeline>
+<codeline lineno="43"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">Transparent3D</ref><sp/>=</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">TMeshPhaseItem&lt;Transparent3DTag, EPhaseSorting::Sorted&gt;</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">HUD3D</ref><sp/>=<sp/><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">TMeshPhaseItem&lt;HUD3DTag, EPhaseSorting::Sorted&gt;</ref>;</highlight></codeline>
+<codeline lineno="48"><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">Debug3D</ref><sp/>=<sp/><ref refid="struct_bvr_1_1_renderer_1_1_t_mesh_phase_item" kindref="compound">TMeshPhaseItem&lt;Debug3DTag, EPhaseSorting::Sorted&gt;</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint32<sp/>DirectMeshSortKey<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint32<sp/>BatchSortKey(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint32<sp/>batchIdx)<sp/>{</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>batchIdx<sp/>+<sp/>1;</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>EMeshPass<sp/>ToMeshPass(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ECoreRenderPhases<sp/>ePhase)<sp/>{</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">switch</highlight><highlight class="normal"><sp/>(ePhase)<sp/>{</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>ECoreRenderPhases::GBuffer:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EMeshPass::GBuffer;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>ECoreRenderPhases::Forward:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EMeshPass::Forward;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>ECoreRenderPhases::HUD:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EMeshPass::HUD;</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">case</highlight><highlight class="normal"><sp/>ECoreRenderPhases::Debug:<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EMeshPass::Debug;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>EMeshPass::GBuffer;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68" refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc" kindref="compound">SMeshPassDesc</ref><sp/>{</highlight></codeline>
+<codeline lineno="70" refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc_1a902cee793449e93f587eb3cfb5138c08" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="class_bvr_1_1_renderer_1_1_c_indirect_draw_list" kindref="compound">CIndirectDrawList</ref>*<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc_1a902cee793449e93f587eb3cfb5138c08" kindref="member">pDrawList</ref><sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="72" refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc_1a40ed462af3b58f14b3a88db72419f1c8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>std::function&lt;void(CCommandList*)&gt;<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc_1a40ed462af3b58f14b3a88db72419f1c8" kindref="member">AfterBind</ref>;</highlight></codeline>
+<codeline lineno="73"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77" refid="class_bvr_1_1_renderer_1_1_c_mesh_pass_state" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_bvr_1_1_renderer_1_1_c_mesh_pass_state" kindref="compound">CMeshPassState</ref><sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Begin(<ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc" kindref="compound">SMeshPassDesc</ref><sp/>desc);</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc" kindref="compound">SMeshPassDesc</ref>&amp;<sp/>Desc()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>m_desc;<sp/>}</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83" refid="class_bvr_1_1_renderer_1_1_c_mesh_pass_state_1afe9ada18a0e903512048496c60afb132" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CShader*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_bvr_1_1_renderer_1_1_c_mesh_pass_state_1afe9ada18a0e903512048496c60afb132" kindref="member">Bind</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExecuteContext&amp;<sp/>eCtx,<sp/>PipelineKey<sp/>key);</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Reset()<sp/>{<sp/>*</highlight><highlight class="keyword">this</highlight><highlight class="normal"><sp/>=<sp/>{};<sp/>}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>CleanUp(WRes&lt;CMeshPassState&gt;<sp/>state)<sp/>{<sp/>state-&gt;Reset();<sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight></codeline>
+<codeline lineno="88"><highlight class="normal"></highlight><highlight class="keyword">private</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>SMeshPassDesc<sp/><sp/>m_desc;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>m_hasBound<sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/>PipelineKey<sp/><sp/><sp/><sp/>m_key{};</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CShader*<sp/>m_pShader<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="93"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96" refid="struct_bvr_1_1_renderer_1_1_direct_mesh_instances" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_direct_mesh_instances" kindref="compound">DirectMeshInstances</ref><sp/>{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Reset()<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Instances.clear();<sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/>std::vector&lt;SDirectMeshInstance&gt;<sp/>Instances;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101" refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">SMeshDrawContext</ref><sp/>{</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_bvr_1_1_renderer_1_1_c_mesh_pass_state" kindref="compound">CMeshPassState</ref>*<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pState<sp/><sp/><sp/><sp/><sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_renderer_1_1_direct_mesh_instances" kindref="compound">DirectMeshInstances</ref>*<sp/>pInstances<sp/>=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>ExtractMeshDraw(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExtractContext&amp;<sp/>eCtx,<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">SMeshDrawContext</ref>&amp;<sp/>ctx);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>DrawListBatchItem(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExecuteContext&amp;<sp/>eCtx,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">SMeshDrawContext</ref>&amp;<sp/>ctx,</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32<sp/>batchIdx);</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>DrawDirectMeshItem(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExecuteContext&amp;<sp/>eCtx,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">SMeshDrawContext</ref>&amp;<sp/>ctx,</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Span&lt;const<sp/>SDirectMeshInstance&gt;<sp/>instances,</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PipelineKey<sp/>key,<sp/>uint32<sp/>instanceIdx);</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114" refid="struct_bvr_1_1_renderer_1_1_draw_list_batch" refkind="compound"><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;PhaseItem<sp/>P&gt;<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_draw_list_batch" kindref="compound">DrawListBatch</ref><sp/>{</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">Context</ref><sp/>=<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">SMeshDrawContext</ref>;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Extract(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExtractContext&amp;<sp/>eCtx,<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">Context</ref>&amp;<sp/>ctx)<sp/>{</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ExtractMeshDraw(eCtx,<sp/>ctx);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Execute(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExecuteContext&amp;<sp/>eCtx,<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">Context</ref>&amp;<sp/>ctx,</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>P&amp;<sp/>item)<sp/>{</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DrawListBatchItem(eCtx,<sp/>ctx,<sp/>item.Payload());</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126" refid="struct_bvr_1_1_renderer_1_1_draw_direct_mesh" refkind="compound"><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;PhaseItem<sp/>P&gt;<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_draw_direct_mesh" kindref="compound">DrawDirectMesh</ref><sp/>{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">Context</ref><sp/>=<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">SMeshDrawContext</ref>;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>Extract(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExtractContext&amp;<sp/>eCtx,<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">Context</ref>&amp;<sp/>ctx)<sp/>{</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ExtractMeshDraw(eCtx,<sp/>ctx);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Execute(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>ExecuteContext&amp;<sp/>eCtx,<sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_draw_context" kindref="compound">Context</ref>&amp;<sp/>ctx,</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>P&amp;<sp/>item)<sp/>{</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DrawDirectMeshItem(eCtx,<sp/>ctx,<sp/>ctx.pInstances-&gt;Instances,</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>item.PipelineKey(),<sp/>item.Payload());</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;PhaseItem<sp/>P&gt;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal">CFGNode*<sp/>QueueMeshPhasePass(CRenderPassScheduler&amp;<sp/>scheduler,<sp/><ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref>&amp;<sp/>ctx,</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>name,<sp/>ViewPhaseKey<sp/>key,</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="struct_bvr_1_1_renderer_1_1_s_mesh_pass_desc" kindref="compound">SMeshPassDesc</ref><sp/>desc,<sp/>uint32<sp/>sceneBindSlot,</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>visibleItemsSlot,</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CFGNode::EFlags<sp/>nodeFlags<sp/>=<sp/>CFGNode::Graphics);</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;PhaseItem<sp/>P&gt;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal">CFGNode*<sp/>QueueMeshPassPhase(CRenderPassScheduler&amp;<sp/>scheduler,<sp/><ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref>&amp;<sp/>ctx,</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/>name,<sp/>EMeshPass<sp/>ePass,</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>CFGNode::EFlags<sp/>nodeFlags<sp/>=<sp/>CFGNode::Graphics);</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"></highlight></codeline>
+<codeline lineno="154" refid="struct_bvr_1_1_renderer_1_1_mesh_phases_plugin" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_renderer_1_1_mesh_phases_plugin" kindref="compound">MeshPhasesPlugin</ref><sp/>{</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>Build(App&amp;<sp/>app);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Renderer</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/GraphicsPipeline/MeshPhases.hpp"/>
+  </compounddef>
+</doxygen>

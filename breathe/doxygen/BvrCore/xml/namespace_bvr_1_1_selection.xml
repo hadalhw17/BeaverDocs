@@ -2,9 +2,43 @@
 <doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
   <compounddef id="namespace_bvr_1_1_selection" kind="namespace" language="C++">
     <compoundname>Bvr::Selection</compoundname>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_hidden_by_editor" prot="public">Bvr::Selection::HiddenByEditor</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_hidden_by_user" prot="public">Bvr::Selection::HiddenByUser</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_locked" prot="public">Bvr::Selection::Locked</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_locked_by_user" prot="public">Bvr::Selection::LockedByUser</innerclass>
     <innerclass refid="struct_bvr_1_1_selection_1_1_selected_child" prot="public">Bvr::Selection::SelectedChild</innerclass>
     <innerclass refid="struct_bvr_1_1_selection_1_1_selected_entity" prot="public">Bvr::Selection::SelectedEntity</innerclass>
     <innerclass refid="struct_bvr_1_1_selection_1_1_selection_material" prot="public">Bvr::Selection::SelectionMaterial</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_s_toggled_ids" prot="public">Bvr::Selection::SToggledIds</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="_entity_selection_8hpp_1aab0815365108ac47c69108e722caa3b1" prot="public" static="no" strong="yes">
+        <type>uint8</type>
+        <name>EToggle</name>
+        <qualifiedname>Bvr::Selection::EToggle</qualifiedname>
+        <enumvalue id="_entity_selection_8hpp_1aab0815365108ac47c69108e722caa3b1a7acdf85c69cc3c5305456a293524386e" prot="public">
+          <name>Hidden</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="_entity_selection_8hpp_1aab0815365108ac47c69108e722caa3b1ad0f2e5376298c880665077b565ffd7dd" prot="public">
+          <name>Locked</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>What the rows of the entity tree toggle. An entity keeps its own state while one above it is toggled, and what is put below a toggled entity later follows it. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="64" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" bodystart="64" bodyend="64"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="func">
       <memberdef kind="function" id="_selection_8hpp_1a5afb02ca8055d2487e8ff965acaa2d79" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -22,13 +56,278 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp" line="21" column="6" declfile="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp" declline="21" declcolumn="6"/>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp" line="21" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp" declline="21" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a9393716a481c2bfa7ac9b91b5dbb405b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt;</type>
+        <definition>std::vector&lt; CEntity &gt; Bvr::Selection::GetSelected</definition>
+        <argsstring>(CWorld &amp;world)</argsstring>
+        <name>GetSelected</name>
+        <qualifiedname>Bvr::Selection::GetSelected</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The selected entities in the order they were selected. The last is the primary one, which the gizmo is on and tools for a single entity use. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="45" column="13" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="45" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a87a026c064c35ae7dc08102810b4c31c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref></type>
+        <definition>CEntity Bvr::Selection::GetPrimary</definition>
+        <argsstring>(CWorld &amp;world)</argsstring>
+        <name>GetPrimary</name>
+        <qualifiedname>Bvr::Selection::GetPrimary</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <briefdescription>
+<para>Null when nothing is selected. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="47" column="9" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="47" declcolumn="9"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1aa7979263940b82544c3f3751d1ca1f4a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::Selection::Add</definition>
+        <argsstring>(const CEntity &amp;ent, TEntity selectedBy)</argsstring>
+        <name>Add</name>
+        <qualifiedname>Bvr::Selection::Add</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ent</declname>
+        </param>
+        <param>
+          <type><ref refid="class_bvr_1_1_t_entity" kindref="compound">TEntity</ref></type>
+          <declname>selectedBy</declname>
+        </param>
+        <briefdescription>
+<para>Makes ent the primary one, next to those already selected. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="50" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="50" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1aaa3f70293451494ef298bf3e2e6b65ce" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::Selection::Toggle</definition>
+        <argsstring>(const CEntity &amp;ent, TEntity selectedBy)</argsstring>
+        <name>Toggle</name>
+        <qualifiedname>Bvr::Selection::Toggle</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ent</declname>
+        </param>
+        <param>
+          <type><ref refid="class_bvr_1_1_t_entity" kindref="compound">TEntity</ref></type>
+          <declname>selectedBy</declname>
+        </param>
+        <briefdescription>
+<para>Adds ent to the selection, or takes it out. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="52" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="52" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a2435134b5b619ec5fb3a75d151e31a19" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::Selection::Clear</definition>
+        <argsstring>(CWorld &amp;world)</argsstring>
+        <name>Clear</name>
+        <qualifiedname>Bvr::Selection::Clear</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="53" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="53" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a8202d8bad57be6328ee7dcf1db4ba30b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::Selection::IsWithin</definition>
+        <argsstring>(const CEntity &amp;ent, const CEntity &amp;ancestor)</argsstring>
+        <name>IsWithin</name>
+        <qualifiedname>Bvr::Selection::IsWithin</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ent</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ancestor</declname>
+        </param>
+        <briefdescription>
+<para>ent is ancestor, or somewhere below it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="56" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="56" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a65c0bc63cd2699d3552c281452089da2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt;</type>
+        <definition>std::vector&lt; CEntity &gt; Bvr::Selection::TopLevel</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities)</argsstring>
+        <name>TopLevel</name>
+        <qualifiedname>Bvr::Selection::TopLevel</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The entities without those below another one of them, for what acts on children as well. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="59" column="13" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="59" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1aa31be1ce446df3ab95eac20bc6f6ad9c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Bvr::Selection::IsToggled</definition>
+        <argsstring>(const CEntity &amp;ent, EToggle toggle)</argsstring>
+        <name>IsToggled</name>
+        <qualifiedname>Bvr::Selection::IsToggled</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ent</declname>
+        </param>
+        <param>
+          <type>EToggle</type>
+          <declname>toggle</declname>
+        </param>
+        <briefdescription>
+<para>The entity itself is toggled, not only one above it. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="67" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="67" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1acc94607da08d5a61c9f4a8e42df3eef7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::Selection::SetToggled</definition>
+        <argsstring>(const std::vector&lt; CEntity &gt; &amp;entities, EToggle toggle, bool isSet)</argsstring>
+        <name>SetToggled</name>
+        <qualifiedname>Bvr::Selection::SetToggled</qualifiedname>
+        <param>
+          <type>const std::vector&lt; <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &gt; &amp;</type>
+          <declname>entities</declname>
+        </param>
+        <param>
+          <type>EToggle</type>
+          <declname>toggle</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isSet</declname>
+        </param>
+        <briefdescription>
+<para>One step to undo. What it changes shows after the next DeriveToggle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="69" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="69" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a63df96a73625d19656a84361af8d3e6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="struct_bvr_1_1_selection_1_1_s_toggled_ids" kindref="compound">SToggledIds</ref></type>
+        <definition>SToggledIds Bvr::Selection::StoreToggled</definition>
+        <argsstring>(const CEntity &amp;ent)</argsstring>
+        <name>StoreToggled</name>
+        <qualifiedname>Bvr::Selection::StoreToggled</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_c_entity" kindref="compound">CEntity</ref> &amp;</type>
+          <declname>ent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="78" column="13" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="78" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a1987ec0cda90b395077bd7f6f873883f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::Selection::RestoreToggled</definition>
+        <argsstring>(CWorld &amp;world, const SToggledIds &amp;ids)</argsstring>
+        <name>RestoreToggled</name>
+        <qualifiedname>Bvr::Selection::RestoreToggled</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_selection_1_1_s_toggled_ids" kindref="compound">SToggledIds</ref> &amp;</type>
+          <declname>ids</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="79" column="13" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" declline="79" declcolumn="13"/>
+      </memberdef>
+      <memberdef kind="function" id="_entity_selection_8hpp_1a39aad321288c3c503c0ccb1ad16ad239" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename TToggled</type>
+          </param>
+          <param>
+            <type>typename TEffective</type>
+          </param>
+          <param>
+            <type>typename TOwned</type>
+            <defval>TEffective</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Bvr::Selection::DeriveToggle</definition>
+        <argsstring>(CWorld &amp;world)</argsstring>
+        <name>DeriveToggle</name>
+        <qualifiedname>Bvr::Selection::DeriveToggle</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_c_world" kindref="compound">CWorld</ref> &amp;</type>
+          <declname>world</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Gives TEffective to the entities with TToggled and to what is below them, and takes it from those that no longer are. Only the TEffective of entities with TOwned is its own to take; it gives both. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" line="85" column="6" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp" bodystart="85" bodyend="119"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Public/BvrEditor/SelectedEntity.hpp" line="10" column="1"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp" line="13" column="1"/>
   </compounddef>
 </doxygen>

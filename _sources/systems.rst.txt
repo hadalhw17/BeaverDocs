@@ -10,8 +10,9 @@ Stages run sequentially in the order that is specified during app building stage
 
     1. `Stage`_.
     2. `System`_.
-    3. `Condition`_.
-    4. `Threading`_.
+    3. `Queries`_.
+    4. `Condition`_.
+    5. `Threading`_.
 
 Stage
 ~~~~~
@@ -47,6 +48,50 @@ For example:
 
 For all registered systems, scheduler also acts as an argument provider, which is able to figure out the scope of execution: app or simulation, fetch all required resources from their owner,
 whcich are resoures or components respectively for app and simulation scope.
+
+Queries
+~~~~~~~
+A system that takes a ``Query`` runs once per world and iterates the entities that have every component in ``With<...>`` and
+none in ``WithOut<...>``. Every term is read only unless it is marked ``Mut<T>``:
+
+.. code-block:: c++
+
+    // Velocity is read, Transform is written
+    void Move(Query<With<Velocity, Mut<Transform>>>& query) {
+        query.each([](const Velocity& v, Transform& t) { t.Position += v.Dir; });
+    }
+
+- ``get<T>``, ``GetSingle`` and ``each`` hand out ``const T&`` for a plain term and ``T&`` for a ``Mut<T>`` term. Taking ``T&`` in
+  ``each``, or calling ``patch<T>`` / ``remove<T>``, for a term that is not ``Mut<T>`` does not compile.
+- Mutable access to a ``Mut<T>`` term stamps the component as changed, so ``Updated<T>`` matches it in systems that run later. Read
+  a ``Mut<T>`` term through ``const T&`` (or ``std::as_const(query)``) when the system decides not to write it.
+- The scheduler reads the access set from the query type: plain terms are reads and may run in parallel, a ``Mut<T>`` term is a write
+  and orders the system against every other system using ``T``. A ``const Query<...>&`` parameter reads all of its terms.
+- ``Updated<T>``, ``Initialised<T>`` and ``Removed<T>`` filter on change detection and are reads of ``T``.
+- ``Or<Ts...>`` matches when any of its terms does, for components (``Or<B, C>``) or change filters. It only reads its components and
+  cannot lead a query, so put a component first. It also works inside ``WithOut<...>``, excluding entities that match any term.
+
+- ``Option<T>`` matches entities with or without ``T`` and hands out ``Option<const T>``, which is null when the entity has no ``T``.
+  ``Option<Mut<T>>`` hands out ``Option<T>`` and stamps ``T`` only when present. Like ``Or<>``, it cannot lead a query. It is the
+  same ``Option`` used for app resources that may be absent.
+
+- A system is skipped when one of its queries matches nothing. Take the query as ``Option<Query<...>>`` (by value) to run it anyway:
+  the ``Option`` is null when nothing matches. ``Option<const Query<...>>`` reads every term.
+
+.. code-block:: c++
+
+    void CountEnemies(Option<const Query<With<Enemy>>> enemies, Hud& hud) {
+        hud.EnemyCount = enemies ? enemies->Size() : 0;
+    }
+
+    void Draw(const Query<With<Sprite, Option<Tint>>>& query) {
+        query.each([](const Sprite& s, Option<const Tint> tint) {
+            Submit(s, tint ? tint->Colour : Colour::White);
+        });
+    }
+
+    // Rebuilds when either the mesh or its transform changed
+    void Rebuild(Query<With<Mut<Bounds>, Or<Updated<Handle<CMesh>>, Updated<WorldSpaceTransform>>>>& query);
 
 Condition
 ~~~~~~~~~

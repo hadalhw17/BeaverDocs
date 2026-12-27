@@ -1,0 +1,245 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="class_bvr_1_1_c_window_undo_stacks" kind="class" language="C++" prot="public">
+    <compoundname>Bvr::CWindowUndoStacks</compoundname>
+    <includes refid="_undo_stack_8hpp" local="no">UndoStack.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_bvr_1_1_c_window_undo_stacks_1aa44bce8848df56f95c3aaa64956d4974" prot="private" static="no" mutable="no">
+        <type>std::unordered_map&lt; <ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *, <ref refid="class_bvr_1_1_c_undo_stack" kindref="compound">CUndoStack</ref> &gt;</type>
+        <definition>std::unordered_map&lt;IUndoer*, CUndoStack&gt; Bvr::CWindowUndoStacks::m_stacks</definition>
+        <argsstring></argsstring>
+        <name>m_stacks</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::m_stacks</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="77" column="24" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_bvr_1_1_c_window_undo_stacks_1ad5e65e2a3305e288a701c673778dec67" prot="private" static="no" mutable="no">
+        <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+        <definition>IUndoer* Bvr::CWindowUndoStacks::m_pActive</definition>
+        <argsstring></argsstring>
+        <name>m_pActive</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::m_pActive</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="78" column="45" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_bvr_1_1_c_window_undo_stacks_1a5ffa49d3a0af142c2dafe7dac165d9a4" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int Bvr::CWindowUndoStacks::m_groupDepth</definition>
+        <argsstring></argsstring>
+        <name>m_groupDepth</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::m_groupDepth</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="79" column="46" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="79" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a299dd18579ff45491ce75d9391d79f00" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::Do</definition>
+        <argsstring>(IUndoer *pWindow, IUndoer *pUndoer, std::shared_ptr&lt; IEditorCommand &gt; pCommand)</argsstring>
+        <name>Do</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::Do</qualifiedname>
+        <param>
+          <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+          <declname>pWindow</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+          <declname>pUndoer</declname>
+        </param>
+        <param>
+          <type>std::shared_ptr&lt; IEditorCommand &gt;</type>
+          <declname>pCommand</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Does the command on the stack of the window, which becomes the active one </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="54" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a324de20853f99b8b51bd8ba40143ab73" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::BeginGroup</definition>
+        <argsstring>()</argsstring>
+        <name>BeginGroup</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::BeginGroup</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>What is done until EndGroup is one step to undo, in each window. Groups can be nested </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="59" column="10" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="59" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a1be50910cb3370171b2a530f3c7db600" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::EndGroup</definition>
+        <argsstring>()</argsstring>
+        <name>EndGroup</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::EndGroup</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="60" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1ac81eaf4d37d8f0c23b092fb5d9ef53ba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::Undo</definition>
+        <argsstring>()</argsstring>
+        <name>Undo</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::Undo</qualifiedname>
+        <briefdescription>
+<para>Of the active window. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="63" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a20f5ec9d014cc9981382e41c66afa58d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::Redo</definition>
+        <argsstring>()</argsstring>
+        <name>Redo</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::Redo</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="64" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a42148d056fbae898896378f1805ec95d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::SetActive</definition>
+        <argsstring>(IUndoer *pWindow)</argsstring>
+        <name>SetActive</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::SetActive</qualifiedname>
+        <param>
+          <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+          <declname>pWindow</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="66" column="14" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="66" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a64f426304b87489ae8d74b0ba0d026bb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+        <definition>IUndoer * Bvr::CWindowUndoStacks::GetActive</definition>
+        <argsstring>() const</argsstring>
+        <name>GetActive</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::GetActive</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="67" column="13" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="67" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a35edefe9b4d36d2b7fe0a30829cda705" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::AdvanceMergeSince</definition>
+        <argsstring>()</argsstring>
+        <name>AdvanceMergeSince</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::AdvanceMergeSince</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="69" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1a8ff288d20e6e1f45878369b4d7d21a44" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::Reset</definition>
+        <argsstring>(IUndoer *pUndoer)</argsstring>
+        <name>Reset</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::Reset</qualifiedname>
+        <param>
+          <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+          <declname>pUndoer</declname>
+        </param>
+        <briefdescription>
+<para>Drops what the undoer did, and all that was done in it if it is a window. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="72" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_window_undo_stacks_1aa71dffb5ee4682c91b615d53ed8f3fbe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Bvr::CWindowUndoStacks::Remove</definition>
+        <argsstring>(IUndoer *pUndoer)</argsstring>
+        <name>Remove</name>
+        <qualifiedname>Bvr::CWindowUndoStacks::Remove</qualifiedname>
+        <param>
+          <type><ref refid="struct_bvr_1_1_i_undoer" kindref="compound">IUndoer</ref> *</type>
+          <declname>pUndoer</declname>
+        </param>
+        <briefdescription>
+<para>Reset for an undoer about to be destroyed. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="74" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>An undo stack per window of the editor, so that undoing in one never changes what another one edits </para>
+    </detaileddescription>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" line="50" column="1" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/UndoStack.hpp" bodystart="50" bodyend="80"/>
+    <listofallmembers>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a35edefe9b4d36d2b7fe0a30829cda705" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>AdvanceMergeSince</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a324de20853f99b8b51bd8ba40143ab73" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>BeginGroup</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a299dd18579ff45491ce75d9391d79f00" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>Do</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a1be50910cb3370171b2a530f3c7db600" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>EndGroup</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a64f426304b87489ae8d74b0ba0d026bb" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>GetActive</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a5ffa49d3a0af142c2dafe7dac165d9a4" prot="private" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>m_groupDepth</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1ad5e65e2a3305e288a701c673778dec67" prot="private" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>m_pActive</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1aa44bce8848df56f95c3aaa64956d4974" prot="private" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>m_stacks</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a20f5ec9d014cc9981382e41c66afa58d" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>Redo</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1aa71dffb5ee4682c91b615d53ed8f3fbe" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>Remove</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a8ff288d20e6e1f45878369b4d7d21a44" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>Reset</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1a42148d056fbae898896378f1805ec95d" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>SetActive</name></member>
+      <member refid="class_bvr_1_1_c_window_undo_stacks_1ac81eaf4d37d8f0c23b092fb5d9ef53ba" prot="public" virt="non-virtual"><scope>Bvr::CWindowUndoStacks</scope><name>Undo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

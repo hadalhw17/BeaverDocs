@@ -3,34 +3,64 @@
   <compounddef id="_math_types_internal_8hpp" kind="file" language="C++">
     <compoundname>MathTypesInternal.hpp</compoundname>
     <includes local="no">Bvr.Math</includes>
-    <includes local="no">glm/gtx/matrix_transform_2d.hpp</includes>
-    <includedby refid="_quad_tree_8hpp" local="yes">/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/QuadTree.hpp</includedby>
+    <includedby refid="_ear_clipper_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/EarClipper.hpp</includedby>
+    <includedby refid="_geometry_helpers_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/GeometryHelpers.hpp</includedby>
+    <includedby refid="_paint_servers_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/PaintServers.hpp</includedby>
+    <includedby refid="_quad_tree_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/QuadTree.hpp</includedby>
+    <includedby refid="_bvr_s_v_g_2_rendering_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/Rendering.hpp</includedby>
     <incdepgraph>
       <node id="1">
-        <label>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/MathTypesInternal.hpp</label>
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/MathTypesInternal.hpp</label>
         <link refid="_math_types_internal_8hpp"/>
         <childnode refid="2" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
         </childnode>
       </node>
       <node id="2">
         <label>Bvr.Math</label>
       </node>
-      <node id="3">
-        <label>glm/gtx/matrix_transform_2d.hpp</label>
-      </node>
     </incdepgraph>
     <invincdepgraph>
+      <node id="2">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/EarClipper.hpp</label>
+        <link refid="_ear_clipper_8hpp_source"/>
+      </node>
+      <node id="3">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/GeometryHelpers.hpp</label>
+        <link refid="_geometry_helpers_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
       <node id="1">
-        <label>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/MathTypesInternal.hpp</label>
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/MathTypesInternal.hpp</label>
         <link refid="_math_types_internal_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
       </node>
-      <node id="2">
-        <label>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/QuadTree.hpp</label>
+      <node id="5">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/PaintServers.hpp</label>
+        <link refid="_paint_servers_8hpp_source"/>
+      </node>
+      <node id="4">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/PathDrawer.hpp</label>
+        <link refid="_path_drawer_8hpp_source"/>
+      </node>
+      <node id="6">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/QuadTree.hpp</label>
         <link refid="_quad_tree_8hpp_source"/>
+      </node>
+      <node id="7">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/Rendering.hpp</label>
+        <link refid="_bvr_s_v_g_2_rendering_8hpp_source"/>
+        <childnode refid="4" relation="include">
+        </childnode>
       </node>
     </invincdepgraph>
     <innernamespace refid="namespace_bvr">Bvr</innernamespace>
@@ -42,27 +72,26 @@
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="2"><highlight class="normal"></highlight></codeline>
-<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>&lt;glm/gtx/matrix_transform_2d.hpp&gt;;</highlight></codeline>
-<codeline lineno="4"><highlight class="normal"></highlight></codeline>
-<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>Bvr.Math;</highlight></codeline>
-<codeline lineno="6"><highlight class="normal"></highlight></codeline>
-<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_bvr_1_1_s_v_g" kindref="compound">Bvr::SVG</ref><sp/>{</highlight></codeline>
-<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Float<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>double;</highlight></codeline>
-<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">float2<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::vec&lt;2,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">float3<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::vec&lt;3,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">float4<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::vec&lt;4,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mat4<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;4,<sp/>4,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mat3<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;3,<sp/>3,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mat2<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;2,<sp/>2,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TBounds<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>TAABB&lt;float2&gt;;</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"></highlight></codeline>
-<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Matrix<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;3,<sp/>3,<sp/>Float&gt;;</highlight></codeline>
-<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TColour<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>Colour::SRGBa;</highlight></codeline>
-<codeline lineno="19"><highlight class="normal"></highlight></codeline>
-<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>Float<sp/>Pi<sp/><sp/>=<sp/>MathConstants::pi_v&lt;Float&gt;;</highlight></codeline>
-<codeline lineno="21"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>Float<sp/>Tau<sp/>=<sp/>MathConstants::tau_v&lt;Float&gt;;</highlight></codeline>
-<codeline lineno="22"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::SVG</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>Bvr.Math;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>Bvr.Core.Breadcrumbs;</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_bvr_1_1_s_v_g" kindref="compound">Bvr::SVG</ref><sp/>{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Float<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>double;</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">float2<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::vec&lt;2,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">float3<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::vec&lt;3,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">float4<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::vec&lt;4,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mat4<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;4,<sp/>4,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mat3<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;3,<sp/>3,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">mat2<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;2,<sp/>2,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TBounds<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>TAABB&lt;float2&gt;;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Matrix<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>glm::mat&lt;3,<sp/>3,<sp/>Float&gt;;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">TColour<sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>Colour::SRGBa;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>Float<sp/>Pi<sp/><sp/>=<sp/>MathConstants::pi_v&lt;Float&gt;;</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">inline</highlight><highlight class="normal"><sp/>Float<sp/>Tau<sp/>=<sp/>MathConstants::tau_v&lt;Float&gt;;</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::SVG</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/MathTypesInternal.hpp"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrSVG/MathTypesInternal.hpp"/>
   </compounddef>
 </doxygen>

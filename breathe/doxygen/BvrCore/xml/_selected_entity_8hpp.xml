@@ -3,54 +3,54 @@
   <compounddef id="_selected_entity_8hpp" kind="file" language="C++">
     <compoundname>SelectedEntity.hpp</compoundname>
     <includes refid="_world_defs_8hpp" local="no">BvrWorld/WorldDefs.hpp</includes>
+    <includedby refid="_entity_selection_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp</includedby>
+    <includedby refid="_selection_8hpp" local="yes">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp</includedby>
     <incdepgraph>
-      <node id="6">
-        <label>Breadcrumbs/BaseTypes.hpp</label>
-        <link refid="_base_types_8hpp_source"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="4">
-        <label>Meta/PropertyTraits.hpp</label>
-        <link refid="_property_traits_8hpp_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-      </node>
-      <node id="7">
-        <label>BvrCommon/Platform/CompilerSettings.hpp</label>
-        <link refid="_compiler_settings_8hpp_source"/>
-      </node>
-      <node id="5">
-        <label>Utils/EntityHandle.hpp</label>
-        <link refid="_entity_handle_8hpp_source"/>
-        <childnode refid="3" relation="include">
-        </childnode>
-        <childnode refid="6" relation="include">
-        </childnode>
-      </node>
       <node id="2">
         <label>BvrWorld/WorldDefs.hpp</label>
         <link refid="_world_defs_8hpp_source"/>
         <childnode refid="3" relation="include">
         </childnode>
-        <childnode refid="4" relation="include">
-        </childnode>
-        <childnode refid="5" relation="include">
-        </childnode>
       </node>
       <node id="1">
-        <label>/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Public/BvrEditor/SelectedEntity.hpp</label>
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Public/BvrEditor/SelectedEntity.hpp</label>
         <link refid="_selected_entity_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
       <node id="3">
-        <label>std</label>
+        <label>Bvr.Core.Breadcrumbs</label>
       </node>
     </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntityEditorCommands.hpp</label>
+        <link refid="_entity_editor_commands_8hpp_source"/>
+      </node>
+      <node id="2">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Core/EntitySelection.hpp</label>
+        <link refid="_entity_selection_8hpp_source"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Private/Selection.hpp</label>
+        <link refid="_selection_8hpp_source"/>
+      </node>
+      <node id="1">
+        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Public/BvrEditor/SelectedEntity.hpp</label>
+        <link refid="_selected_entity_8hpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
     <innerclass refid="struct_bvr_1_1_selection_1_1_selected_entity" prot="public">Bvr::Selection::SelectedEntity</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_locked" prot="public">Bvr::Selection::Locked</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_hidden_by_user" prot="public">Bvr::Selection::HiddenByUser</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_locked_by_user" prot="public">Bvr::Selection::LockedByUser</innerclass>
+    <innerclass refid="struct_bvr_1_1_selection_1_1_hidden_by_editor" prot="public">Bvr::Selection::HiddenByEditor</innerclass>
     <innerclass refid="struct_bvr_1_1_selection_1_1_selected_child" prot="public">Bvr::Selection::SelectedChild</innerclass>
     <innernamespace refid="namespace_bvr">Bvr</innernamespace>
     <innernamespace refid="namespace_bvr_1_1_selection">Bvr::Selection</innernamespace>
@@ -61,9 +61,9 @@
     <programlisting>
 <codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="2"><highlight class="normal"></highlight></codeline>
-<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">import</highlight><highlight class="normal"><sp/>&lt;BvrWorld/WorldDefs.hpp&gt;;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;BvrWorld/WorldDefs.hpp&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight></codeline>
-<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Bvr<sp/>{</highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_bvr" kindref="compound">Bvr</ref><sp/>{</highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">RaycastSource;</highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">template</highlight><highlight class="normal"><sp/>&lt;</highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/>T&gt;<sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">RaycastTarget;</highlight></codeline>
 <codeline lineno="8"><highlight class="normal">}</highlight></codeline>
@@ -71,14 +71,23 @@
 <codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Bvr::Selection<sp/>{</highlight></codeline>
 <codeline lineno="12" refid="struct_bvr_1_1_selection_1_1_selected_entity" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_selected_entity" kindref="compound">SelectedEntity</ref><sp/>{</highlight></codeline>
 <codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_bvr_1_1_t_entity" kindref="compound">TEntity</ref><sp/>SelectedBy{};</highlight></codeline>
-<codeline lineno="14"><highlight class="normal">};</highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight></codeline>
-<codeline lineno="18" refid="struct_bvr_1_1_selection_1_1_selected_child" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_selected_child" kindref="compound">SelectedChild</ref><sp/>{</highlight></codeline>
-<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_bvr_1_1_t_entity" kindref="compound">TEntity</ref><sp/>SelectedParent{};</highlight></codeline>
-<codeline lineno="20"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="15" refid="struct_bvr_1_1_selection_1_1_selected_entity_1a3228340eca7bb1e3157d2eef991cb9e2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/><ref refid="struct_bvr_1_1_selection_1_1_selected_entity_1a3228340eca7bb1e3157d2eef991cb9e2" kindref="member">Order</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20" refid="struct_bvr_1_1_selection_1_1_locked" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_locked" kindref="compound">Locked</ref><sp/>{};</highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight></codeline>
-<codeline lineno="22"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Selection</highlight></codeline>
+<codeline lineno="24" refid="struct_bvr_1_1_selection_1_1_hidden_by_user" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_hidden_by_user" kindref="compound">HiddenByUser</ref><sp/>{};</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28" refid="struct_bvr_1_1_selection_1_1_locked_by_user" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_locked_by_user" kindref="compound">LockedByUser</ref><sp/>{};</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32" refid="struct_bvr_1_1_selection_1_1_hidden_by_editor" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_hidden_by_editor" kindref="compound">HiddenByEditor</ref><sp/>{};</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="struct_bvr_1_1_selection_1_1_selected_child" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_selection_1_1_selected_child" kindref="compound">SelectedChild</ref><sp/>{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_bvr_1_1_t_entity" kindref="compound">TEntity</ref><sp/>SelectedParent{};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Selection</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/runner/work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Public/BvrEditor/SelectedEntity.hpp"/>
+    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/Editor/Public/BvrEditor/SelectedEntity.hpp"/>
   </compounddef>
 </doxygen>
