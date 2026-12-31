@@ -180,6 +180,9 @@
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1a141e177fa5ba7b98a60f0f8c0934ca38" kind="function"><name>AddSubgraph</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1adc3ba668c77431dd700422b903805ae2" kind="function"><name>GetStatistics</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1a5a2b2c448d145d788b0cf496a1a15922" kind="function"><name>CreateDeviceResources</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1a61f570ea9d9eea6e193673a59c2ccbad" kind="function"><name>ClearPendingTextures</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1acdc2187f792cd98ab2f27b40bfd2ea26" kind="function"><name>HasPendingHistoryClear</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1a9a7c4e14c84a370b0f3fb2ae507ccad8" kind="function"><name>ClearPendingHistoryTexture</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1ae44203b645ed049ac6301574e88e4616" kind="function"><name>Before</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1a253c61fdfc9ddefb0099038898c67b23" kind="function"><name>After</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_1aaa909da52be346201ce08ab82fa14811" kind="function"><name>Labels</name></member>
@@ -203,11 +206,20 @@
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a0b2393cf1f670b773368dbf937720078" kind="typedef"><name>BaseT</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a77c16dccc561fc80f5a9e202c2fc1c41" kind="variable"><name>m_description</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1aae0594ce8f55c87ae56e1fde213304d7" kind="variable"><name>m_eType</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1abae07776387ab6f3f55de4a59a602e48" kind="variable"><name>m_lastWriterStage</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1ab4c7a8f264e8d17f2f855f35d23db52c" kind="variable"><name>m_syncedReadStages</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a648b7e18e727ba22fceb24cac4ec1aaa" kind="variable"><name>m_syncedCBStages</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a5f393270634535373f21a31279aab102" kind="function"><name>CFrameGraphBuffer</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a6df7d3b1bc6d6a177d01c972df216045" kind="function"><name>GetUsageFlags</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1af1a73de3858184f8069d7df5c35ce49f" kind="function"><name>AddUsageFlag</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a54f2c887716cddbb31c58992c61fd35b" kind="function"><name>GetDescription</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1ae8c3cad2714d2de61859678f20cf10c1" kind="function"><name>SetDescription</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1acef9cae6ec47f6aa6e81b61708ebba0f" kind="function"><name>GetLastWriterStage</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1ab724d5d005a3327f617bfbc2feb3317a" kind="function"><name>GetSyncedReadStages</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1abf10960a4ec7de7f26e1c73bde86ad2d" kind="function"><name>GetSyncedCBStages</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a20edf18a1d2ffa8daddd5dfdf446e152" kind="function"><name>MarkReadStageSynced</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a8b2d7ca2eafe8d18c05d9bfb5f791472" kind="function"><name>MarkCBStageSynced</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_buffer_1a0647c2c0ceabeaa224ffbbabe63dc36c" kind="function"><name>RecordWrite</name></member>
   </compound>
   <compound refid="class_bvr_1_1_renderer_1_1_c_frame_graph_image" kind="class"><name>Bvr::Renderer::CFrameGraphImage</name>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_image_1a3bb667deb5b6fc6d810dc5cf8186d3d7" kind="typedef"><name>BaseT</name></member>
@@ -228,25 +240,31 @@
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a99ece6bb3213ae02ce6b9bf9191c22c1a203c3e6e480df4ff0efd2110a01becc0" kind="enumvalue"><name>External</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a99ece6bb3213ae02ce6b9bf9191c22c1ac9a147d5ffee9c80f5813c3d8d5bda65" kind="enumvalue"><name>History</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a46b029c8ff0c5582241028845c457f2e" kind="friend"><name>CFrameGraph</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a58d29c5fbaefc6de920b8f33689ca2da" kind="variable"><name>m_readInPasses</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a9952289eb950e0bfebede2e0c5542ec1" kind="variable"><name>m_writtenInPasses</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a3d356dc666fab33e2dba7f466f393322" kind="variable"><name>NoUsage</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a2524e71e4f7867ba2e68b8ec11dba121" kind="variable"><name>m_resourceUsages</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1abfcc96cb1680afe0d3a533f8d0a6a6af" kind="variable"><name>m_lastWriteUsage</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1aa56a685eff370f1e8aec4776a952e61a" kind="variable"><name>m_readInPasses</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ab37fe67e0a53c9d79eff40e3823517a4" kind="variable"><name>m_writtenInPasses</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1add6aa0ee7c1ffdbb068e094d78880b75" kind="variable"><name>m_name</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ab5a05499c99fc18163409a3561188b6a" kind="variable"><name>m_hSelf</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1aeccab4fa9a6db5eaf56a22ff9901bb64" kind="variable"><name>m_hCreatedResource</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a9eeacf6a879f60e6933d5033bff17044" kind="variable"><name>m_eResourceFlags</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a49aa137ae1497a31548280debcea179c" kind="variable"><name>m_lastChainReadEpoch</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a21e25a2a672817e252edeb186a59364d" kind="variable"><name>m_lastChainWriteEpoch</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a2f2a20c078c942b2e7f4b9c244ed7f31" kind="function"><name>CFrameGraphResource</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a6c69a3601a48236a53ff7a28e33b2d8a" kind="function"><name>CFrameGraphResource</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1aaecf8fce8230b01a093d2612e0b330aa" kind="function"><name>~CFrameGraphResource</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ad0128174373646266746af362a9e1b09" kind="function"><name>ReadInPass</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a903f4a1927e597cfe100d4de0bb76d97" kind="function"><name>WriteInPass</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a4bf0d87a6effbc318030d0c578766485" kind="function"><name>ReadInPass</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a66e00d8883cd239609b20ca6f2e71fd0" kind="function"><name>WriteInPass</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a3f0883aed7234fa06ba1a0ebd981ea6c" kind="function"><name>IsLastUsage</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1aa076a10552c57820f45eb29576d90fa9" kind="function"><name>IsFirstUsage</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a6ae9593daf8cbb5e519eced48f2cd82b" kind="function"><name>IsFirstRead</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ae0eb227b819b49e6b6e7b3b2da4a64b3" kind="function"><name>IsLastRead</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a980d7d38827afee973f5cd04a0565619" kind="function"><name>IsFirstWrite</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ac4990234b7465cac373957d4a9ab9d62" kind="function"><name>IsLastWrite</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a67ee6cbdc479d2a25c0f3ffccf3a005d" kind="function"><name>GetReadPasses</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a02ed022bd9da5399c3380b942b362bc1" kind="function"><name>GetWritenPasses</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a89ee32f58d5db61354ca919b120fb8ba" kind="function"><name>GetReadPasses</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a6b72036f0f86d89fead787794c88fc8a" kind="function"><name>GetWritenPasses</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1adaf984f507534dbadbce4854aad7f015" kind="function"><name>GetResourceUsages</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ac12e130d5fe880b471de08ee68b1bbc4" kind="function"><name>IsReadInPass</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a0e606e8c293e33e3a585de0d4c161cfe" kind="function"><name>IsWrittenInPass</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a62aa384771cfe42a702dcb63f31f254a" kind="function"><name>GetCreatedResource</name></member>
@@ -255,6 +273,10 @@
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a846e4343ae687cb37f80297bb4669038" kind="function"><name>GetFlags</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ac4d5e6a2e35cc90db4ea8546d4302348" kind="function"><name>SetFlags</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a5783c7554222fc4a41eb372a428a7779" kind="function"><name>GetSelf</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a9e3b852b6216de6417a3df122eea8a25" kind="function"><name>MarkChainRead</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1afcc7771f5b7c295dde8ec753d6eb9069" kind="function"><name>MarkChainWrite</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1ac758d45ddd55ad9d2c1f159f960fa7e9" kind="function"><name>WasWrittenInChain</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1a01f470cb18daca765d2d7e478c27919f" kind="function"><name>WasAccessedInChain</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_frame_graph_resource_1aa9c9d2609944f1420fa46bab81713e87" kind="function"><name>SetSelf</name></member>
   </compound>
   <compound refid="class_bvr_1_1_renderer_1_1_c_graphics_pipeline" kind="class"><name>Bvr::Renderer::CGraphicsPipeline</name>
@@ -400,6 +422,7 @@
   </compound>
   <compound refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler" kind="class"><name>Bvr::Renderer::CRenderPassScheduler</name>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a46faa4795fa1e203663e1e57ef10e466" kind="variable"><name>m_executionCounter</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a32c7fe99bacc524ef79ae3e21de96fdd" kind="variable"><name>m_mergeEpoch</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1ad075b0d873fc230de7db6fd133481579" kind="variable"><name>m_eState</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1ad4ddb15256c5ec42791d52a8c04fb984" kind="variable"><name>m_pScheduledPasses</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a4459e28edf0ef390096be18485e87d7a" kind="variable"><name>m_flushOnNextBindlessUsage</name></member>
@@ -435,7 +458,8 @@
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a7e8c853f9119119f55852a8fbeb760e9" kind="function"><name>OwnerPipeline</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a6b50b01ebd826e1360057324f4736041" kind="function"><name>PushProfileMarker</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1aeccdd4b657b71d9f130d1af0e95127cf" kind="function"><name>PopProfilerMarker</name></member>
-    <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1ae0c26ef49e7969c731ea0dd00084a820" kind="function"><name>PrepareResourcesForUse</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a8a97a603ce15d9f5fcc648094b1ef2eb" kind="function"><name>PrepareResourcesForUse</name></member>
+    <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a5a36563ef8cadf89ad7ffde128fb7bbe" kind="function"><name>CanMergeRenderPass</name></member>
     <member refid="class_bvr_1_1_renderer_1_1_c_render_pass_scheduler_1a73031c4b898bf1c31caf7c2694533a32" kind="function"><name>NodeToPassDesc</name></member>
   </compound>
   <compound refid="struct_bvr_1_1_renderer_1_1_cursor_position_offset_override" kind="struct"><name>Bvr::Renderer::CursorPositionOffsetOverride</name>
@@ -869,6 +893,8 @@
   <compound refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref" kind="struct"><name>Bvr::Renderer::CFrameGraphResource::ResourceUsageRef</name>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1a1ca14fa56eb710a37ede65f2f989d423" kind="variable"><name>Node</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1adc4dd78640a33e18027d8ce9a7dd2f61" kind="variable"><name>UsageId</name></member>
+    <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1af82d1d44cb6287b1e2b2aaa895a6fb3b" kind="variable"><name>IsRead</name></member>
+    <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1a53b277bf0638e7b199742ce086893485" kind="variable"><name>PrevWrite</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1a331d8414b40c39267e49298bc1148e2e" kind="function"><name>operator==</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1a557837ec12a9d2ee0d6d90532b005ebb" kind="function"><name>operator==</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_resource_1_1_resource_usage_ref_1a90f4de809fe9bc1a7438ba8b5cbe9d4f" kind="function"><name>operator&gt;</name></member>
@@ -883,6 +909,7 @@
     <member refid="struct_bvr_1_1_renderer_1_1_s_accessed_resource_1aef755f752343a1e60a324a5c8ac68da7" kind="variable"><name>SlotId</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_s_accessed_resource_1ac50c56e998b54f77fe1ae10de22af1a1" kind="variable"><name>ArrayIdx</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_s_accessed_resource_1ac65bac484b0364e37ba08858f0186681" kind="variable"><name>AccessedStages</name></member>
+    <member refid="struct_bvr_1_1_renderer_1_1_s_accessed_resource_1ad8bc306ed3657d4c8125e66f4be673c9" kind="variable"><name>AccessId</name></member>
   </compound>
   <compound refid="struct_bvr_1_1_renderer_1_1_s_accessed_texture_resource" kind="struct"><name>Bvr::Renderer::SAccessedTextureResource</name>
     <member refid="struct_bvr_1_1_renderer_1_1_s_accessed_texture_resource_1a0decbe78de20c6b5f7e6987bf0091323" kind="variable"><name>Image</name></member>
@@ -1034,6 +1061,9 @@
   </compound>
   <compound refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image" kind="struct"><name>Bvr::Renderer::CFrameGraph::SHistoryImage</name>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1a699aa4fbea8e6803a4abd7d36ba01a14" kind="variable"><name>Textures</name></member>
+    <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1a6964914797e326b72c5b15505a05124c" kind="variable"><name>Names</name></member>
+    <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1aeda1d4118bb9779b08db2ba38ffd4853" kind="variable"><name>LastUsedFrame</name></member>
+    <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1a1eee684ac804fb7ec67e2c7e2ebd97b9" kind="variable"><name>PrevReleasedFrame</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1a2c7100c1f48fdd0507dd2140d50b0b8c" kind="function"><name>GetCurrent</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1a897cf97ca96ab59d7fcc09facdf76b90" kind="function"><name>GetPrevious</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_history_image_1a289990c309a4217e3045ff3c3775ff0a" kind="function"><name>AreCreated</name></member>
@@ -1159,7 +1189,6 @@
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1aaab008900bb95b819b0203520e7010af" kind="variable"><name>Depth</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1a44fefdb5629a222a13f6e2689054d5ff" kind="variable"><name>Layers</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1a2d22032047f2c715639c920dc9e57e27" kind="variable"><name>Format</name></member>
-    <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1ab80180b73bdbd7052a22a36fb521b50d" kind="variable"><name>Padding0</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1acd61ffa49f91aaf570ab79ca8d7aeef3" kind="variable"><name>Usage</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1a09c9832a61e876fe0cf423b97ca28a80" kind="function"><name>operator==</name></member>
     <member refid="struct_bvr_1_1_renderer_1_1_c_frame_graph_1_1_s_resource_create_info_1a97b2ab55732d3312d2a4ba877dec30f3" kind="function"><name>operator!=</name></member>
@@ -1515,17 +1544,18 @@
     <member refid="_texture_formats_8hpp_1a51dd1ed9fa15d02ac4bddc0a7e3d63f7aaad676c687f275f58d8aad95bf9b1b94" kind="enumvalue"><name>BC6H</name></member>
     <member refid="_texture_formats_8hpp_1a51dd1ed9fa15d02ac4bddc0a7e3d63f7aaa51ef981f910b0ec9ed8b82c65be593" kind="enumvalue"><name>BC7</name></member>
     <member refid="_texture_formats_8hpp_1a51dd1ed9fa15d02ac4bddc0a7e3d63f7ae93f994f01c537c4e2f7d8528c3eb5e9" kind="enumvalue"><name>Count</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4" kind="enum"><name>ETextureUsage</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a6adf97f83acf6453d4a6a4b1070f3754" kind="enumvalue"><name>None</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a9b0bffda4bcb312168c0d6537cb04b4d" kind="enumvalue"><name>RenderTarget</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a675056ad1441b6375b2c5abd48c27ef1" kind="enumvalue"><name>Depth</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4ad821e7ccd4d4c25a491ba1a9ea248895" kind="enumvalue"><name>Stencil</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a02c9581fe2b85bdad106415fad5a3e65" kind="enumvalue"><name>ShaderInput</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a908438103df127428cb9e87573bd996f" kind="enumvalue"><name>RWTexture</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4ac1b703f2c13fac2fff3e72d3e307d4c0" kind="enumvalue"><name>TransferSrc</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4afc2b74588602de2090079ac53957dfdd" kind="enumvalue"><name>TransferDst</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a13d2ca466e18447a1a05cdaf4c6c1e42" kind="enumvalue"><name>GenMipMaps</name></member>
-    <member refid="_bvr_formats_8hpp_1a0e3b72edd0ca288c04a0f5b1cd35b3e4a2fa8076285272883c91e14402975a441" kind="enumvalue"><name>DepthStencil</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8" kind="enum"><name>ETextureUsage</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a6adf97f83acf6453d4a6a4b1070f3754" kind="enumvalue"><name>None</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a9b0bffda4bcb312168c0d6537cb04b4d" kind="enumvalue"><name>RenderTarget</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a675056ad1441b6375b2c5abd48c27ef1" kind="enumvalue"><name>Depth</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8ad821e7ccd4d4c25a491ba1a9ea248895" kind="enumvalue"><name>Stencil</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a02c9581fe2b85bdad106415fad5a3e65" kind="enumvalue"><name>ShaderInput</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a908438103df127428cb9e87573bd996f" kind="enumvalue"><name>RWTexture</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8ac1b703f2c13fac2fff3e72d3e307d4c0" kind="enumvalue"><name>TransferSrc</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8afc2b74588602de2090079ac53957dfdd" kind="enumvalue"><name>TransferDst</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a13d2ca466e18447a1a05cdaf4c6c1e42" kind="enumvalue"><name>GenMipMaps</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a844671813af110ab0d4010b76eacf453" kind="enumvalue"><name>Streamable</name></member>
+    <member refid="_bvr_formats_8hpp_1a8aaa3bc1a2a32c27ed837546275623c8a2fa8076285272883c91e14402975a441" kind="enumvalue"><name>DepthStencil</name></member>
     <member refid="_bvr_formats_8hpp_1af3733e57f20f2a83901fbe35db3ee977" kind="enum"><name>EBufferType</name></member>
     <member refid="_bvr_formats_8hpp_1af3733e57f20f2a83901fbe35db3ee977a6adf97f83acf6453d4a6a4b1070f3754" kind="enumvalue"><name>None</name></member>
     <member refid="_bvr_formats_8hpp_1af3733e57f20f2a83901fbe35db3ee977a10461f19cdb5aadba2fc9986be6400bd" kind="enumvalue"><name>VertexBuffer</name></member>
