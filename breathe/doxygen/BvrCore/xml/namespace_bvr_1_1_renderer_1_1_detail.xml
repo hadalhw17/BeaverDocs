@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespace_bvr_1_1_renderer_1_1_detail" kind="namespace" language="C++">
     <compoundname>Bvr::Renderer::Detail</compoundname>
-    <innerclass refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_indirect_buffers" prot="public">Bvr::Renderer::Detail::SIndirectBuffers</innerclass>
     <innerclass refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_material_meta_properties" prot="public">Bvr::Renderer::Detail::SMaterialMetaProperties</innerclass>
     <innerclass refid="class_bvr_1_1_renderer_1_1_detail_1_1_t_material_traits" prot="public">Bvr::Renderer::Detail::TMaterialTraits</innerclass>
+    <innerclass refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_indirect_buffers" prot="public">Bvr::Renderer::Detail::SIndirectBuffers</innerclass>
     <sectiondef kind="var">
       <memberdef kind="variable" id="_profiling_macros_8hpp_1acae7367970545ee95fa84e8aa5c6493b" prot="public" static="no" mutable="no">
         <type>std::atomic&lt; <ref refid="struct_bvr_1_1_renderer_1_1_s_pipeline_profiler_counters" kindref="compound">SPipelineProfilerCounters</ref> * &gt;</type>
@@ -19,10 +19,577 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/ProfilingMacros.hpp" line="9" column="24" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/ProfilingMacros.hpp" bodystart="9" bodyend="9"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/ProfilingMacros.hpp" line="9" column="24" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/ProfilingMacros.hpp" bodystart="9" bodyend="9"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1afe0505af89f53d149bf98545c7966ff0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API HKernel</type>
+        <definition>BVRRENDERER_API HKernel Bvr::Renderer::Detail::GetShader</definition>
+        <argsstring>(const STechniqueDesc &amp;desc)</argsstring>
+        <name>GetShader</name>
+        <qualifiedname>Bvr::Renderer::Detail::GetShader</qualifiedname>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_technique_desc" kindref="compound">STechniqueDesc</ref> &amp;</type>
+          <declname>desc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="117" column="29" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="117" declcolumn="29"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a802030f451ff58b4770a2d3e94173f03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node_1a51f0267e7056df34c5b1280555cb8ef3" kindref="member">CFGNode::EFlags</ref></type>
+        <definition>BVRRENDERER_API CFGNode::EFlags Bvr::Renderer::Detail::ShaderNodeFlags</definition>
+        <argsstring>(HKernel hKernel)</argsstring>
+        <name>ShaderNodeFlags</name>
+        <qualifiedname>Bvr::Renderer::Detail::ShaderNodeFlags</qualifiedname>
+        <param>
+          <type>HKernel</type>
+          <declname>hKernel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="118" column="37" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="118" declcolumn="37"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a09348ea4e49eea90e1fce2daa8f2560b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetRayTracingResources</definition>
+        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, HKernel hKernel, const CFrameContext &amp;ctx, HAccelerationStruction hAS, uint32 asSlot)</argsstring>
+        <name>SetRayTracingResources</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetRayTracingResources</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>HKernel</type>
+          <declname>hKernel</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>HAccelerationStruction</type>
+          <declname>hAS</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>asSlot</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="121" column="5" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="121" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ac2ef657a1c2cdf2dba58e424da9544c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetShaderResources</definition>
+        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, HKernel hKernel, const CFrameContext &amp;ctx, EShaderStage eStages)</argsstring>
+        <name>SetShaderResources</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetShaderResources</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type>HKernel</type>
+          <declname>hKernel</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>EShaderStage</type>
+          <declname>eStages</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="126" column="5" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="126" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1aa76db0fde678c57f63c466275921c64d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetShaderResources</definition>
+        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, PipelineKey pipeline, const CFrameContext &amp;ctx, EShaderStage eStages)</argsstring>
+        <name>SetShaderResources</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetShaderResources</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
+          <declname>node</declname>
+        </param>
+        <param>
+          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref></type>
+          <declname>pipeline</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref> &amp;</type>
+          <declname>ctx</declname>
+        </param>
+        <param>
+          <type>EShaderStage</type>
+          <declname>eStages</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="128" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="128" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ada1d0ca8bcbfc4fb5c53f0f45b387ce9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetLineWidth</definition>
+        <argsstring>(CCommandList *pCmd, float width)</argsstring>
+        <name>SetLineWidth</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetLineWidth</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>width</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="134" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="134" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a5d573cd9f145852342fb2fb523aa9d6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetGraphicsPipeline</definition>
+        <argsstring>(CCommandList *pCmd, const SGraphicsPSODesc &amp;desc)</argsstring>
+        <name>SetGraphicsPipeline</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetGraphicsPipeline</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_graphics_p_s_o_desc" kindref="compound">SGraphicsPSODesc</ref> &amp;</type>
+          <declname>desc</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="135" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="135" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a51b1315bb079c097b5bd8fde52df64fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetGraphicsPipeline</definition>
+        <argsstring>(CCommandList *pCmd, HGraphicsPSO hPSO)</argsstring>
+        <name>SetGraphicsPipeline</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetGraphicsPipeline</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>HGraphicsPSO</type>
+          <declname>hPSO</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="137" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="137" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ae87b48244166af83c6b7a6df8f619e23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetComputePipeline</definition>
+        <argsstring>(CCommandList *pCmd, HKernel hKernel)</argsstring>
+        <name>SetComputePipeline</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetComputePipeline</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>HKernel</type>
+          <declname>hKernel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="139" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="139" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a2ec04bc81b9b5aaf97dcb827d34fb866" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetRayTracingPipeline</definition>
+        <argsstring>(CCommandList *pCmd, HKernel hKernel)</argsstring>
+        <name>SetRayTracingPipeline</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetRayTracingPipeline</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>HKernel</type>
+          <declname>hKernel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="141" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="141" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a3618fa8b91397e4da9561aa801f00568" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::Dispatch</definition>
+        <argsstring>(CCommandList *pCmd, uint3 args)</argsstring>
+        <name>Dispatch</name>
+        <qualifiedname>Bvr::Renderer::Detail::Dispatch</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>uint3</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="143" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="143" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ae2b903b797a33ff800f4723f11273fba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::DispatchIndirect</definition>
+        <argsstring>(CCommandList *pCmd, HBufferView hView, uint64 offset)</argsstring>
+        <name>DispatchIndirect</name>
+        <qualifiedname>Bvr::Renderer::Detail::DispatchIndirect</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>HBufferView</type>
+          <declname>hView</declname>
+        </param>
+        <param>
+          <type>uint64</type>
+          <declname>offset</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="144" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="144" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a0222971e0c5dbb36d669a3408e21624c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::Draw</definition>
+        <argsstring>(CCommandList *pCmd, uint32 vertexCount, uint32 instanceCount, uint32 firstVertex, uint32 firstInstance)</argsstring>
+        <name>Draw</name>
+        <qualifiedname>Bvr::Renderer::Detail::Draw</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>vertexCount</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>instanceCount</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>firstVertex</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>firstInstance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="146" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="146" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a7df6def3d0dde6ad151217cb604a481b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::DrawIndexed</definition>
+        <argsstring>(CCommandList *pCmd, uint32 indexCount, uint32 instanceCount, uint32 firstIndex, int32 firstVertex, uint32 firstInstance)</argsstring>
+        <name>DrawIndexed</name>
+        <qualifiedname>Bvr::Renderer::Detail::DrawIndexed</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>indexCount</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>instanceCount</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>firstIndex</declname>
+        </param>
+        <param>
+          <type>int32</type>
+          <declname>firstVertex</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>firstInstance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="150" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="150" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a0b061f81c4f9ce1a75afd42e44523431" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::TraceRays</definition>
+        <argsstring>(CCommandList *pCmd, uint3 args)</argsstring>
+        <name>TraceRays</name>
+        <qualifiedname>Bvr::Renderer::Detail::TraceRays</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>uint3</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="154" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="154" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a8b6f0966fcb8a4d97b99ef21c88e2201" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::PushConstants</definition>
+        <argsstring>(CCommandList *pCmd, const void *pData, uint32 size, uint32 offset=0)</argsstring>
+        <name>PushConstants</name>
+        <qualifiedname>Bvr::Renderer::Detail::PushConstants</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>pData</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>size</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>offset</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="156" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="156" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ac7858cb325996080787b8c43a729dbb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::BindResources</definition>
+        <argsstring>(CCommandList *pCmd, uint32 slot, const SResourceSet &amp;resources)</argsstring>
+        <name>BindResources</name>
+        <qualifiedname>Bvr::Renderer::Detail::BindResources</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>uint32</type>
+          <declname>slot</declname>
+        </param>
+        <param>
+          <type>const SResourceSet &amp;</type>
+          <declname>resources</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="158" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="158" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a65b9be7e4187065e76ef48c9bc346715" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetVertexBuffers</definition>
+        <argsstring>(CCommandList *pCmd, Span&lt; std::pair&lt; CBuffer *, size_t &gt; const &gt; buffers)</argsstring>
+        <name>SetVertexBuffers</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetVertexBuffers</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>Span&lt; std::pair&lt; CBuffer *, size_t &gt; const &gt;</type>
+          <declname>buffers</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="162" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="162" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a45336e153364cbf03739648be7f82809" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API void</type>
+        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetIndexBuffer</definition>
+        <argsstring>(CCommandList *pCmd, CBuffer *pBuf, size_t offset, size_t idxSizeof)</argsstring>
+        <name>SetIndexBuffer</name>
+        <qualifiedname>Bvr::Renderer::Detail::SetIndexBuffer</qualifiedname>
+        <param>
+          <type>CCommandList *</type>
+          <declname>pCmd</declname>
+        </param>
+        <param>
+          <type>CBuffer *</type>
+          <declname>pBuf</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>idxSizeof</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="164" column="26" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="164" declcolumn="26"/>
+      </memberdef>
+      <memberdef kind="function" id="_material_8hpp_1a8762976d23bf9859286d6783e721bc9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRRENDERER_API <ref refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_material_meta_properties" kindref="compound">SMaterialMetaProperties</ref></type>
+        <definition>BVRRENDERER_API SMaterialMetaProperties Bvr::Renderer::Detail::ComputeMaterialMetaPropertiesFromTypeInfo</definition>
+        <argsstring>(const Meta::Type &amp;t)</argsstring>
+        <name>ComputeMaterialMetaPropertiesFromTypeInfo</name>
+        <qualifiedname>Bvr::Renderer::Detail::ComputeMaterialMetaPropertiesFromTypeInfo</qualifiedname>
+        <param>
+          <type>const <ref refid="class_bvr_1_1_meta_1_1_type" kindref="compound">Meta::Type</ref> &amp;</type>
+          <declname>t</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" line="137" column="5" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" declline="137" declcolumn="5"/>
+      </memberdef>
+      <memberdef kind="function" id="_material_8hpp_1a4ce90181e4f8497c9ce625e2c4583afe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_material_meta_properties" kindref="compound">SMaterialMetaProperties</ref> &amp;</type>
+        <definition>SMaterialMetaProperties &amp; Bvr::Renderer::Detail::GetMaterialMetaProperties</definition>
+        <argsstring>()</argsstring>
+        <name>GetMaterialMetaProperties</name>
+        <qualifiedname>Bvr::Renderer::Detail::GetMaterialMetaProperties</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" line="139" column="41" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" bodystart="139" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="_material_8hpp_1a1488087e3060c315bb9e6afbe8562975" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void Bvr::Renderer::Detail::TrackMaterialEntities</definition>
+        <argsstring>(WRes&lt; EntityMaterials &gt; dst, const Extracted&lt; Query&lt; With&lt; Handle&lt; T &gt;, VisibleEntity &gt; &gt; &gt; &amp;visibleMats)</argsstring>
+        <name>TrackMaterialEntities</name>
+        <qualifiedname>Bvr::Renderer::Detail::TrackMaterialEntities</qualifiedname>
+        <param>
+          <type><ref refid="class_bvr_1_1_w_res" kindref="compound">WRes</ref>&lt; <ref refid="struct_bvr_1_1_renderer_1_1_entity_materials" kindref="compound">EntityMaterials</ref> &gt;</type>
+          <declname>dst</declname>
+        </param>
+        <param>
+          <type>const <ref refid="struct_bvr_1_1_extracted" kindref="compound">Extracted</ref>&lt; Query&lt; With&lt; <ref refid="struct_bvr_1_1_handle" kindref="compound">Handle</ref>&lt; T &gt;, <ref refid="struct_bvr_1_1_renderer_1_1_visible_entity" kindref="compound">VisibleEntity</ref> &gt; &gt; &gt; &amp;</type>
+          <declname>visibleMats</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" line="290" column="10" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" bodystart="290" bodyend="297"/>
+      </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1a882cd5fe5ad0375bfd6bdaa64e5644b7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const CShader *</type>
         <definition>const CShader * Bvr::Renderer::Detail::BindGraphicsPipeline</definition>
@@ -48,7 +615,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="21" column="15" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="21" declcolumn="15"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="21" column="15" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="21" declcolumn="15"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1a71ba3ba4f86d9bffe61e42b2c62a1d21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -79,20 +646,20 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="25" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="25" declcolumn="6"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="25" column="6" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="25" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1a9c5be66dc8b1cb28bc9df9fe2c1439c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HInputLayout</ref></type>
+        <type>HInputLayout</type>
         <definition>HInputLayout Bvr::Renderer::Detail::PrepareVertexStreams</definition>
         <argsstring>(HKernel hKernel, const Span&lt; const SVertexStream &gt; &amp;vertexStreams, SPackedStreams &amp;outPackedStreams)</argsstring>
         <name>PrepareVertexStreams</name>
         <qualifiedname>Bvr::Renderer::Detail::PrepareVertexStreams</qualifiedname>
         <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
+          <type>HKernel</type>
           <declname>hKernel</declname>
         </param>
         <param>
-          <type>const <ref refid="class_bvr_1_1_util_1_1_t_span" kindref="compound">Span</ref>&lt; const <ref refid="struct_bvr_1_1_renderer_1_1_s_vertex_stream" kindref="compound">SVertexStream</ref> &gt; &amp;</type>
+          <type>const Span&lt; const <ref refid="struct_bvr_1_1_renderer_1_1_s_vertex_stream" kindref="compound">SVertexStream</ref> &gt; &amp;</type>
           <declname>vertexStreams</declname>
         </param>
         <param>
@@ -106,7 +673,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="30" column="14" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="30" declcolumn="14"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="30" column="14" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="30" declcolumn="14"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1a9dea6957c5e8a175066696555bd29c88" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -128,7 +695,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="34" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="34" declcolumn="6"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="34" column="6" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="34" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1adcccb7ad996a97a2910b37e524cac76e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -174,7 +741,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="36" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="36" declcolumn="6"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="36" column="6" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="36" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1ae76da130332c5212e0a03963ad3da0db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -205,7 +772,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="42" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="42" declcolumn="6"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="42" column="6" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="42" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1ac1f1736556aeeb6ec1591154f7be7952" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type><ref refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_indirect_buffers" kindref="compound">SIndirectBuffers</ref></type>
@@ -223,7 +790,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="51" column="18" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="51" declcolumn="18"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="51" column="18" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="51" declcolumn="18"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1ab9dc66ac6d196d2b1911294961338cdc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -258,7 +825,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="55" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="55" declcolumn="6"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="55" column="6" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="55" declcolumn="6"/>
       </memberdef>
       <memberdef kind="function" id="_draw_utils_8hpp_1aea4f8878159320dbd652e156cb7bf277" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -293,580 +860,13 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="60" column="6" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="60" declcolumn="6"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1afe0505af89f53d149bf98545c7966ff0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API <ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
-        <definition>BVRRENDERER_API HKernel Bvr::Renderer::Detail::GetShader</definition>
-        <argsstring>(const STechniqueDesc &amp;desc)</argsstring>
-        <name>GetShader</name>
-        <qualifiedname>Bvr::Renderer::Detail::GetShader</qualifiedname>
-        <param>
-          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_technique_desc" kindref="compound">STechniqueDesc</ref> &amp;</type>
-          <declname>desc</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="117" column="29" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="117" declcolumn="29"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a802030f451ff58b4770a2d3e94173f03" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node_1a51f0267e7056df34c5b1280555cb8ef3" kindref="member">CFGNode::EFlags</ref></type>
-        <definition>BVRRENDERER_API CFGNode::EFlags Bvr::Renderer::Detail::ShaderNodeFlags</definition>
-        <argsstring>(HKernel hKernel)</argsstring>
-        <name>ShaderNodeFlags</name>
-        <qualifiedname>Bvr::Renderer::Detail::ShaderNodeFlags</qualifiedname>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
-          <declname>hKernel</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="118" column="37" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="118" declcolumn="37"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a09348ea4e49eea90e1fce2daa8f2560b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetRayTracingResources</definition>
-        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, HKernel hKernel, const CFrameContext &amp;ctx, HAccelerationStruction hAS, uint32 asSlot)</argsstring>
-        <name>SetRayTracingResources</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetRayTracingResources</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
-          <declname>node</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
-          <declname>hKernel</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HAccelerationStruction</ref></type>
-          <declname>hAS</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>asSlot</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="121" column="5" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="121" declcolumn="5"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ac2ef657a1c2cdf2dba58e424da9544c0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetShaderResources</definition>
-        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, HKernel hKernel, const CFrameContext &amp;ctx, EShaderStage eStages)</argsstring>
-        <name>SetShaderResources</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetShaderResources</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
-          <declname>node</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
-          <declname>hKernel</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type>EShaderStage</type>
-          <declname>eStages</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="126" column="5" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="126" declcolumn="5"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1aa76db0fde678c57f63c466275921c64d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetShaderResources</definition>
-        <argsstring>(CCommandList *pCmd, const CFGNode &amp;node, PipelineKey pipeline, const CFrameContext &amp;ctx, EShaderStage eStages)</argsstring>
-        <name>SetShaderResources</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetShaderResources</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_f_g_node" kindref="compound">CFGNode</ref> &amp;</type>
-          <declname>node</declname>
-        </param>
-        <param>
-          <type><ref refid="class_bvr_1_1_renderer_1_1_pipeline_key" kindref="compound">PipelineKey</ref></type>
-          <declname>pipeline</declname>
-        </param>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_renderer_1_1_c_frame_context" kindref="compound">CFrameContext</ref> &amp;</type>
-          <declname>ctx</declname>
-        </param>
-        <param>
-          <type>EShaderStage</type>
-          <declname>eStages</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="128" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="128" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ada1d0ca8bcbfc4fb5c53f0f45b387ce9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetLineWidth</definition>
-        <argsstring>(CCommandList *pCmd, float width)</argsstring>
-        <name>SetLineWidth</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetLineWidth</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>float</type>
-          <declname>width</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="134" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="134" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a5d573cd9f145852342fb2fb523aa9d6b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetGraphicsPipeline</definition>
-        <argsstring>(CCommandList *pCmd, const SGraphicsPSODesc &amp;desc)</argsstring>
-        <name>SetGraphicsPipeline</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetGraphicsPipeline</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_graphics_p_s_o_desc" kindref="compound">SGraphicsPSODesc</ref> &amp;</type>
-          <declname>desc</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="135" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="135" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a51b1315bb079c097b5bd8fde52df64fa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetGraphicsPipeline</definition>
-        <argsstring>(CCommandList *pCmd, HGraphicsPSO hPSO)</argsstring>
-        <name>SetGraphicsPipeline</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetGraphicsPipeline</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HGraphicsPSO</ref></type>
-          <declname>hPSO</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="137" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="137" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ae87b48244166af83c6b7a6df8f619e23" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetComputePipeline</definition>
-        <argsstring>(CCommandList *pCmd, HKernel hKernel)</argsstring>
-        <name>SetComputePipeline</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetComputePipeline</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
-          <declname>hKernel</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="139" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="139" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a2ec04bc81b9b5aaf97dcb827d34fb866" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetRayTracingPipeline</definition>
-        <argsstring>(CCommandList *pCmd, HKernel hKernel)</argsstring>
-        <name>SetRayTracingPipeline</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetRayTracingPipeline</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HKernel</ref></type>
-          <declname>hKernel</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="141" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="141" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a3618fa8b91397e4da9561aa801f00568" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::Dispatch</definition>
-        <argsstring>(CCommandList *pCmd, uint3 args)</argsstring>
-        <name>Dispatch</name>
-        <qualifiedname>Bvr::Renderer::Detail::Dispatch</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>uint3</type>
-          <declname>args</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="143" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="143" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ae2b903b797a33ff800f4723f11273fba" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::DispatchIndirect</definition>
-        <argsstring>(CCommandList *pCmd, HBufferView hView, uint64 offset)</argsstring>
-        <name>DispatchIndirect</name>
-        <qualifiedname>Bvr::Renderer::Detail::DispatchIndirect</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type><ref refid="struct_bvr_1_1_t_handle" kindref="compound">HBufferView</ref></type>
-          <declname>hView</declname>
-        </param>
-        <param>
-          <type>uint64</type>
-          <declname>offset</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="144" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="144" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a0222971e0c5dbb36d669a3408e21624c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::Draw</definition>
-        <argsstring>(CCommandList *pCmd, uint32 vertexCount, uint32 instanceCount, uint32 firstVertex, uint32 firstInstance)</argsstring>
-        <name>Draw</name>
-        <qualifiedname>Bvr::Renderer::Detail::Draw</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>vertexCount</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>instanceCount</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>firstVertex</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>firstInstance</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="146" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="146" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a7df6def3d0dde6ad151217cb604a481b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::DrawIndexed</definition>
-        <argsstring>(CCommandList *pCmd, uint32 indexCount, uint32 instanceCount, uint32 firstIndex, int32 firstVertex, uint32 firstInstance)</argsstring>
-        <name>DrawIndexed</name>
-        <qualifiedname>Bvr::Renderer::Detail::DrawIndexed</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>indexCount</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>instanceCount</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>firstIndex</declname>
-        </param>
-        <param>
-          <type>int32</type>
-          <declname>firstVertex</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>firstInstance</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="150" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="150" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a0b061f81c4f9ce1a75afd42e44523431" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::TraceRays</definition>
-        <argsstring>(CCommandList *pCmd, uint3 args)</argsstring>
-        <name>TraceRays</name>
-        <qualifiedname>Bvr::Renderer::Detail::TraceRays</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>uint3</type>
-          <declname>args</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="154" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="154" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a8b6f0966fcb8a4d97b99ef21c88e2201" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::PushConstants</definition>
-        <argsstring>(CCommandList *pCmd, const void *pData, uint32 size, uint32 offset=0)</argsstring>
-        <name>PushConstants</name>
-        <qualifiedname>Bvr::Renderer::Detail::PushConstants</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>const void *</type>
-          <declname>pData</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>size</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>offset</declname>
-          <defval>0</defval>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="156" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="156" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1ac7858cb325996080787b8c43a729dbb1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::BindResources</definition>
-        <argsstring>(CCommandList *pCmd, uint32 slot, const SResourceSet &amp;resources)</argsstring>
-        <name>BindResources</name>
-        <qualifiedname>Bvr::Renderer::Detail::BindResources</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>uint32</type>
-          <declname>slot</declname>
-        </param>
-        <param>
-          <type>const SResourceSet &amp;</type>
-          <declname>resources</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="158" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="158" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a65b9be7e4187065e76ef48c9bc346715" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetVertexBuffers</definition>
-        <argsstring>(CCommandList *pCmd, Span&lt; std::pair&lt; CBuffer *, size_t &gt; const &gt; buffers)</argsstring>
-        <name>SetVertexBuffers</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetVertexBuffers</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type><ref refid="class_bvr_1_1_util_1_1_t_span" kindref="compound">Span</ref>&lt; std::pair&lt; CBuffer *, size_t &gt; const &gt;</type>
-          <declname>buffers</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="162" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="162" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_render_pass_scheduler_8hpp_1a45336e153364cbf03739648be7f82809" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API void</type>
-        <definition>BVRRENDERER_API void Bvr::Renderer::Detail::SetIndexBuffer</definition>
-        <argsstring>(CCommandList *pCmd, CBuffer *pBuf, size_t offset, size_t idxSizeof)</argsstring>
-        <name>SetIndexBuffer</name>
-        <qualifiedname>Bvr::Renderer::Detail::SetIndexBuffer</qualifiedname>
-        <param>
-          <type>CCommandList *</type>
-          <declname>pCmd</declname>
-        </param>
-        <param>
-          <type>CBuffer *</type>
-          <declname>pBuf</declname>
-        </param>
-        <param>
-          <type>size_t</type>
-          <declname>offset</declname>
-        </param>
-        <param>
-          <type>size_t</type>
-          <declname>idxSizeof</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="164" column="26" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" declline="164" declcolumn="26"/>
-      </memberdef>
-      <memberdef kind="function" id="_material_8hpp_1a8762976d23bf9859286d6783e721bc9a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>BVRRENDERER_API <ref refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_material_meta_properties" kindref="compound">SMaterialMetaProperties</ref></type>
-        <definition>BVRRENDERER_API SMaterialMetaProperties Bvr::Renderer::Detail::ComputeMaterialMetaPropertiesFromTypeInfo</definition>
-        <argsstring>(const Meta::Type &amp;t)</argsstring>
-        <name>ComputeMaterialMetaPropertiesFromTypeInfo</name>
-        <qualifiedname>Bvr::Renderer::Detail::ComputeMaterialMetaPropertiesFromTypeInfo</qualifiedname>
-        <param>
-          <type>const <ref refid="class_bvr_1_1_meta_1_1_type" kindref="compound">Meta::Type</ref> &amp;</type>
-          <declname>t</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" line="137" column="5" declfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" declline="137" declcolumn="5"/>
-      </memberdef>
-      <memberdef kind="function" id="_material_8hpp_1a4ce90181e4f8497c9ce625e2c4583afe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type><ref refid="struct_bvr_1_1_renderer_1_1_detail_1_1_s_material_meta_properties" kindref="compound">SMaterialMetaProperties</ref> &amp;</type>
-        <definition>SMaterialMetaProperties &amp; Bvr::Renderer::Detail::GetMaterialMetaProperties</definition>
-        <argsstring>()</argsstring>
-        <name>GetMaterialMetaProperties</name>
-        <qualifiedname>Bvr::Renderer::Detail::GetMaterialMetaProperties</qualifiedname>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" line="139" column="41" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" bodystart="139" bodyend="143"/>
-      </memberdef>
-      <memberdef kind="function" id="_material_8hpp_1a1488087e3060c315bb9e6afbe8562975" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <templateparamlist>
-          <param>
-            <type>typename T</type>
-          </param>
-        </templateparamlist>
-        <type>void</type>
-        <definition>void Bvr::Renderer::Detail::TrackMaterialEntities</definition>
-        <argsstring>(WRes&lt; EntityMaterials &gt; dst, const Extracted&lt; Query&lt; With&lt; Handle&lt; T &gt;, VisibleEntity &gt; &gt; &gt; &amp;visibleMats)</argsstring>
-        <name>TrackMaterialEntities</name>
-        <qualifiedname>Bvr::Renderer::Detail::TrackMaterialEntities</qualifiedname>
-        <param>
-          <type><ref refid="class_bvr_1_1_w_res" kindref="compound">WRes</ref>&lt; <ref refid="struct_bvr_1_1_renderer_1_1_entity_materials" kindref="compound">EntityMaterials</ref> &gt;</type>
-          <declname>dst</declname>
-        </param>
-        <param>
-          <type>const <ref refid="struct_bvr_1_1_extracted" kindref="compound">Extracted</ref>&lt; Query&lt; With&lt; <ref refid="struct_bvr_1_1_handle" kindref="compound">Handle</ref>&lt; T &gt;, <ref refid="struct_bvr_1_1_renderer_1_1_visible_entity" kindref="compound">VisibleEntity</ref> &gt; &gt; &gt; &amp;</type>
-          <declname>visibleMats</declname>
-        </param>
-        <briefdescription>
-        </briefdescription>
-        <detaileddescription>
-        </detaileddescription>
-        <inbodydescription>
-        </inbodydescription>
-        <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" line="290" column="10" bodyfile="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/Material.hpp" bodystart="290" bodyend="297"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" line="60" column="6" declfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/DrawUtils.hpp" declline="60" declcolumn="6"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/ProfilingMacros.hpp" line="8" column="1"/>
+    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Public/BvrRenderer/RenderPassScheduler.hpp" line="116" column="1"/>
   </compounddef>
 </doxygen>

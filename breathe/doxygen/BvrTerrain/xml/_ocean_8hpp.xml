@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="_ocean_8hpp" kind="file" language="C++">
     <compoundname>Ocean.hpp</compoundname>
     <includes local="yes">GraphicsPipelineStage.hpp</includes>
@@ -7,9 +7,11 @@
     <includes local="yes">IO/AssetHandle.hpp</includes>
     <includes local="yes">IBvrRenderer.hpp</includes>
     <includes local="no">Bvr.Math</includes>
+    <includes local="no">Bvr.Core</includes>
+    <includes local="no">std</includes>
     <incdepgraph>
       <node id="1">
-        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrTerrain/Ocean.hpp</label>
+        <label>/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrTerrain/Ocean.hpp</label>
         <link refid="_ocean_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -21,6 +23,13 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Bvr.Core</label>
       </node>
       <node id="6">
         <label>Bvr.Math</label>
@@ -36,6 +45,9 @@
       </node>
       <node id="4">
         <label>IO/AssetHandle.hpp</label>
+      </node>
+      <node id="8">
+        <label>std</label>
       </node>
     </incdepgraph>
     <innerclass refid="struct_bvr_1_1_ocean_1_1_config" prot="public">Bvr::Ocean::Config</innerclass>
@@ -77,7 +89,7 @@
 <codeline lineno="23"><highlight class="normal"></highlight></codeline>
 <codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Bvr::Ocean<sp/>{</highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight></codeline>
-<codeline lineno="28"><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>EResolution<sp/>:<sp/>uint32<sp/>{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>EResolution<sp/>:<sp/>uint32<sp/>{</highlight></codeline>
 <codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>R64<sp/><sp/><sp/>=<sp/>64,</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>R128<sp/><sp/>=<sp/>128,</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>R256<sp/><sp/>=<sp/>256,</highlight></codeline>
@@ -85,7 +97,7 @@
 <codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/>R1024<sp/>=<sp/>1024,</highlight></codeline>
 <codeline lineno="34"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"></highlight></codeline>
-<codeline lineno="37" refid="struct_bvr_1_1_ocean_1_1_config" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_ocean_1_1_config" kindref="compound">Config</ref><sp/>{</highlight></codeline>
+<codeline lineno="37" refid="struct_bvr_1_1_ocean_1_1_config" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_ocean_1_1_config" kindref="compound">Config</ref><sp/>{</highlight></codeline>
 <codeline lineno="38"><highlight class="normal"></highlight></codeline>
 <codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/>SideSize()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">uint32</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(Resolution);<sp/>}</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight></codeline>
@@ -122,7 +134,7 @@
 <codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32<sp/>MaxLOD<sp/>=<sp/>4;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Maximum<sp/>LOD<sp/>levels</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="72"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="73"><highlight class="normal"></highlight></codeline>
-<codeline lineno="75" refid="struct_bvr_1_1_ocean_1_1_ocean_component" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_ocean_1_1_ocean_component" kindref="compound">OceanComponent</ref><sp/>{</highlight></codeline>
+<codeline lineno="75" refid="struct_bvr_1_1_ocean_1_1_ocean_component" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_ocean_1_1_ocean_component" kindref="compound">OceanComponent</ref><sp/>{</highlight></codeline>
 <codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="struct_bvr_1_1_ocean_1_1_config" kindref="compound">Config</ref><sp/>OceanConfig;</highlight></codeline>
 <codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/>Enabled<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
@@ -163,7 +175,7 @@
 <codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><sp/>Dispersion;<sp/><sp/></highlight><highlight class="comment">//<sp/>Dispersion<sp/>relation</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="114"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="115"><highlight class="normal"></highlight></codeline>
-<codeline lineno="117" refid="class_bvr_1_1_ocean_1_1_c_ocean_simulation_stage" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_bvr_1_1_ocean_1_1_c_ocean_simulation_stage" kindref="compound">COceanSimulationStage</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Renderer::CGraphicsPipelineStage<sp/>{</highlight></codeline>
+<codeline lineno="117" refid="class_bvr_1_1_ocean_1_1_c_ocean_simulation_stage" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_bvr_1_1_ocean_1_1_c_ocean_simulation_stage" kindref="compound">COceanSimulationStage</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Renderer::CGraphicsPipelineStage<sp/>{</highlight></codeline>
 <codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">SimulationContext;</highlight></codeline>
 <codeline lineno="119"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Renderer::CGraphicsPipelineStage::CGraphicsPipelineStage;</highlight></codeline>
@@ -190,7 +202,7 @@
 <codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>m_needsSpectrumUpdate<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="142"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="143"><highlight class="normal"></highlight></codeline>
-<codeline lineno="145" refid="class_bvr_1_1_ocean_1_1_c_ocean_render_stage" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_bvr_1_1_ocean_1_1_c_ocean_render_stage" kindref="compound">COceanRenderStage</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Renderer::CGraphicsPipelineStage<sp/>{</highlight></codeline>
+<codeline lineno="145" refid="class_bvr_1_1_ocean_1_1_c_ocean_render_stage" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_bvr_1_1_ocean_1_1_c_ocean_render_stage" kindref="compound">COceanRenderStage</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>Renderer::CGraphicsPipelineStage<sp/>{</highlight></codeline>
 <codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">Context;</highlight></codeline>
 <codeline lineno="147"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">Renderer::CGraphicsPipelineStage::CGraphicsPipelineStage;</highlight></codeline>
@@ -212,6 +224,6 @@
 <codeline lineno="164"><highlight class="normal"></highlight></codeline>
 <codeline lineno="165"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Ocean</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrTerrain/Ocean.hpp"/>
+    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrTerrain/Ocean.hpp"/>
   </compounddef>
 </doxygen>

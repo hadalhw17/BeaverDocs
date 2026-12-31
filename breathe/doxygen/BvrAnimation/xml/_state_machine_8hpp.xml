@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="_state_machine_8hpp" kind="file" language="C++">
     <compoundname>StateMachine.hpp</compoundname>
     <includes local="no">BvrAnimation/BvrAnimationExport.hpp</includes>
@@ -8,7 +8,8 @@
     <includes local="no">IO/AssetSaver.hpp</includes>
     <includes refid="_graph_i_r_8hpp" local="yes">GraphIR.hpp</includes>
     <includes local="no">std</includes>
-    <includedby refid="_graph_test_utils_8hpp" local="no">/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/Tests/GraphTestUtils.hpp</includedby>
+    <includes local="no">Bvr.Math</includes>
+    <includedby refid="_graph_test_utils_8hpp" local="no">/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/Tests/GraphTestUtils.hpp</includedby>
     <incdepgraph>
       <node id="10">
         <label>AnimationGraph.hpp</label>
@@ -20,6 +21,10 @@
         <childnode refid="7" relation="include">
         </childnode>
         <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
         </childnode>
       </node>
       <node id="6">
@@ -41,7 +46,7 @@
         </childnode>
       </node>
       <node id="1">
-        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/AnimGraph/StateMachine.hpp</label>
+        <label>/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/AnimGraph/StateMachine.hpp</label>
         <link refid="_state_machine_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -55,9 +60,14 @@
         </childnode>
         <childnode refid="9" relation="include">
         </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
       </node>
       <node id="12">
         <label>Bvr.Core.Breadcrumbs</label>
+      </node>
+      <node id="13">
+        <label>Bvr.Math</label>
       </node>
       <node id="2">
         <label>BvrAnimation/BvrAnimationExport.hpp</label>
@@ -83,17 +93,17 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="1">
-        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/AnimGraph/StateMachine.hpp</label>
+        <label>/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/AnimGraph/StateMachine.hpp</label>
         <link refid="_state_machine_8hpp"/>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
       <node id="3">
-        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/Tests/AppTestUtils.hpp</label>
+        <label>/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/Tests/AppTestUtils.hpp</label>
         <link refid="_app_test_utils_8hpp_source"/>
       </node>
       <node id="2">
-        <label>/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/Tests/GraphTestUtils.hpp</label>
+        <label>/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/Tests/GraphTestUtils.hpp</label>
         <link refid="_graph_test_utils_8hpp_source"/>
         <childnode refid="3" relation="include">
         </childnode>
@@ -128,8 +138,8 @@
 <codeline lineno="14"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight></codeline>
 <codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespace_bvr_1_1_animation" kindref="compound">Bvr::Animation</ref><sp/>{</highlight></codeline>
-<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">AnimationGraph;</highlight></codeline>
-<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">TraverseContext;</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_animation_1_1_animation_graph" kindref="compound">AnimationGraph</ref>;</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_animation_1_1_traverse_context" kindref="compound">TraverseContext</ref>;</highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/>ECompareOp<sp/>:<sp/>uint8<sp/>{</highlight></codeline>
 <codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>Less,</highlight></codeline>
@@ -140,7 +150,7 @@
 <codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>NotEqual,</highlight></codeline>
 <codeline lineno="27"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31" refid="struct_bvr_1_1_animation_1_1_transition_condition" refkind="compound"><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_animation_1_1_transition_condition" kindref="compound">TransitionCondition</ref><sp/>{</highlight></codeline>
+<codeline lineno="31" refid="struct_bvr_1_1_animation_1_1_transition_condition" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_animation_1_1_transition_condition" kindref="compound">TransitionCondition</ref><sp/>{</highlight></codeline>
 <codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>operator==(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="struct_bvr_1_1_animation_1_1_transition_condition" kindref="compound">TransitionCondition</ref>&amp;)<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="33"><highlight class="normal"></highlight></codeline>
 <codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>std::string<sp/>Parameter;</highlight></codeline>
@@ -167,7 +177,7 @@
 <codeline lineno="62" refid="struct_bvr_1_1_animation_1_1_transition_desc_1ae77119d71a99c6c762630c338899462d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>Handle&lt;AnimationGraph&gt;<sp/><ref refid="struct_bvr_1_1_animation_1_1_transition_desc_1ae77119d71a99c6c762630c338899462d" kindref="member">ConditionGraph</ref>{};</highlight></codeline>
 <codeline lineno="63"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="64"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68" refid="class_bvr_1_1_animation_1_1_state_machine" refkind="compound"><highlight class="keyword">class<sp/></highlight><highlight class="normal">BVRANIMATION_API<sp/><ref refid="class_bvr_1_1_animation_1_1_state_machine" kindref="compound">StateMachine</ref><sp/>{</highlight></codeline>
+<codeline lineno="68" refid="class_bvr_1_1_animation_1_1_state_machine" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">BVRANIMATION_API<sp/><ref refid="class_bvr_1_1_animation_1_1_state_machine" kindref="compound">StateMachine</ref><sp/>{</highlight></codeline>
 <codeline lineno="69"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_bvr_1_1_animation_1_1_state_machine" kindref="compound">StateMachine</ref>&amp;<sp/>AddState(std::string_view<sp/><sp/><sp/><sp/><sp/><sp/><sp/>name,</highlight></codeline>
 <codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Handle&lt;AnimationGraph&gt;<sp/>hGraph);</highlight></codeline>
@@ -187,7 +197,7 @@
 <codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::string_view<sp/><sp/><sp/><sp/>label);</highlight></codeline>
 <codeline lineno="90"><highlight class="normal"></highlight></codeline>
 <codeline lineno="91" refid="struct_bvr_1_1_animation_1_1_state_machine_loader" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="struct_bvr_1_1_animation_1_1_state_machine_loader" kindref="compound">StateMachineLoader</ref><sp/>final<sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>IAssetLoader<sp/>{</highlight></codeline>
-<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="class_bvr_1_1_animation_1_1_state_machine" kindref="compound">AssetT</ref><sp/>=<sp/><ref refid="class_bvr_1_1_animation_1_1_state_machine" kindref="compound">StateMachine</ref>;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal">AssetT<sp/>=<sp/><ref refid="class_bvr_1_1_animation_1_1_state_machine" kindref="compound">StateMachine</ref>;</highlight></codeline>
 <codeline lineno="93"><highlight class="normal"></highlight></codeline>
 <codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>Result<sp/>Load(App&amp;<sp/>app,<sp/>IAssetLoader::Context&amp;<sp/>ctx)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>GetSupportedFormats(std::vector&lt;std::string_view&gt;&amp;<sp/>out)<sp/></highlight><highlight class="keyword">const<sp/>override</highlight><highlight class="normal">;</highlight></codeline>
@@ -201,6 +211,6 @@
 <codeline lineno="103"><highlight class="normal"></highlight></codeline>
 <codeline lineno="104"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>Bvr::Animation</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>
-    <location file="/home/ghrunner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/AnimGraph/StateMachine.hpp"/>
+    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrAnimation/AnimGraph/StateMachine.hpp"/>
   </compounddef>
 </doxygen>
