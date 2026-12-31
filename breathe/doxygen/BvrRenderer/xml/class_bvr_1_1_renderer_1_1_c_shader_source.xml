@@ -3,19 +3,19 @@
   <compounddef id="class_bvr_1_1_renderer_1_1_c_shader_source" kind="class" language="C++" prot="public">
     <compoundname>Bvr::Renderer::CShaderSource</compoundname>
     <sectiondef kind="public-type">
-      <memberdef kind="typedef" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a8d3b96e2fc7c79ec4bc18b2bb372270a" prot="public" static="no">
-        <type>TTimestep&lt; int64 &gt;</type>
-        <definition>using Bvr::Renderer::CShaderSource::TTimestep =  TTimestep&lt;int64&gt;</definition>
+      <memberdef kind="typedef" id="class_bvr_1_1_renderer_1_1_c_shader_source_1ae279834539928ffc5335b93d83a5032f" prot="public" static="no">
+        <type>uint32</type>
+        <definition>using Bvr::Renderer::CShaderSource::TSourceHash =  uint32</definition>
         <argsstring></argsstring>
-        <name>TTimestep</name>
-        <qualifiedname>Bvr::Renderer::CShaderSource::TTimestep</qualifiedname>
+        <name>TSourceHash</name>
+        <qualifiedname>Bvr::Renderer::CShaderSource::TSourceHash</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="45" column="5" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="45" bodyend="-1"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="46" column="5" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="46" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-attrib">
@@ -89,12 +89,13 @@
         </inbodydescription>
         <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="76" column="53" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="76" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a9dc5c3b6469aceefdc8167095afd8e1c" prot="private" static="no" mutable="no">
-        <type>TTimestep</type>
-        <definition>TTimestep Bvr::Renderer::CShaderSource::m_timestamp</definition>
+      <memberdef kind="variable" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a4635e26cb5f36f5c92af3a78b7e8714e" prot="private" static="no" mutable="no">
+        <type>TSourceHash</type>
+        <definition>TSourceHash Bvr::Renderer::CShaderSource::m_sourceHash</definition>
         <argsstring></argsstring>
-        <name>m_timestamp</name>
-        <qualifiedname>Bvr::Renderer::CShaderSource::m_timestamp</qualifiedname>
+        <name>m_sourceHash</name>
+        <qualifiedname>Bvr::Renderer::CShaderSource::m_sourceHash</qualifiedname>
+        <initializer>= 0</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -117,12 +118,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="46" column="5"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="48" column="5"/>
       </memberdef>
-      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a5d3ac90cba5a0ad3e742946ad0dfbd28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a2e932c9c75698b55c08611da216b5062" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
         <definition>Bvr::Renderer::CShaderSource::CShaderSource</definition>
-        <argsstring>(std::string_view path, const TTimestep ts, std::vector&lt; uint8 &gt; &amp;&amp;source, std::unordered_map&lt; HashedString, SParsedTechniqueInfo &gt; &amp;&amp;techniqueMap, std::vector&lt; Handle&lt; CShaderSource &gt; &gt; &amp;&amp;includes)</argsstring>
+        <argsstring>(std::string_view path, TSourceHash hash, std::vector&lt; uint8 &gt; &amp;&amp;source, std::unordered_map&lt; HashedString, SParsedTechniqueInfo &gt; &amp;&amp;techniqueMap, std::vector&lt; Handle&lt; CShaderSource &gt; &gt; &amp;&amp;includes)</argsstring>
         <name>CShaderSource</name>
         <qualifiedname>Bvr::Renderer::CShaderSource::CShaderSource</qualifiedname>
         <param>
@@ -130,8 +131,8 @@
           <declname>path</declname>
         </param>
         <param>
-          <type>const TTimestep</type>
-          <declname>ts</declname>
+          <type>TSourceHash</type>
+          <declname>hash</declname>
         </param>
         <param>
           <type>std::vector&lt; uint8 &gt; &amp;&amp;</type>
@@ -151,7 +152,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="47" column="5"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="49" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1acfe55d8993a4a4d03a234f896bac82ea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type></type>
@@ -165,7 +166,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="51" column="5"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="53" column="5"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a1a535439134887bb97c89b113959de06" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="struct_bvr_1_1_renderer_1_1_s_parsed_technique_info" kindref="compound">SParsedTechniqueInfo</ref> *</type>
@@ -183,21 +184,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="54" column="36"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="56" column="31"/>
       </memberdef>
-      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a562f9375db36aa05bc684476655476a0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
-        <type>TTimestep</type>
-        <definition>TTimestep Bvr::Renderer::CShaderSource::GetTimestamp</definition>
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a7e5b2cd2a1c3e4aa402544de53d9955c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>TSourceHash</type>
+        <definition>TSourceHash Bvr::Renderer::CShaderSource::GetSourceHash</definition>
         <argsstring>() const</argsstring>
-        <name>GetTimestamp</name>
-        <qualifiedname>Bvr::Renderer::CShaderSource::GetTimestamp</qualifiedname>
+        <name>GetSourceHash</name>
+        <qualifiedname>Bvr::Renderer::CShaderSource::GetSourceHash</qualifiedname>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="55" column="23" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="55" bodyend="55"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="57" column="18" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="57" bodyend="57"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a6a824f1b34e0c28ca3d398009d1ba277" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string_view</type>
@@ -211,7 +212,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="56" column="23" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="56" bodyend="56"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="58" column="23" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="58" bodyend="58"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1adf821fea4d6396fa35c1c51090e304d4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>std::string_view</type>
@@ -225,7 +226,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="57" column="23" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="57" bodyend="57"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="59" column="23" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="59" bodyend="59"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a0f822451bf184a4e53a14f4e0a538d8a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Span&lt; char const &gt;</type>
@@ -239,17 +240,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="58" column="11" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="58" bodyend="61"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="60" column="11" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="60" bodyend="63"/>
       </memberdef>
-      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a66fef2a0031f9995298c2b6f3deb0987" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+      <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1afc208d802adc84f0c597ed011f9b3516" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
         <type>void</type>
-        <definition>void Bvr::Renderer::CShaderSource::SetTimestamp</definition>
-        <argsstring>(TTimestep stamp)</argsstring>
-        <name>SetTimestamp</name>
-        <qualifiedname>Bvr::Renderer::CShaderSource::SetTimestamp</qualifiedname>
+        <definition>void Bvr::Renderer::CShaderSource::SetSourceHash</definition>
+        <argsstring>(TSourceHash hash)</argsstring>
+        <name>SetSourceHash</name>
+        <qualifiedname>Bvr::Renderer::CShaderSource::SetSourceHash</qualifiedname>
         <param>
-          <type>TTimestep</type>
-          <declname>stamp</declname>
+          <type>TSourceHash</type>
+          <declname>hash</declname>
         </param>
         <briefdescription>
         </briefdescription>
@@ -257,7 +258,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="63" column="17" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="63" bodyend="63"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="65" column="17" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="65" bodyend="65"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a2313d044864289124d9b297a7290103d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>const auto &amp;</type>
@@ -271,7 +272,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="64" column="16" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="64" bodyend="64"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="66" column="16" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="66" bodyend="66"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1aa9bb670907d8be08351b43972062ca1d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
         <type>Span&lt; <ref refid="struct_bvr_1_1_handle" kindref="compound">Handle</ref>&lt; CShaderSource &gt; const &gt;</type>
@@ -285,7 +286,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="65" column="10" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="65" bodyend="67"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="67" column="10" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="67" bodyend="67"/>
       </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_renderer_1_1_c_shader_source_1a0847df9dd221616fae6925df03e3c858" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -299,33 +300,33 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="69" column="10"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="69" column="39"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="43" column="1" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="43" bodyend="78"/>
+    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" line="44" column="1" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrRenderer/Private/Shaders/ShaderCompiler.hpp" bodystart="44" bodyend="78"/>
     <listofallmembers>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a70cee60a290e2b8eeaa1f710fb80b35b" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>CShaderSource</name></member>
-      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a5d3ac90cba5a0ad3e742946ad0dfbd28" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>CShaderSource</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a2e932c9c75698b55c08611da216b5062" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>CShaderSource</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a1a535439134887bb97c89b113959de06" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>FindTechnique</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1aa9bb670907d8be08351b43972062ca1d" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetIncludes</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a6a824f1b34e0c28ca3d398009d1ba277" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetName</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1adf821fea4d6396fa35c1c51090e304d4" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetPath</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a0f822451bf184a4e53a14f4e0a538d8a" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetSource</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a7e5b2cd2a1c3e4aa402544de53d9955c" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetSourceHash</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a2313d044864289124d9b297a7290103d" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetTechniques</name></member>
-      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a562f9375db36aa05bc684476655476a0" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>GetTimestamp</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1acdcb4ba42f4a1175f974d4fc2af5efcd" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_includes</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1ad8e6b59a9c41624a2aedf9e17a431cae" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_name</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a8ddc79ebb54913818d0482790441f815" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_path</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a3eaa7520ff4bbfa7cb9122d7dfc64256" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_source</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a4635e26cb5f36f5c92af3a78b7e8714e" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_sourceHash</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a09bde8054f8bc419f7743bfa66041f1a" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_techniques</name></member>
-      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a9dc5c3b6469aceefdc8167095afd8e1c" prot="private" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>m_timestamp</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a0847df9dd221616fae6925df03e3c858" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>Reset</name></member>
-      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a66fef2a0031f9995298c2b6f3deb0987" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>SetTimestamp</name></member>
-      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1a8d3b96e2fc7c79ec4bc18b2bb372270a" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>TTimestep</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1afc208d802adc84f0c597ed011f9b3516" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>SetSourceHash</name></member>
+      <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1ae279834539928ffc5335b93d83a5032f" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>TSourceHash</name></member>
       <member refid="class_bvr_1_1_renderer_1_1_c_shader_source_1acfe55d8993a4a4d03a234f896bac82ea" prot="public" virt="non-virtual"><scope>Bvr::Renderer::CShaderSource</scope><name>~CShaderSource</name></member>
     </listofallmembers>
   </compounddef>
