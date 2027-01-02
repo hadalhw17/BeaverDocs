@@ -4,6 +4,42 @@
     <compoundname>Bvr::CFileWatcher</compoundname>
     <innerclass refid="struct_bvr_1_1_c_file_watcher_1_1_cached_file_info" prot="public">Bvr::CFileWatcher::CachedFileInfo</innerclass>
     <innerclass refid="struct_bvr_1_1_c_file_watcher_1_1_event" prot="public">Bvr::CFileWatcher::Event</innerclass>
+    <innerclass refid="struct_bvr_1_1_c_file_watcher_1_1_command" prot="private">Bvr::CFileWatcher::Command</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="class_bvr_1_1_c_file_watcher_1a45cec1343ed407b78f0f1bc5db9cd9f0" prot="private" static="no" strong="yes">
+        <type>uint8</type>
+        <name>ECommand</name>
+        <qualifiedname>Bvr::CFileWatcher::ECommand</qualifiedname>
+        <enumvalue id="class_bvr_1_1_c_file_watcher_1a45cec1343ed407b78f0f1bc5db9cd9f0af20658650d987d31063b593c05980397" prot="private">
+          <name>Watch</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_bvr_1_1_c_file_watcher_1a45cec1343ed407b78f0f1bc5db9cd9f0aa830264f1e2f30c319acc5d9c8f779de" prot="private">
+          <name>Unwatch</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_bvr_1_1_c_file_watcher_1a45cec1343ed407b78f0f1bc5db9cd9f0a63a6a88c066880c5ac42394a22803ca6" prot="private">
+          <name>Refresh</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="53" column="5" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="53" bodyend="53"/>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="public-type">
       <memberdef kind="typedef" id="class_bvr_1_1_c_file_watcher_1ad5b5e78608a0a0825e3c31525e8ca43e" prot="public" static="no">
         <type><ref refid="class_bvr_1_1_t_timestep" kindref="compound">TTimestep</ref>&lt; long long &gt;</type>
@@ -78,11 +114,11 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="55" column="24" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="55" bodyend="-1"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="62" column="24" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="62" bodyend="-1"/>
       </memberdef>
-      <memberdef kind="variable" id="class_bvr_1_1_c_file_watcher_1a3da47c29ebddfbfefb4fba3bdf567d67" prot="private" static="no" mutable="no">
-        <type>std::vector&lt; std::pair&lt; std::string, bool &gt; &gt;</type>
-        <definition>std::vector&lt;std::pair&lt;std::string, bool&gt; &gt; Bvr::CFileWatcher::m_commands</definition>
+      <memberdef kind="variable" id="class_bvr_1_1_c_file_watcher_1a9741d0e7f4713eefdbaa81a913b85587" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; Command &gt;</type>
+        <definition>std::vector&lt;Command&gt; Bvr::CFileWatcher::m_commands</definition>
         <argsstring></argsstring>
         <name>m_commands</name>
         <qualifiedname>Bvr::CFileWatcher::m_commands</qualifiedname>
@@ -92,7 +128,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="56" column="23" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="56" bodyend="-1"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="63" column="44" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="63" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_bvr_1_1_c_file_watcher_1a8a1e1d8c3d1730f1df7b95665bcf1cd2" prot="private" static="no" mutable="no">
         <type>std::unordered_set&lt; std::string &gt;</type>
@@ -106,7 +142,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="57" column="40" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="57" bodyend="-1"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="64" column="40" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="64" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="class_bvr_1_1_c_file_watcher_1afc944b547f4b04365237bd6efe6d4640" prot="private" static="no" mutable="no">
         <type>TimestepT</type>
@@ -121,7 +157,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="58" column="53" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="58" bodyend="58"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="65" column="53" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="65" bodyend="65"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="public-func">
@@ -258,6 +294,24 @@
         </inbodydescription>
         <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="48" column="37"/>
       </memberdef>
+      <memberdef kind="function" id="class_bvr_1_1_c_file_watcher_1a6af9cf5bd8b898b7569ba5cedfea22fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>BVRASSET_API void</type>
+        <definition>BVRASSET_API void Bvr::CFileWatcher::RefreshTimestamp</definition>
+        <argsstring>(std::string_view path)</argsstring>
+        <name>RefreshTimestamp</name>
+        <qualifiedname>Bvr::CFileWatcher::RefreshTimestamp</qualifiedname>
+        <param>
+          <type>std::string_view</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="49" column="37"/>
+      </memberdef>
       <memberdef kind="function" id="class_bvr_1_1_c_file_watcher_1a7cb2887d2019b103e309a0b49c5fa20c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>BVRASSET_API void</type>
         <definition>BVRASSET_API void Bvr::CFileWatcher::Reset</definition>
@@ -270,7 +324,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="49" column="37"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="50" column="37"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="private-func">
@@ -290,25 +344,27 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="52" column="23"/>
+        <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="59" column="23"/>
       </memberdef>
     </sectiondef>
     <briefdescription>
     </briefdescription>
     <detaileddescription>
     </detaileddescription>
-    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="9" column="1" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="9" bodyend="59"/>
+    <location file="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" line="9" column="1" bodyfile="/home/github-runner/actions-runner/_work/BeaverEngine/BeaverEngine/Beaver/Code/BvrCommon/IO/FileWatcher.hpp" bodystart="9" bodyend="66"/>
     <listofallmembers>
       <member refid="class_bvr_1_1_c_file_watcher_1a6ce228ebbc4a7632fc1871a66937d082" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>CallbackT</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1a5444309fcfcbee0277e0f298f8fc1e00" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>CFileWatcher</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1aa5f1e4d7bb8cd5b1ca1100f6159a6090" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>CFileWatcher</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1aaa707edcb6354c16793d6176a717f4d6" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>DefaultTimeout</name></member>
+      <member refid="class_bvr_1_1_c_file_watcher_1a45cec1343ed407b78f0f1bc5db9cd9f0" prot="private" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>ECommand</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1a55ca05208c71c7a60043cd9fe044c59b" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>IsWatching</name></member>
-      <member refid="class_bvr_1_1_c_file_watcher_1a3da47c29ebddfbfefb4fba3bdf567d67" prot="private" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>m_commands</name></member>
+      <member refid="class_bvr_1_1_c_file_watcher_1a9741d0e7f4713eefdbaa81a913b85587" prot="private" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>m_commands</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1adc740f030f578f71b12542d58ec0132b" prot="private" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>m_paths</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1afc944b547f4b04365237bd6efe6d4640" prot="private" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>m_timeout</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1a8a1e1d8c3d1730f1df7b95665bcf1cd2" prot="private" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>m_trackedPaths</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1a7e02c20751955d2c879559729a2e0636" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>Op</name></member>
+      <member refid="class_bvr_1_1_c_file_watcher_1a6af9cf5bd8b898b7569ba5cedfea22fb" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>RefreshTimestamp</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1a7cb2887d2019b103e309a0b49c5fa20c" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>Reset</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1ad5b5e78608a0a0825e3c31525e8ca43e" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>TimestepT</name></member>
       <member refid="class_bvr_1_1_c_file_watcher_1aa9b96367513c9239c00422bc26de9642" prot="public" virt="non-virtual"><scope>Bvr::CFileWatcher</scope><name>UnwatchFile</name></member>
